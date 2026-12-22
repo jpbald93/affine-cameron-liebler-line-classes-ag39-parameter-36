@@ -1,0 +1,2986 @@
+You are reviewing a mathematics paper for a strict, careful referee report. Read everything below and then write the report only (no preamble).
+
+This is a full review of the FINAL revision (Draft v0.13, 2026-12-22) of the paper: the whole text below is the revision under review. It has no Lean formalisation; its finite claims rest on prose proofs and on the checked machine records reproduced below. The layer records (blind restatement, restatement audit, claim table, statement sheet, earlier review triage) are included so that you can check what the paper says about them and whether the record supports it.
+
+THE PAPER (Markdown, house format):
+
+# Affine Cameron–Liebler line classes of AG(3,9) with parameter 36: the index form, the structure, and the symmetry question
+
+*Draft v0.13 — 2026-12-22. v0.11 recorded the second search campaign; v0.12 corrected the class names of the two involutions; v0.13 applies the first external review round (layer 12): the projective-completion lemma and its consequence for the spectrum, the corrected order-4 corollary, the two-value lemma, the second-model (C9) record, the actual coverage of the first campaign, the renumbering of the statements, the corrected profile tuple and the small slips; §7 and the header name the verification records of the deposit (layers 12–15). v0.10 folded runbook v2 in (the spectrum narrowed to its eight values, the half-turn hand proof of §5 added, the text retargeted as Section 12 of the journal version of [AG39B]); v0.11 records the second search campaign of the general-mode instances (new seeds on both machines, 15–22 December 2026, 0 of 10 decided, stopped by the author's decision), reports both campaigns in §5, §7 and §9, replaces the machine names by the labels h1 and h2, and uses the canonical AI-usage statement with the scope sentence for a paper with no Lean formalisation. The index form is proved from the definition, the parameter 36 structure is §4, the symmetry exclusions are §5, and the verification records of both machines are §7. No Lean formalisation.*
+
+## Abstract
+
+A Cameron–Liebler line class of the affine space AG(3,9) is a set L of affine lines with a function k on the points such that every line carries a k-sum of 0 or 9 and the total of k is 9x; x is the parameter. We develop the index form of these classes — degrees, second moments, plane types, flag identities and the profile condition on each parallel class — and use it to determine the necessary structure of the parameter 36 case: the indices lie between −3 and 5, every affine plane carries between ten and seventy class lines, the plane types lie between 1 and 7 and the nine types of a parallel class form one of twelve admissible multisets, and every direction carries exactly 36 class lines. Conditional on the cited projective parameter list, the parameter is pinned down to eight values, x ∈ {0, 1, 36, 40, 41, 45, 80, 81}. We then reduce the symmetry question to twelve finite instances, one per conjugacy class of subgroups of prime order of AΓL(3,9): the point reflection and the half-turn diag(−1,−1,1) are excluded by hand and each also by a satisfiability proof checked by drat-trim and by the LRAT checker cake_lpr, and the other ten are recorded, with their sizes and hashes, as not decided: two campaigns on two independent machines, one of 20 hours and one of seven days with new seeds, decided none of the ten general-mode instances. Computational counts of this paper are machine records in the deposit; counts quoted from the step-3 note are marked, and the other counts are proved by hand. The existence of a class with parameter 36 is not decided here and is stated as an open problem, with the reasons a cube-level search is out of reach for these encodings.
+
+## 1. Introduction
+
+Let q = 9 and let AG(3,9) be the affine space of dimension three over GF(9): 729 points, 7371 lines, 819 planes and 91 directions. A *Cameron–Liebler line class* of AG(3,9) with parameter x is a set L of affine lines together with an integer function k on the points such that
+
+```
+(S1)  sum over the nine points P of l of k_P = 9 y_l      for every line l, where y_l = 1 if l is in L and 0 otherwise,
+(S2)  sum over the 729 points P of k_P = 9 x.
+```
+
+The function k is determined by L (Lemma 2.2), and the class property is the assertion that every line carries a k-sum of 0 or 9. The point of the definition is that it makes the affine analogue of the Cameron–Liebler condition exact at the level of integers: a point P then has degree u_P = x + 10 k_P, where the degree is the number of class lines through P (Lemma 2.3), and the index k_P may be negative. The definition is the index form of the affine Cameron–Liebler line classes of [DMSS20]: their Definition 3.1 uses line spreads, Theorem 3.2 puts an affine class in PG(3,q) with the same parameter, and Lemma 4.4 gives the congruences from which the integer index is read.
+
+The interest in the parameter 36 is twofold. It is the parameter of a set of type (3,6) in AG(3,9): if X is a set of 351 points meeting every affine line in 3 or 6 points, then its 3276 heavy lines form a class with parameter 36 and k_P = −1 for P ∉ X, k_P = 2 for P ∈ X. By the theorem of [AG39] no such set exists, so that particular family of classes is empty; but the definition above does not require k to take two values, and the question whether *any* class with parameter 36 exists is open. By Lemma 2.11 a class with parameter 36 in AG(3,9) is a class of PG(3,9) with parameter 36 that contains no line at infinity; the affine question is a special case of the projective question at parameters 36 and 37 and does not settle it.
+
+This paper does three things.
+
+1. It develops the index form (§2): the degree formula, the second-moment identity, the plane type j_σ and its per-plane second moment, the flag identity k_P + j_σ, and the profile condition that the nine plane types of a parallel class satisfy sum j = x and sum j² = x(x+9)/10. These are the lemmas on which the encodings of [step3] rest; here they are proved, because the encodings are only as sound as they are.
+2. It describes the parameter 36 case structurally (§4): indices in [−3,5], no plane without class lines, plane types in [1,7], twelve admissible profiles, and exactly 36 class lines in every direction.
+3. It reduces the symmetry question to twelve instances (§5): the prime-order subgroups of AΓL(3,9) fall into twelve conjugacy classes (Lemma 5.1, from [AG39B, Appendix A]; the completeness of the list is cited, the orbit counts are re-checked in C5), the point reflection and the half-turn diag(−1,−1,1) are excluded by hand (each also by a checked satisfiability proof), and the remaining ten instances are recorded with their sizes and hashes; they are the undecided cases of §5 and §9. Two campaigns on the ten general-mode instances — the first of 20 hours on one machine and 7 of the 10 on the other, the second of seven days with new seeds on both machines — decided none of them, and the second was stopped by the author's decision on 22 December 2026.
+
+This text is written to become Section 12 of the journal version of [AG39B]: §2 here is its Lemma 12.2, §3 its spectrum, and §4 its worked q = 9 case. That §9 of [AG39B], from which the projective parameter list is quoted, does not depend on this section.
+
+What is not claimed is stated in §9: there is no Lean formalisation of this paper, ten of the twelve symmetry instances are not decided, and the existence question is untouched.
+
+### 1.1 The question
+
+**Problem 1.1.** Does AG(3,9) have a Cameron–Liebler line class with parameter 36?
+
+A positive answer would give a Cameron–Liebler class of PG(3,9) with parameter 36 (Lemma 2.11); a negative answer would close the affine route to such a class. Nothing in this paper decides it.
+
+## 2. The index form
+
+Throughout, P is a point, ℓ a line, σ a plane, and d a direction (a parallel class of lines). Recall that a plane has 81 points and 90 lines, nine in each of its ten directions.
+
+**Definition 2.1.** A *class* of integer parameter x is a pair (L, k) with L a set of affine lines and k : points → ℤ satisfying (S1) and (S2) above.
+
+**Lemma 2.2** (the index is determined). If (L,k) and (L,k′) are classes with the same L, then k = k′.
+
+*Proof.* Let h = k − k′; every line sum of h is 0. For a point P, sum over the 91 lines through P of the line sums of h: each line contributes 0, so
+
+```
+0 = sum_{l ∋ P} sum_{Q in l} h_Q = 91 h_P + sum_{Q != P} h_Q = 90 h_P + H,     H = sum_Q h_Q.
+```
+
+So 90h_P = −H for every P; summing over the 729 points gives 90H = −729H, so H = 0 and h = 0. *q.e.d.*
+
+**Lemma 2.3** (degrees and size). Let (L,k) be a class of parameter x. Then the degree of P is u_P = x + 10k_P and |L| = 91x.
+
+*Proof.* Summing the line sums over the 91 lines through P gives 90k_P + 9x = 9u_P, since a line through P and a point Q ≠ P is unique. Summing the degrees gives 9|L| = 10·9x + 729x = 819x. *q.e.d.*
+
+**Lemma 2.4** (second moment). sum_P k_P² = 9x(91−x)/10.
+
+*Proof.* Every line sum is 9y_ℓ with y_ℓ ∈ {0,1}, so sum_ℓ (sum_{P∈ℓ}k_P)² = 81|L| = 7371x. Expanding, a pair of distinct points lies on exactly one line, so
+
+```
+sum_l (sum_{P in l} k_P)^2 = 91 sum_P k_P^2 + (81x^2 - sum_P k_P^2) = 90 sum_P k_P^2 + 81 x^2,
+```
+
+and the two expressions agree only for sum k² = 81x(91−x)/90. *q.e.d.*
+
+**Lemma 2.5** (plane type). For a plane σ, the number sum_{P∈σ}k_P is 9j_σ, where j_σ is the number of class lines of σ in each of its ten directions; in particular 0 ≤ j_σ ≤ 9 and σ carries 10j_σ class lines.
+
+*Proof.* Sum over the nine lines of σ in a fixed direction d: each contributes 9y_ℓ, so the total is 9 times the number of class lines of σ in direction d, and it does not depend on d. *q.e.d.*
+
+**Lemma 2.6** (flag identity). For P ∈ σ, the number of class lines of σ through P is k_P + j_σ, and in particular 0 ≤ k_P + j_σ ≤ 10.
+
+*Proof.* Sum y_ℓ over the ten lines of σ through P and use y_ℓ = (sum_{Q∈ℓ}k_Q)/9: the point P appears ten times, every other point of σ exactly once. *q.e.d.*
+
+**Lemma 2.7** (plane second moment). Sum_{P∈σ}k_P² = 9j_σ(10−j_σ).
+
+*Proof.* Square the flag identity and sum over the 81 points of σ. Two distinct class lines of σ meet in one point when their directions differ and are disjoint when the directions agree, so
+
+```
+sum_{P in σ}(k_P + j_σ)^2 = 9·10 j_σ + 10 j_σ(10 j_σ - 1) - 10 j_σ(j_σ - 1) = 90 j_σ^2 + 90 j_σ,
+```
+
+while the left side is sum_{σ}k_P² + 99j_σ² by Lemma 2.5. *q.e.d.*
+
+**Lemma 2.8** (profiles). The nine plane types j₁,…,j₉ of a parallel class of planes satisfy sum jᵢ = x and sum jᵢ² = x(x+9)/10.
+
+*Proof.* The nine planes partition the points, so 9 sum jᵢ = 9x. For the second moment, sum Lemma 2.7 over the nine planes, using that their point sets partition the 729 points:
+
+```
+sum_i 9 j_i (10 - j_i) = sum_P k_P^2 = 9x(91 - x)/10,
+```
+
+which after dividing by 9 is 10x − sum jᵢ² = x(91−x)/10, that is sum jᵢ² = x(x+9)/10. *q.e.d.*
+
+**Lemma 2.9** (directions). Every direction carries exactly x class lines; equivalently, every point of the plane at infinity of PG(3,9) has degree x in the projective completion of L.
+
+*Proof.* Sum (S1) over the 81 lines of direction d: they partition the 729 points, so 9x = sum_{P} k_P = 9 · (number of class lines of direction d). Equivalently, in the projective completion every point of H∞ has degree x. *q.e.d.*
+
+**Lemma 2.10** (complement). If (L,k) is a class of parameter x then the complement of L, with index 1 − k, is a class of parameter 81 − x.
+
+*Proof.* Line sums of 1 − k are 9 − 9y_ℓ, and the total of 1 − k is 729 − 9x = 9(81−x). *q.e.d.*
+
+**Lemma 2.11** (projective completion). Give each affine point P the weight k_P/9 and each point of the plane at infinity H∞ the weight 0. Then every projective line ℓ has weight sum 0 or 1, equal to its class indicator; in particular L is a Cameron–Liebler line class of PG(3,9) with parameter x in the weight form of [AG39B, Lemma 2.1].
+
+*Proof.* A projective line is an affine line, which has nine affine points and one point of H∞, or a line of H∞. For an affine line ℓ the weight sum is (1/9) sum_{P∈ℓ} k_P = y_ℓ by (S1); for a line m of H∞ it is 0 and y_m = 0. The total weight is (1/9)·9x = x. *q.e.d.*
+
+These lemmas are what the encodings implement. The SAT encoding E1 has line variables, order-encoded j_σ and k_P, for every plane and direction the rows fixing j_σ (Lemma 2.5), the vertical flag rows k_P + j_σ (Lemma 2.6), the profile rows of Lemma 2.8 and the line rows (S1); as shown in [step3, §1] the C1 plane-direction rows together with the vertical flag rows imply (S1), and the profile rows fix x. The integer model E2 has the line rows (S1), the plane rows of Lemma 2.5, the profile moments of Lemma 2.8 and the two moment rows (S2) and Lemma 2.4. They were checked on a known class of parameter 40: the index computed from the line sums is integral, its degrees are 40 + 10k, the plane types are 3, 4 and 6, and Lemmas 2.4, 2.7 and 2.8 hold with equality (§7, check C4).
+
+## 3. Which parameters can occur
+
+**Theorem 3.1** (the spectrum, using the projective parameter list of [AG39B, §9]). Let L be a class of AG(3,9) with parameter x. Then
+
+```
+x ∈ {0, 1, 36, 40, 41, 45, 80, 81}.
+```
+
+*Proof.* In two steps. First, the elementary conditions. Lemma 2.3 gives 0 ≤ x ≤ 81 and Lemma 2.4 gives 10 | x(91−x), i.e. x ≡ 0, 1, 5 or 6 (mod 10), 34 values; the affine condition x(x−1) ≡ 0 (mod 20) of [DMSS20, Cor. 4.3], which every affine class satisfies, keeps the 18 of them with x ≡ 0, 1, 5, 16 (mod 20). For each of the 34 values, the existence of 729 integers k in the box −x/10 ≤ k ≤ (91−x)/10 with the two moment sums (S2) and Lemma 2.4 was tested by a CP-SAT model over the multiplicities of the at most ten admissible values (`spectrum_check.py`, A1; the solver status is recorded and no case was unknown); sixteen values survive, and all sixteen satisfy the congruence. Second, the projective list. By Lemma 2.11 the class L, and by Lemma 2.10 its complement, are Cameron–Liebler classes of PG(3,9) with parameters x and 81−x; the values 0, 1, 80 and 81 are the trivial ones (Theorem 3.2). By [AG39B, §9] a non-trivial class of PG(3,9) has parameter y with y or 82−y in {26, 30, 32, 36, 37, 40, 41}. Of the twelve other values of the list, 16, 20, 21, 25, 60, 61 and 65 are not on that list; 56 passes it (82−56 = 26) but its complement 25 = 81−56 does not. This leaves 36, 40, 41 and 45 (45 = 81−36, 41 = 81−40), and with the four trivial values exactly 0, 1, 36, 40, 41, 45, 80 and 81 remain. *q.e.d.*
+
+**Table 1.** The eight parameters of Theorem 3.1, with their status.
+
+| parameter | status |
+|---|---|
+| 0 | realised: the empty class |
+| 1 | realised: the 91 lines through a point |
+| 36 | open (Problem 1.1) |
+| 40, 41 | realised: 40 by the known class of check C4, 41 by its complement (Lemma 2.10) |
+| 45 | open; the complement of 36 (Lemma 2.10) |
+| 80 | realised: the complement of the class with parameter 1 |
+| 81 | realised: all lines |
+
+At parameter 36 the only two-value index is k ∈ {−1,2} (Lemma 4.2), and 45 is its complement.
+
+**Theorem 3.2.** The parameters 0, 1, 40, 41, 80 and 81 are realised.
+
+*Proof.* The empty class and all lines give 0 and 81. The 91 lines through a point P give x = 1 with k_P = 9 and k = 0 elsewhere: every line through P has k-sum 9, every other line 0, and the total is 9. Its complement gives 80 (Lemma 2.10). The class of parameter 40 is the known class shipped in `cubes/x40_full.json.gz` of the deposit (from the earlier cyclic searches; its index form is re-checked in C4, §7); its complement gives 41 (Lemma 2.10). *q.e.d.*
+
+## 4. Structure at parameter 36
+
+For the rest of the paper x = 36.
+
+**Theorem 4.1.** Let (L,k) be a class with parameter 36. Then
+
+1. k_P ∈ [−3,5] for every point, and the degree of a point is one of 6, 16, 26, 36, 46, 56, 66, 76, 86;
+2. the plane type of every plane lies in [1,7]: every affine plane carries between 10 and 70 class lines;
+3. the nine plane types of a parallel class form one of the 12 multisets of Table 2;
+4. every direction carries exactly 36 class lines, and for every parallel class of planes each of its ten directions carries 36 class lines in its nine planes.
+
+*Proof.* (1) is Lemma 2.3 with x = 36 and 0 ≤ u_P ≤ 91. For (2), Lemma 2.8 forces the nine types of a parallel class to be nine non-negative integers with sum 36 and sum of squares 162. If one of them were 0, the other eight would have sum 36 and sum of squares 162, but eight integers with sum 36 have sum of squares at least 4·16 + 4·25 = 164 (the balanced multiset 4,4,4,4,5,5,5,5). If one entry were j ≥ 8, the other eight would have sum 36 − j and sum of squares 162 − j², less than the minimum over eight integers with that sum: for j = 8 the minimum is 100 (against 98) and for j = 9 it is 93 (against 81). So every entry lies in [1,7]. (3) is the enumeration of the nine-tuples with sum 36 and sum of squares 162, all of whose entries then lie in [1,7] by (2); there are 12 of them (`spectrum_check.py` (B), Table 2). (4) is Lemma 2.9. *q.e.d.*
+
+**Lemma 4.2** (the two-value case). Let (L,k) be a class with parameter 36 whose index takes exactly two values. Then the values are −1 and 2, on 378 and 351 points; every line meets X = {P : k_P = 2} in 3 or 6 points; and every plane type is 3 or 6.
+
+*Proof.* Let the two values be a < b. Summing (k−a)(k−b) = 0 over the 729 points and using sum k = 324 (by (S2)) and sum k² = 1782 (Lemma 2.4) gives 1782 − 324(a+b) + 729ab = 0, i.e. 22 − 4(a+b) + 9ab = 0. Theorem 4.1(1) gives a, b ∈ [−3,5] and the mean of k is 4/9, so a ≤ 0 < b; solving (9a−4)b = 4a−22 over the integers a ∈ {−3,−2,−1,0} leaves only a = −1, b = 2. Then sum k = 324 gives 351 points of index 2 and 378 of index −1. On a line with t points of index 2 the k-sum is 2t − (9−t) = 3t−9, which is 0 or 9 exactly for t = 3 or 6. On a plane σ, k² = k+2 pointwise, so Lemma 2.7 and Lemma 2.5 give 9j_σ + 162 = 9j_σ(10−j_σ), i.e. j_σ² − 9j_σ + 18 = 0 and j_σ ∈ {3,6}. *q.e.d.*
+
+**Table 2.** The twelve profiles of a parallel class at parameter 36, as multisets of nine plane types. These are the moment-admissible multisets (sum 36, sum of squares 162, entries in [1,7]); they are not claimed to be realised.
+
+```
+7 6 4 4 3 3 3 3 3      7 5 5 4 4 3 3 3 2      7 5 4 4 4 4 4 2 2      7 4 4 4 4 4 4 4 1
+6 6 6 3 3 3 3 3 3      6 6 5 5 3 3 3 3 2      6 6 5 4 4 4 3 2 2      6 6 4 4 4 4 4 3 1
+6 5 5 5 5 3 3 2 2      6 5 5 5 4 4 3 3 1      5 5 5 5 5 5 2 2 2      5 5 5 5 5 4 4 2 1
+```
+
+The two-value case uses only the profile 6 6 6 3 3 3 3 3 3 (three planes of type 6 and six of type 3, Lemma 4.2). No profile is uniform: a uniform distribution of 36 over nine planes would have sum of squares 144, while Lemma 2.8 forces 162.
+
+*Remark 4.3* (the projective reading). By Lemma 2.11 the weights k_P/9 on the affine points and 0 on H∞ make L a Cameron–Liebler line class of PG(3,9) with parameter 36; equivalently, by Lemma 2.9, every point of H∞ has degree exactly 36 and every affine point has degree 36 + 10k_P. By [AG39B, Lemma 2.3(c)] the union L ∪ Line(H∞) with the 91 lines of the plane at infinity is a class of PG(3,9) of parameter 37. Nothing here decides whether a class of parameter 36 or 37 exists in PG(3,9).
+
+## 5. Symmetry: the reduction and what is decided
+
+The collineation group of AG(3,9) is AΓL(3,9), of order 2·9³·|GL(3,9)|. A class with a non-trivial stabiliser has one of prime order, so it suffices to exclude invariance under an element of prime order.
+
+**Lemma 5.1** ([AG39B, Appendix A]). Every subgroup of prime order of AΓL(3,9) is conjugate to one of twelve, generated by
+
+```
+v ↦ −v,   diag(−1,−1,1),   diag(−1,1,1),   v ↦ v^3,   v ↦ v + e1,   v ↦ v + v3 e1,
+v ↦ v + v3 e1 + e2,   v ↦ v + v3 e1 + e3,   v ↦ J3 v,   B ⊕ 1,   v ↦ ω^104 v,   v ↦ ω^56 v,
+```
+
+where J₃ is the regular unipotent matrix, B ∈ GL(2,9) has order 5, ω is a Singer element of GL(3,9), v₃ is the third coordinate of v, and v ↦ v^3 is the componentwise Frobenius map of GF(9). The orbit counts of the twelve on points, lines and planes are 365/3731/455, 369/3731/419, 405/3771/455, 378/3744/429, 243/2511/333, 297/2565/333, 243/2511/279, 243/2457/279, 249/2463/279, 153/1475/171, 105/1053/117 and 57/567/63.
+
+The maps and the counts above were recomputed in C5 (`sym12.py`); they agree with [AG39B, Appendix A]. The completeness of the list of twelve is cited from [AG39B, Appendix A] and not re-derived. Note that the working note [runbook] prints 405/3771/455 on the row labelled "homology" and 369/3731/419 on the row labelled "line2"; the counts of the two rows are exchanged there. The maps and the counts above are the ones we use, and the record names `homology` and `line2` of Table 3 keep the working note's maps, not the geometric names: `homology` is diag(−1,−1,1), the half-turn of Proposition 5.4, and `line2` is diag(−1,1,1), the homology.
+
+**Proposition 5.2** (point reflection). No class with parameter 36 is invariant under v ↦ 2c − v.
+
+*Proof.* Take the centre as origin. An invariant class has k_{−v} = k_v, so on each of the 91 lines through 0 the nine points contribute k₀ plus four pairs of equal index, and the line sum is k₀ + 2a. Its parity is that of k₀, and the two admissible values 0 and 9 have different parities, so all 91 lines through 0 have line sum 0 or all have line sum 9. The degree of 0 is then 0 or 91, but by Lemma 2.3 it is 36 + 10k₀, which is never 0 or 91. *q.e.d.*
+
+**Proposition 5.4** (the half-turn). No class with parameter 36 is invariant under an involution that fixes an affine line A pointwise and acts as −1 on a complementary direction plane: in coordinates, diag(−1,−1,1).
+
+*Proof.* Let g be such an involution, P ∈ A, and σ_P the plane through P on which g is the point reflection in P. The ten lines of σ_P through P are fixed by g and their points other than P come in pairs of equal index, so each has k-sum k_P + 2a ∈ {0,9} and is a class line exactly when k_P is odd. Of the eighty-one lines through P outside σ_P, one is A and the other eighty come in pairs with equal line sums. Hence u_P ≡ y_A + 10[k_P odd] ≡ y_A (mod 2), where y_A ∈ {0,1} is 1 exactly when A is a class line; but u_P = 10k_P + 36 is even, so y_A = 0 and Σ_{P∈A} k_P = 0. By Lemma 2.6 the number of class lines through P in σ_P is k_P + j_{σ_P}, which is 0 or 10. If k_P is even then k_P = −j_{σ_P} lies in [−7,−1] ∩ [−3,5], so k_P = −2; if k_P is odd then j_{σ_P} = 10 − k_P ≤ 7, so k_P ∈ {3,5}. Nine numbers from {−2,3,5} with sum 0 would need 5b + 7c = 18 with a + b + c = 9, which has no solution in non-negative integers. *q.e.d.*
+
+**Corollary 5.3.** No class with parameter 36 is invariant under an element of order 4 whose square is a point reflection or a conjugate of diag(−1,−1,1) (for example v ↦ ω¹⁸²v squares to −1): an invariant class would be invariant under its square (Propositions 5.2, 5.4).
+
+**Theorem 5.5.** A class with parameter 36 is invariant under no point reflection and under no conjugate of diag(−1,−1,1). If its stabiliser in AΓL(3,9) is non-trivial, it contains a conjugate of one of the ten subgroups of Table 3 that are marked not decided there.
+
+*Proof.* By Lemma 5.1 a non-trivial stabiliser contains an element of prime order, conjugate to one of the twelve maps. The point reflection −v is Proposition 5.2, and it is also excluded by satisfiability (Table 3, row `neg`). The half-turn diag(−1,−1,1) is Proposition 5.4, and it is also excluded by satisfiability: the encoding E1 of [step3] restricted to classes invariant under the group — one variable per orbit of points, lines and planes, the line rows, the plane rows and the profile rows generated once per orbit — is unsatisfiable for diag(−1,−1,1), and the unsatisfiability is certified by a DRAT proof checked by drat-trim and its LRAT by the verified checker cake_lpr (Table 3, row `homology`; §7, C3). For diag(−1,1,1) no certificate was obtained: its general-mode instance is one of the ten undecided classes. The same encoding is unsatisfiable for the twelve symmetry-restricted instances in the two-value case, where a class would be a set of type (3,6) and [AG39] says there is none; that regression, 12/12 on each machine, is §7, C2. *q.e.d.*
+
+The ten undecided instances are the honest limit of this text. Their sizes are those of the general encoding with the point line sums, 3.6 to 16.0 million clauses; each was built on both machines from the same code, and the instances are byte-identical (§7, C6). In a first campaign, stopped after 20 hours 27 minutes (15 December 2026, 11:38Z), the ten instances ran on h2 and seven of them (all but ord5, ord7 and ord13) ran on h1 with the same default seed 0; so the second host supplied no additional seed; the stops came at different moments, so the proof files differ in length. A second campaign used new seeds (11 on h1, 13 on h2) and ran each of the ten on each machine; it was stopped by the author's decision after 6 days 23 h 46 m on h1 and 6 days 23 h 44 m on h2 (15–22 December 2026, 13:32Z), with proofs reaching 18.3 GiB on h1 and 29.0 GiB on h2. Every one of the twenty logs of the second campaign ends without an s-line, so the state of each is *not decided*, which is not the same as satisfiable. They are recorded, not claimed: Table 3 marks each row with its state, `RUNS.md` in the deposit carries the sizes, the instance hashes and both campaigns, and §9 says what is missing.
+
+## 6. The open question
+
+The question of Problem 1.1 is still open.
+
+What a class with parameter 36 must look like is now fixed quite tightly: 3276 lines, 36 in every direction, indices in [−3,5] with moments sum k = 324 and sum k² = 1782, no plane free of class lines, plane types in [1,7] and the profile condition of Table 2 at every parallel class. The two-value case, in which k takes only the values −1 and 2, is the set of type (3,6) and is excluded by [AG39]; the class, if it exists, therefore has at least three index values and at least one point whose index is not −1 or 2.
+
+The search that would decide the question is out of reach at the budgets tried with the encodings we have. The two general-mode campaigns of §5 point the same way: neither 20 hours on the seeds tried nor about seven days on another decided any of the ten instances. The step-3 report [step3] measured the cost of a cube-level normal-form search: the general encoding with line sums is reported there as more than four times slower than the AG39-style encoding on AG39's own cube, and none of the five cube levels tried — the AG39 cube with general domains, a sampled B-set cube, a plane of type 1, a point of index 5 and a fixed profile — was decided in ten to twenty minutes, nor was the positive control (the vertical quotient of a known class with parameter 40) refound in ten minutes. The runbook's stop rule [runbook] is that if no cube is decided within 24 hours of CP-SAT with 32 workers and the B-set cube is not decided within 72 hours of kissat, the full question is out of reach with these encodings; we ran the five cubes at a much smaller budget (600 s of CP-SAT with 32 workers and 1200 s of kissat per cube, §7) and only recorded that no cube was decided at that budget, so no normal-form search is sized by these runs.
+
+Two routes remain. A mathematical one: prove that some extreme index must occur — k = 5, k = −3, a plane of type 1 or of type 7 — which would restrict the search to a small normal form (whether that search is then feasible is not shown here). A computational one: improve the encoding, for instance by adding the residue information that k mod 3 lies in the dual of the ternary line code, of dimension 176 (reported in [step3]), which is too large to enumerate directly but might be usable through a few strong linear functionals.
+
+## 7. Verification
+
+All records are in the deposit under `verification/` (and the layer records REVIEW_TRIAGE.md, LAYER13_BLIND.md, LAYER14.md, LAYER15_CLAIMS.md, STATEMENT_SHEET.md at its root); every number below is a line of `verification/results_h1.jsonl` or `verification/results_h2.jsonl`, of `RUNS.md`, or of the check record named in the table (numbers quoted from [step3] are marked as such). The paper was reviewed independently (layer 12: three full reports on one frozen text), its statements were blind-restated (layer 13) and restatement-audited (layer 14) and its claims checked against the prior-art gate (layer 15); there is no Lean object for layers 10 and 11.
+
+Machines: the computations were run on two independent machines, called h1 and h2 in the records — h1 with 32 x86-64 cores and 30 GB of memory, h2 with 18 arm64 cores and 48 GB. Solvers and checkers, the same on both machines: kissat 4.0.4 (commit `8af8e56f`), drat-trim (commit `2e3b2dc0`), cake_lpr (release of 1 November 2026; HOL4 `9783a499`, CakeML `665f9b21`) and CP-SAT 9.15.6755 (second model, check C9). cake_lpr is invoked with `--CML_HEAP_SIZE=8000` (MiB) on these sixteen-million-clause instances, because its default heap runs out at this size; the 41-million-clause control of C1 needs `--CML_HEAP_SIZE=20000`. The check records written with the option set carry the value in a `heap` field.
+
+| check | what it establishes | result |
+|---|---|---|
+| C0 smoke | the gadget tests of the encoding (C0a) and the twelve group actions (C0b) | 9 gadget families, 0 failures; 12/12 orbit counts agree |
+| C1 controls | the encoding fixes all 7371 line variables to the known class of parameter 40 | x = 40 accepted (SAT, 5.5 s); one of those fixed bits changed from 1 to 0: UNSAT, DRAT verified by drat-trim and its LRAT by cake_lpr (heap 20000) |
+| C2 regression | the two-value case, the twelve symmetry-restricted instances (a regression against a consequence of [AG39], not a re-derivation of its theorem) | 12/12 unsatisfiable, drat-trim VERIFIED, cake_lpr VERIFIED |
+| C3 general | the general case, one instance per class (Theorem 5.5) | 2/12 SAT-decided: `neg` and `homology` = diag(−1,−1,1), the half-turn, both UNSAT with drat-trim and cake_lpr VERIFIED; the half-turn is also Proposition 5.4; 10 recorded as not decided after a 20-hour campaign and a second, seeded campaign of seven days |
+| C4 index model | the lemmas of §2 re-checked on the known class of parameter 40 | degrees and moments exact; plane types 3, 4, 6; Lemmas 2.4, 2.7, 2.8 with equality; flag bounds hold on every flag |
+| C5 groups | the twelve orbit counts of Lemma 5.1 | exact match on points, lines and planes (same run as C0b) |
+| C6 cross-host | the two machines generate the same instance | CNF byte-identical for all twelve classes; no second CNF encoding |
+| C7 spectrum | the moment filter of Theorem 3.1 | 34 candidates, 16 survive (the CP-SAT status of each is recorded; no UNKNOWN); the step from 16 to 8 is the cited list through Lemma 2.11 |
+| C8 profiles | the twelve profiles of Theorem 4.1(3) | 12 moment-admissible multisets, entries in [1,7] |
+| C9 second model | the index model in CP-SAT, one instance per class (900 s cap; repeated runs listed in `RUNS.md`) | INFEASIBLE for `neg` (1 s), `homology` (132 s) and `ord13` (90 s and 62 s in its two runs); UNKNOWN for the others; no certificate, and no result of C9 is used in any proof |
+
+The instances were generated on each machine from the same code, and the CNF files are byte-identical for all twelve classes (C6), which fixes the encoding; the variable and clause counts of all twelve classes agree with Table 1 of [runbook]. The SHA-256 prefixes of that table could not be reproduced for our files (the DIMACS comment line is part of the hashed bytes and the note does not record the comment it used), so we do not claim the bytes are the old ones; our hashes are in `verification/cnf_sha256.txt`.
+
+
+**Table 3.** The twelve general-mode instances of Theorem 5.5 (x = 36, vertical flags, point line
+sums, orbit quotient by the group of Lemma 5.1).
+
+| class | generator | order | vars | clauses | SAT | s | proof MB | drat-trim | cake_lpr | machine |
+|---|---|---|---|---|---|---|---|---|---|---|
+| neg | −v | 2 | 1,014,543 | 15,917,899 | UNSAT | 308 | 144 | VERIFIED | VERIFIED | h1 |
+| homology | diag(−1,−1,1) | 2 | 994,159 | 15,825,307 | UNSAT | 646 | 87 | VERIFIED | VERIFIED | h1 |
+| line2 | diag(−1,1,1) | 2 | 1,014,127 | 16,039,371 | not decided |  |  | — | — |  |
+| baer | v ↦ v³ | 2 | 1,000,310 | 15,892,929 | not decided |  |  | — | — |  |
+| trans | v ↦ v+e₁ | 3 | 698,075 | 10,782,675 | not decided |  |  | — | — |  |
+| tv | v ↦ v+v₃e₁ | 3 | 844,577 | 12,123,171 | not decided |  |  | — | — |  |
+| tvb2 | v ↦ v+v₃e₁+e₂ | 3 | 815,795 | 11,824,821 | not decided |  |  | — | — |  |
+| tvb3 | v ↦ v+v₃e₁+e₃ | 3 | 805,265 | 11,620,107 | not decided |  |  | — | — |  |
+| j3 | J₃v | 3 | 796,553 | 11,569,131 | not decided |  |  | — | — |  |
+| ord5 | B ⊕ 1 | 5 | 394,319 | 6,262,459 | not decided |  |  | — | — |  |
+| ord7 | ω¹⁰⁴v | 7 | 417,923 | 5,567,523 | not decided |  |  | — | — |  |
+| ord13 | ω⁵⁶v | 13 | 305,117 | 3,638,523 | not decided |  |  | — | — |  |
+
+The row `homology` (diag(−1,−1,1), the half-turn) is settled both by its satisfiability run and by Proposition 5.4; the row `line2` (diag(−1,1,1)) is one of the ten undecided classes.
+
+Table 3 gives the runs. The largest instance has 16.0 million clauses; the `s` column is the driver's elapsed time to reaping (the wall-clock time on one core per class, an upper bound for a queued run), and the proof checks are those of the machine named. The comments of the campaign-1 `stopped` records were written by the stopping script and are not reproduced by the deposited driver.
+
+The ten general-mode instances that SAT did not decide were searched in two campaigns. In the first campaign (started 14 December, stopped after 20 hours 27 minutes on 15 December 2026 at 11:38Z; proofs 1.5–3.7 GiB on h1 and 3.2–7.6 GiB on h2) the ten instances ran on h2 and seven of them (all but ord5, ord7 and ord13) ran on h1, both machines with the default seed 0; so the second host supplied no additional seed; the stops came at different moments, so the proof files differ in length. Because of that determinism the second campaign was launched with new seeds — seed 11 on h1 and seed 13 on h2, ten instances on each machine — and ran from 15 December 2026, 13:46Z (h2: 13:48Z), to 22 December 2026, 13:32Z, 6 days 23 h 46 m on h1 and 6 days 23 h 44 m on h2, with no time limit; it was stopped by the author's decision. No log of either campaign has an s-line — 0 of 10 decided in either campaign. At the stop the partial DRAT files of the second campaign had reached 7.1–18.3 GiB on h1 and 13.1–29.0 GiB on h2 (120.3 and 196.5 GiB in all); they are partial search output, not certificates, and nothing is claimed about the ten instances. `RUNS.md` lists the final sizes, the instance hashes and the process ids, and `verification/campaign2_stop.json` holds the stop record.
+
+Run D (the five cubes, §6) was run at 600 s of CP-SAT with 32 workers and 1200 s of kissat per cube, far below the runbook's stop budget; no cube was decided, and we report it as a measurement of the encodings, not as a step towards the theorem; no separate outcome record of Run D is deposited and its numbers are those of [step3]. The nine cubes of the split of the `tvb3` instance (the index of one point orbit fixed to each of its nine values) were also run, and `RUNS.md` records 6018–6078 s of kissat per cube with no answer in any of the nine, so none was decided within about 100 minutes.
+
+What was not done: there is no Lean formalisation of any statement in this paper; layers 10 and 11 have no object. The proofs of §2, §4 and §5 are prose; Theorems 3.1 (moment filter C7) and 4.1(3) (C8) rest in part on machine records, each a program in the deposit with its output, and Theorem 5.5 rests on Propositions 5.2, 5.4 and Lemma 5.1 (the two SAT certificates agree with two of its cases). C1 fixes the entire line vector of the known class of parameter 40 and changes one bit; it is not a search test, and no satisfiable control exercises the orbit-quotient path (the two SAT-certified general exclusions, `neg` and `homology`, also have the hand proofs of Propositions 5.2 and 5.4, so Theorem 5.5 does not rest on them). The twelve general runs use the encoding of [step3] unchanged except for the twelve group actions, which are ours; C9 reports INFEASIBLE for `ord13` twice as an uncertified solver answer. No HiGHS run is reported. A class invariant under the quotient group has k and the line indicators constant on the orbits, and then every row of the quotient encoding is the corresponding row of E1 on the orbit values with multiplicities; conversely, as in [step3, §1], the C1 rows, the vertical flag rows and the C3 profile rows of E1 give (S1) and fix the parameter x, so a solution of the quotient encoding is an invariant class. The gadget tests and the symmetry reduction are those of [step3] and `sym12.py`.
+
+## 8. Prior art
+
+Cameron–Liebler line classes of projective spaces are Cameron and Liebler's (1982). The affine case is not new: D'haeseleer, Mannaert, Storme and Švob [DMSS20] define Cameron–Liebler line classes in AG(3,q) by a constant intersection property with line spreads (Definition 3.1), prove that an affine class is a class of PG(3,q) with the same parameter (Theorem 3.2), give equivalent descriptions (Theorem 4.1), and prove the congruences |line(π) ∩ L| ≡ 0 (mod q+1) and |star(p) ∩ L| ≡ x (mod q+1) (Lemma 4.4) from which the integer index k_P and the plane type j_σ of §2 are read; they also give classification results and construct an example from projective classes. D'haeseleer and Ihringer [DI21] study Cameron–Liebler k-sets in AG(n,q) in the same spirit, and the survey [Ih24] collects the state of the art. Definition 2.1 and Lemmas 2.2, 2.3, 2.5 and 2.6 are therefore a re-derivation of the index form of [DMSS20]; we claim no priority for them.
+
+What is *not* settled by that literature, as far as the searches below reach, is the parameter 36 case of AG(3,9). The gate record of [AG39] checked the congruence result [DMSS20, Corollary 4.3], x(x−1) ≡ 0 (mod 20), and found that 36 is not excluded by it.
+
+Searches run for this paper, 14 December 2026: a full-text web search for "affine Cameron–Liebler" with "AG(3,9)" and for "Cameron–Liebler line class parameter 36" (the six results inspected were [DMSS20], [DI21], [Ih24], Rodgers, Feng and the CDC 2021 talk of Mannaert); arXiv listings for 2002.02700, 2411.16288 and 1406.6526; and the bibliographies of [AG39B] and [CL8] entry by entry. Coverage limits: a search cannot see a result stated inside a paper on a different space, and no result of this paper should be read as a claim of first-ness. The statements we have not seen elsewhere are the affine spectrum of Theorem 3.1, the per-plane second moment of Lemma 2.7 in this exact form, the twelve profiles of Theorem 4.1(3), Proposition 5.4, and Theorem 5.5.
+
+## 9. What is not claimed
+
+No Lean formalisation. Ten of the twelve instances of Theorem 5.5 are not decided: their general-mode SAT runs were stopped after twenty hours and seven days in two campaigns (proofs of 1.5–3.7 GiB on h1 and 3.2–7.6 GiB on h2 for the first, 7.1–18.3 GiB on h1 and 13.1–29.0 GiB on h2 for the second), and no claim is made about them; the partial DRAT files are not certificates. The second model (C9) reports INFEASIBLE for `ord13` twice; it is an uncertified solver answer and is not used. The spectrum of Theorem 3.1 uses the projective parameter list of [AG39B, §9], cited and not re-derived, through the projective-completion lemma (Lemma 2.11); the completeness of the list of prime-order classes in Lemma 5.1 is cited from [AG39B, Appendix A] and not re-derived (only its orbit counts are re-checked, C5). The existence question is untouched, and Remark 4.3 states only the transfer to PG(3,9) and the parameter 37 of L ∪ Line(H∞), nothing about the general classes of PG(3,9). The step-3 encoding and its measurements are used as they stand; we did not rebuild the AG39-style encoding, and the timing comparisons of §6 are those of [step3]. No HiGHS run is reported. No satisfiable control exercises the orbit-quotient path, and C1 fixes the whole line vector instead of imposing a single absent line.
+
+## Acknowledgements and use of AI
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python checking scripts, to run the prior-art searches, the numerical checks and the verification battery, and to draft this paper. The research idea, the choice of problem and the direction of the work were the author's, and the assistant worked under the author's direction throughout. The author reviewed the paper, checked each numbered statement against its informal counterpart by hand, and takes responsibility for all content. Every formalised statement is checked by the Lean kernel; where a numbered result has no Lean formalisation, the paper says so in its verification section. No numbered result of this paper is stated in Lean or checked by the Lean kernel: none has a Lean formalisation, and each rests on its prose proof, on a checked machine computation recorded in the deposit, or on both; §7 says which, and there is no Lean counterpart against which they could be checked.
+
+## References
+
+* P. J. Cameron and R. A. Liebler, *Tactical decompositions and orbits of projective groups*, Linear Algebra Appl. 46 (1982) 91–102.
+* J. Bald, *There is no set of type (3,6) in AG(3,9)*, preprint, 2026; deposit and proofs at github.com/jpbald93/ag39-type36-lean. [AG39]
+* J. Bald, *Affine two-intersection sets and the q = 9 Cameron–Liebler classes in PG(n,9), n ≥ 4: a machine-checked reduction*, preprint, 2026. [AG39B]
+* J. Bald, *Cameron–Liebler line classes of PG(n,7) and PG(n,8)*, preprint, 2026 (v1.2.4). [CL8]
+* J. Bald, *Affine Cameron–Liebler classes of AG(3,9) with parameter 36: encodings, regression against AG39, first probes* (step 3), working note, 14 December 2026. [step3]
+* J. Bald, *Runbook: machine runs for the AG(3,9) paper*, working note, 14 December 2026. [runbook]
+* A. Biere, K. Fazekas, M. Fleury and M. Heisinger, *CaDiCaL, kissat, paracooba, plingeling and treengeling entering the SAT Competition 2020*, SAT Competition 2020.
+* J. D'haeseleer, J. Mannaert, L. Storme and A. Švob, *Cameron–Liebler line classes in AG(3,q)*, Finite Fields Appl. 67 (2020) 101706; arXiv:2002.02700. [DMSS20]
+* J. D'haeseleer and F. Ihringer, *Cameron–Liebler k-sets in AG(n,q)*, Electron. J. Combin. 28(4) (2021) P4.11. [DI21]
+* F. Ihringer, *A survey of Cameron–Liebler sets and low degree Boolean functions in Grassmann graphs*, arXiv:2411.16288. [Ih24]
+* M. J. H. Heule, *The DRAT format and DRAT-trim checker*, arXiv:1610.06229.
+* Y. K. Tan, M. J. H. Heule and M. O. Myreen, *cake_lpr: verified propagation redundancy checking in CakeML*, in Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2021), LNCS 12652.
+* M. Rodgers, *Cameron–Liebler line classes*, arXiv:2006.16352.
+* T. Feng, K. Momihara and Q. Xiang, *Cameron–Liebler line classes with parameter x = (q²−1)/2*, arXiv:1406.6526.
+* Google OR-Tools, CP-SAT solver, version 9.15.6755.
+
+VERIFICATION RECORD (verbatim):
+
+# Verification record — affine CL classes of AG(3,9), parameter 36
+
+Everything in this file is a pointer to a command and its output. The two machines are called
+h1 and h2 in the records (no other name is used for them):
+
+* h1 — x86-64, 32 cores, 30 GB, kissat 4.0.4 (`~/ag39/tools/kissat/build/kissat`), drat-trim
+  (`~/ag39/tools/drat-trim/drat-trim`), cake_lpr (`~/cake_lpr/cake_lpr`), Python 3.14.3, root
+  `~/acl36`.
+* h2 — arm64, 18 cores, 48 GB, the same three binaries under the same relative paths, Python
+  3.12.15, root `~/acl36`.
+
+The instance generator is `code/acl_cnf.py` (unchanged from the step-3 package), driven by
+`code/campaign.py`; the twelve group actions are `code/sym12.py` (new; checked against the orbit
+table); the second model is `code/orbit_ip.py` (CP-SAT, unchanged except that it now accepts the
+twelve names) and `code/orbit_mip.py` (HiGHS, no run reported). The class names follow the working
+note: `homology` is diag(−1,−1,1) (the half-turn, 9 fixed points, 369/3731/419 orbits) and
+`line2` is diag(−1,1,1) (the homology, 81 fixed points, 405/3771/455 orbits).
+
+## Checks and where each one is recorded
+
+| id | check | command | record |
+|---|---|---|---|
+| C0a | gadget tests of the encoding | `python3 test_gadgets.py` | console, 9 families, 0 failures |
+| C0b / C5 | the twelve group actions and orbit counts | `python3 sym12.py` | `verification/sym12_h1.txt`, `sym12_h2.txt`, 12/12 counts match |
+| C1 | controls: x = 40 line vector fixed accepted, one bit changed rejected | `python3 campaign.py controls` | `verification/results_h1.jsonl`, `results_h2.jsonl` kind=`control`; DRAT/LRAT of the negative control checked separately (heap 20000) |
+| C2 | two-weight regression, twelve symmetry-restricted instances | `campaign.py gen/sat/check --mode two` | `results_h1.jsonl`, `results_h2.jsonl`, `kind=sat|check` |
+| C3 | general case, 12 instances (Theorem 5.5) | `campaign.py gen/sat/check --mode general` | same files, `mode=general` |
+| C4 | the lemmas of §2 on a known class of parameter 40 | `python3 index_check.py` | `verification/index_check.json` |
+| C6 | cross-machine identity of instances | `sha256sum` on both machines | `verification/cnf_sha256.txt`, proof column of `RUNS.md` |
+| C7 | parameter moment filter of Theorem 3.1 | `python3 spectrum_check.py` | `verification/spectrum_check.json` (34 → 16; `UNKNOWN` statuses kept; none occurred) |
+| C8 | the twelve profiles | `python3 spectrum_check.py` (B) | `verification/spectrum_check.json` (`profiles36`) |
+| C9 | second model per class | `orbit_ip.py <group> 36 900` on h2 | `verification/cpsat_h2.log` (repeated runs listed in `RUNS.md`) |
+
+## What the runs establish, exactly
+
+* C2: twelve two-weight instances (parameter 36, k ∈ {−1,2}, the AG39 case) with the orbit quotient
+  by one of the twelve prime-order groups are unsatisfiable, 12/12 on each machine, each proof
+  checked by drat-trim and cake_lpr (the check column in `RUNS.md` A1 is filled on one machine per
+  class). This is a regression against a consequence of [AG39] (the symmetric two-weight classes
+  are empty); it is not a re-derivation of [AG39]'s theorem, which makes no symmetry assumption.
+* C3: twelve general instances, one per conjugacy class of prime-order subgroups. Two are SAT-decided:
+  `neg` (point reflection) and `homology` = diag(−1,−1,1) (the half-turn), unsatisfiable, drat-trim
+  and cake_lpr VERIFIED on h1; the half-turn is also excluded by the hand proof of Proposition 5.4.
+  The remaining ten (`line2` = diag(−1,1,1) among them) are not decided by the SAT searches (below).
+  The hand proofs of Propositions 5.2 and 5.4 prove Theorem 5.5 without the two certificates.
+* C1: the encoding fixes all 7371 line variables to a known class with parameter 40 and accepts it
+  (SAT in 5.5 s); changing one of those fixed bits from 1 to 0 gives an unsatisfiable instance
+  (3.2 s), whose DRAT was checked by drat-trim (16 s, LRAT byte-identical to the stored one) and
+  cake_lpr (48.7 s, `--CML_HEAP_SIZE=20000`; heap 8000 exhausts on this 41-million-clause control).
+  It is a unit-consistency test of the encoding, not a search test, and it does not exercise the
+  orbit-quotient path. See `verification/cert_provenance.txt`.
+* C4: on the same class, the index computed from the line sums is integral with values in [−4,2], the
+  degrees are 40 + 10k, the plane types are 3, 4 and 6, every parallel class has profile
+  3 3 3 3 4 6 6 6 6, the identities of Lemmas 2.4, 2.7 and 2.8 hold with equality, and the flag
+  bounds hold on every flag.
+* C7: of the 34 parameters in [0,81] with x ≡ 0,1,5,6 (mod 10), exactly sixteen admit the box and
+  moment conditions of Lemmas 2.3 and 2.4 (a CP-SAT model over the multiplicities, exact on
+  integers; the status of every case is recorded and no status was UNKNOWN). Combining these with
+  the projective list of [AG39B, §9] (via the projective-completion Lemma 2.11 and the complement
+  Lemma 2.10) leaves the eight values of Theorem 3.1. The projective list is cited, not re-derived.
+* C8: the twelve profiles of Theorem 4.1(3) are the moment-admissible multisets (sum 36, sum of
+  squares 162, entries in [1,7]); the recorded output agrees with Table 2.
+* C9: the index model in CP-SAT, restricted to each group, returns INFEASIBLE for `neg`, `homology`
+  and `ord13` (90 s and 62 s in the two `ord13` runs), and UNKNOWN for the other classes at the
+  900 s cap. These answers carry no certificate and are not used in any proof; the `ord13` SAT
+  instance remains undecided.
+
+## The two campaigns on the ten undecided general-mode instances
+
+Neither campaign produced an s-line in any log: 0 of 10 decided in either campaign. The records are
+`RUNS.md` and `verification/results_h1.jsonl` / `results_h2.jsonl` (the campaign-1 `stopped`
+records); the second campaign has its own stop record, `verification/campaign2_stop.json`.
+
+* Campaign 1: default seed 0 on both machines; the ten instances ran on h2 and seven of them (baer,
+  j3, line2, trans, tv, tvb2, tvb3) on h1. Since kissat is deterministic, the shared instances
+  produced identical output. It was stopped on 15 December 2026 at 11:38Z, after 20 h 27 m. Proof
+  files then: 1.5–3.7 GiB on h1 and 3.2–7.6 GiB on h2 (14 stopped records). Each stopped record's
+  `note` field reads "stopped at the 7:30 AM EST deadline"; the recorded `ts` is the true instant,
+  11:38Z (about 50 minutes before that deadline), and the note is not used.
+* Campaign 2: new seeds because kissat is deterministic — seed 11 on h1, seed 13 on h2; launched
+  15 December 2026 at 13:46:33Z (h1; h2 at 13:48:42Z) and stopped on 22 December 2026 at 13:32:21Z
+  (h1; h2 at 13:32:26Z) by the author's decision, after 6 d 23 h 45 m 48 s (h1) and 6 d 23 h 43 m
+  44 s (h2). Process ids stopped: on h1 campaign.py pid 2210137 and kissat pids 2210138–2210147;
+  on h2 campaign.py pid 26193 and kissat pids 26194–26203; the local monitor of the run was
+  stopped as well. Final proof sizes (bytes, partial DRAT output, NOT certificates):
+
+  | class | h1 bytes | h2 bytes |
+  |---|---|---|
+  | baer | 7,610,564,608 | 14,054,064,128 |
+  | j3 | 9,206,497,280 | 15,852,371,968 |
+  | line2 | 10,734,272,512 | 19,056,820,224 |
+  | ord13 | 17,939,038,208 | 27,321,696,256 |
+  | ord5 | 19,659,751,424 | 31,112,298,496 |
+  | ord7 | 11,280,580,608 | 18,107,858,944 |
+  | trans | 18,084,790,272 | 27,194,818,560 |
+  | tv | 15,976,103,936 | 25,964,838,912 |
+  | tvb2 | 9,572,450,304 | 16,464,740,352 |
+  | tvb3 | 9,090,105,344 | 15,820,914,688 |
+
+  Totals: h1 129,154,154,496 bytes (120.3 GiB), h2 210,950,422,528 bytes (196.5 GiB).
+
+  No certificate was produced for any of the ten; the partial proofs establish nothing and are not
+  used in the paper except as sizes.
+
+## Provenance of the two general-mode certificates (re-checked 2026-12-22)
+
+`verification/cert_provenance.txt`. On h1, the SHA-256 of `cnf/general_neg.cnf`,
+`proofs/general_neg.drat` and `proofs/general_neg.lrat` equal the values recorded in
+`results_h1.jsonl` (and likewise for `homology`). Fresh runs of drat-trim on the stored DRAT files
+printed `s VERIFIED` and wrote an LRAT byte-identical to the stored one; cake_lpr
+(`--CML_HEAP_SIZE=8000`) on the stored LRAT files printed `s VERIFIED UNSAT` (neg 19 s, homology
+16 s). Both certificates therefore still verify as recorded. The control `x40_negctl` was re-checked
+too: drat-trim VERIFIED and cake_lpr VERIFIED UNSAT at heap 20000.
+
+## What was not done
+
+* No Lean file. The paper's numbered results rest on prose proofs, on the machine records above, or
+  on both. Layers 10 and 11 have no object.
+* The ten undecided general-mode instances remain undecided by the SAT searches; two campaigns
+  (20 h and about 7 days, seeds 0 and 11/13) produced no answer for any of them. C9's INFEASIBLE
+  answers for `neg`, `homology` and `ord13` are uncertified.
+* No HiGHS run is reported.
+* The AG39-style encoding (`ag39_style.py`) was not rebuilt or re-timed; the timing comparison of §6
+  is quoted from the step-3 report.
+* Run D (the five cubes) was run at 600 s of CP-SAT and 1200 s of kissat per cube, far below the
+  runbook's 24 h / 72 h stop budget. It measures the encodings and nothing more. The `tvb3` split
+  cubes are recorded at 6018–6078 s of kissat with no answer.
+* No satisfiable control exercises the orbit-quotient path; C1 fixes the whole line vector; C2 is
+  symmetry-restricted. The two SAT-certified general exclusions are not load-bearing (the hand
+  proofs of Propositions 5.2 and 5.4 cover the same two classes).
+* The AI statement in the paper is the canonical house paragraph plus the scope sentence for a paper
+  with no Lean formalisation: no numbered result is stated in Lean or checked by the Lean kernel.
+  The title warns in the format checker because it does not say "… in Lean 4"; nothing is formalised.
+
+## Deliberate departures from the house format
+
+1. The title does not say "… in Lean 4" because nothing is formalised; the checker warns.
+2. `pdftotext` opens with "Aﬀine" (the ﬀ ligature), so the checker's title test warns; page 1 carries the
+   title, the author block, the ORCID and the date.
+
+
+RUNS RECORD (verbatim):
+
+# Runs
+
+`results_h1.jsonl` and `results_h2.jsonl` hold the raw records. The two machines are h1, a 32-core x86-64 machine with 30 GB of memory, and h2, an 18-core arm64 machine with 48 GB; no other name is used for them here. The `s` column is the driver's elapsed time to reaping (wall-clock seconds on one core per class; an upper bound for a queued run, the solve time for a single run); "proof" is the DRAT size in MiB; the checks are drat-trim (DRAT → LRAT) and cake_lpr on that LRAT. A verification is shown on the machine where it was made: for the nine classes whose check column is filled on h2 the same instance was also solved unsatisfiable on h1, and the three checked on h1 were also solved on h2.
+
+## A1 (runbook) — two-weight regression (parameter 36 with k ∈ {−1,2}; twelve symmetry-restricted instances; [AG39] says none)
+
+| class | generator | h1 | s | proof MB | drat / cake | h2 | s | proof MB | drat / cake |
+|---|---|---|---|---|---|---|---|---|---|
+| neg | −v | UNSAT | 7.1 | 180 | VERIFIED / VERIFIED | UNSAT | 4.0 | 180 |  |
+| homology | diag(−1,−1,1) | UNSAT | 7.3 | 178 | VERIFIED / VERIFIED | UNSAT | 4.2 | 178 |  |
+| line2 | diag(−1,1,1) | UNSAT | 69.6 | 352 | VERIFIED / VERIFIED | UNSAT | 39.1 | 352 |  |
+| baer | v ↦ v³ | UNSAT | 92.7 | 324 |  | UNSAT | 47.5 | 324 | VERIFIED / VERIFIED |
+| trans | v ↦ v+e₁ | UNSAT | 93.0 | 186 |  | UNSAT | 43.6 | 186 | VERIFIED / VERIFIED |
+| tv | v ↦ v+v₃e₁ | UNSAT | 93.2 | 130 |  | UNSAT | 43.6 | 130 | VERIFIED / VERIFIED |
+| tvb2 | v ↦ v+v₃e₁+e₂ | UNSAT | 86.0 | 169 |  | UNSAT | 8.7 | 169 | VERIFIED / VERIFIED |
+| tvb3 | v ↦ v+v₃e₁+e₃ | UNSAT | 3507.8 | 2447 |  | UNSAT | 1762.4 | 2447 | VERIFIED / VERIFIED |
+| j3 | J₃v | UNSAT | 3447.2 | 274 |  | UNSAT | 1763.3 | 274 | VERIFIED / VERIFIED |
+| ord5 | B ⊕ 1 | UNSAT | 3424.6 | 70 |  | UNSAT | 1763.4 | 70 | VERIFIED / VERIFIED |
+| ord7 | ω¹⁰⁴v | UNSAT | 3424.5 | 96 |  | UNSAT | 1763.3 | 96 | VERIFIED / VERIFIED |
+| ord13 | ω⁵⁶v | UNSAT | 3424.4 | 51 |  | UNSAT | 8.9 | 51 | VERIFIED / VERIFIED |
+
+## A2 (runbook) — general case, one instance per conjugacy class (Theorem 5.5)
+
+| class | generator | order | vars | clauses | SAT | s | proof MB | drat-trim | cake_lpr | host |
+|---|---|---|---|---|---|---|---|---|---|---|
+| neg | −v | 2 | 1,014,543 | 15,917,899 | UNSAT | 307.7 | 144 | VERIFIED | VERIFIED | h1 |
+| homology | diag(−1,−1,1) | 2 | 994,159 | 15,825,307 | UNSAT | 646.3 | 87 | VERIFIED | VERIFIED | h1 |
+| line2 | diag(−1,1,1) | 2 | 1,014,127 | 16,039,371 | not decided |  |  |  |  |  |
+| baer | v ↦ v³ | 2 | 1,000,310 | 15,892,929 | not decided |  |  |  |  |  |
+| trans | v ↦ v+e₁ | 3 | 698,075 | 10,782,675 | not decided |  |  |  |  |  |
+| tv | v ↦ v+v₃e₁ | 3 | 844,577 | 12,123,171 | not decided |  |  |  |  |  |
+| tvb2 | v ↦ v+v₃e₁+e₂ | 3 | 815,795 | 11,824,821 | not decided |  |  |  |  |  |
+| tvb3 | v ↦ v+v₃e₁+e₃ | 3 | 805,265 | 11,620,107 | not decided |  |  |  |  |  |
+| j3 | J₃v | 3 | 796,553 | 11,569,131 | not decided |  |  |  |  |  |
+| ord5 | B ⊕ 1 | 5 | 394,319 | 6,262,459 | not decided |  |  |  |  |  |
+| ord7 | ω¹⁰⁴v | 7 | 417,923 | 5,567,523 | not decided |  |  |  |  |  |
+| ord13 | ω⁵⁶v | 13 | 305,117 | 3,638,523 | not decided |  |  |  |  |  |
+
+## The ten undecided runs (campaign 1)
+
+The stopped records (14 of the 20 class/host pairs: campaign 1 ran the ten instances on h2 and seven on h1, at the default seed 0) were written when the first campaign was stopped on 15 December 2026 at 11:38Z (06:38 EST), 20 hours and 27 minutes after they started and about 50 minutes before the 07:30 EST deadline the author had set; each log ends without an s-line, so the state is not decided. The proof sizes are those of the moment the runs were stopped. The `note` field of each stopped record reads "stopped at the 7:30 AM EST deadline"; the recorded `ts` is the true instant, 11:38Z, so the stop was early and that note overstates it. The timestamps were not altered.
+
+| class | machine | hours | proof GiB |
+|---|---|---|---|
+| baer | h1 | 20.4 | 1.6 |
+| baer | h2 | 20.4 | 3.3 |
+| j3 | h1 | 20.4 | 1.5 |
+| j3 | h2 | 20.4 | 3.2 |
+| line2 | h1 | 20.4 | 1.9 |
+| line2 | h2 | 20.4 | 4.4 |
+| ord13 | h2 | 20.4 | 6.3 |
+| ord5 | h2 | 20.4 | 7.6 |
+| ord7 | h2 | 20.4 | 4.3 |
+| trans | h1 | 20.4 | 3.7 |
+| trans | h2 | 20.4 | 7.4 |
+| tv | h1 | 20.4 | 3.1 |
+| tvb2 | h1 | 20.4 | 1.9 |
+| tvb3 | h1 | 20.4 | 1.7 |
+
+## Campaign 2 — seeded restart of the ten undecided classes
+
+The ten classes undecided after campaign 1 were relaunched with new seeds because kissat is deterministic: seed 11 on h1 and seed 13 on h2, ten instances on each machine. They ran from 15 December 2026 13:46Z to 22 December 2026 13:32Z (6 days 23 hours 46 minutes on h1, 44 minutes on h2), with no time limit, and were stopped by the author's decision. No s-line appeared in any of the twenty logs: 0 of 10 decided. The DRAT files listed below are partial search output, not certificates, and nothing is claimed about the ten classes. Stopped processes: h1 campaign.py pid 2210137, kissat pids 2210138–2210147; h2 campaign.py pid 26193, kissat pids 26194–26203; the local monitor was stopped too. Record: `verification/campaign2_stop.json`.
+
+| class | h1 pid | h1 proof bytes | h1 proof GiB | h2 pid | h2 proof bytes | h2 proof GiB |
+|---|---|---|---|---|---|---|
+| baer | 2210139 | 7,610,564,608 | 7.1 | 26195 | 14,054,064,128 | 13.1 |
+| j3 | 2210144 | 9,206,497,280 | 8.6 | 26200 | 15,852,371,968 | 14.8 |
+| line2 | 2210138 | 10,734,272,512 | 10.0 | 26194 | 19,056,820,224 | 17.7 |
+| ord13 | 2210147 | 17,939,038,208 | 16.7 | 26203 | 27,321,696,256 | 25.4 |
+| ord5 | 2210145 | 19,659,751,424 | 18.3 | 26201 | 31,112,298,496 | 29.0 |
+| ord7 | 2210146 | 11,280,580,608 | 10.5 | 26202 | 18,107,858,944 | 16.9 |
+| trans | 2210140 | 18,084,790,272 | 16.8 | 26196 | 27,194,818,560 | 25.3 |
+| tv | 2210141 | 15,976,103,936 | 14.9 | 26197 | 25,964,838,912 | 24.2 |
+| tvb2 | 2210142 | 9,572,450,304 | 8.9 | 26198 | 16,464,740,352 | 15.3 |
+| tvb3 | 2210143 | 9,090,105,344 | 8.5 | 26199 | 15,820,914,688 | 14.7 |
+
+Totals: h1 129,154,154,496 bytes (120.3 GiB), h2 210,950,422,528 bytes (196.5 GiB). The class names are the runbook's: `homology` is diag(−1,−1,1), the half-turn (also excluded by Proposition 5.4), and `line2` is diag(−1,1,1); the `line2` instance is one of the ten undecided classes.
+
+## The split of the tvb3 instance into nine cubes
+
+The index of the orbit of the origin under v ↦ v + v₃e₁ + e₃ takes one of nine values; the nine instances with that value fixed exhaust the possibilities, so nine unsatisfiable cubes imply the instance itself is unsatisfiable.
+
+| cube | answer | s | proof MB |
+|---|---|---|---|
+| tvb3_k-1 |  | 6066.1 | 262 |
+| tvb3_k-2 |  | 6072.2 | 260 |
+| tvb3_k-3 |  | 6078.0 | 261 |
+| tvb3_k0 |  | 6059.9 | 265 |
+| tvb3_k1 |  | 6053.7 | 263 |
+| tvb3_k2 |  | 6047.4 | 261 |
+| tvb3_k3 |  | 6040.0 | 263 |
+| tvb3_k4 |  | 6031.3 | 261 |
+| tvb3_k5 |  | 6018.5 | 258 |
+
+## C9 — the index model in CP-SAT (900 s cap; repeated runs of a group are listed as recorded)
+
+```
+neg x=36: 365 point orbits, 3731 line orbits, 455 plane orbits: INFEASIBLE (1s, 7280 branches, 0 conflicts)
+homology x=36: 369 point orbits, 3731 line orbits, 419 plane orbits: INFEASIBLE (132s, 10302122 branches, 2801590 conflicts)
+line2 x=36: 405 point orbits, 3771 line orbits, 455 plane orbits: UNKNOWN (900s, 138512 branches, 1655 conflicts)
+tv x=36: 297 point orbits, 2565 line orbits, 333 plane orbits: UNKNOWN (900s, 6654286 branches, 17030 conflicts)
+baer x=36: 378 point orbits, 3744 line orbits, 429 plane orbits: UNKNOWN (900s, 102568 branches, 1995 conflicts)
+tvb2 x=36: 243 point orbits, 2511 line orbits, 279 plane orbits: UNKNOWN (900s, 4548093 branches, 19440 conflicts)
+trans x=36: 243 point orbits, 2511 line orbits, 333 plane orbits: UNKNOWN (900s, 9185215 branches, 37327 conflicts)
+tvb3 x=36: 243 point orbits, 2457 line orbits, 279 plane orbits: UNKNOWN (900s, 631703 branches, 2852 conflicts)
+tv x=36: 297 point orbits, 2565 line orbits, 333 plane orbits: UNKNOWN (900s, 2180245 branches, 8444 conflicts)
+j3 x=36: 249 point orbits, 2463 line orbits, 279 plane orbits: UNKNOWN (900s, 30140318 branches, 12517902 conflicts)
+tvb2 x=36: 243 point orbits, 2511 line orbits, 279 plane orbits: UNKNOWN (900s, 3107914 branches, 13540 conflicts)
+ord5 x=36: 153 point orbits, 1475 line orbits, 171 plane orbits: UNKNOWN (900s, 3951396 branches, 6536 conflicts)
+tvb3 x=36: 243 point orbits, 2457 line orbits, 279 plane orbits: UNKNOWN (900s, 868783 branches, 3420 conflicts)
+ord7 x=36: 105 point orbits, 1053 line orbits, 117 plane orbits: UNKNOWN (900s, 20753482 branches, 12508944 conflicts)
+ord13 x=36: 57 point orbits, 567 line orbits, 63 plane orbits: INFEASIBLE (90s, 781525 branches, 3803 conflicts)
+j3 x=36: 249 point orbits, 2463 line orbits, 279 plane orbits: UNKNOWN (900s, 272090 branches, 2239 conflicts)
+ord5 x=36: 153 point orbits, 1475 line orbits, 171 plane orbits: UNKNOWN (900s, 23590374 branches, 14875372 conflicts)
+ord7 x=36: 105 point orbits, 1053 line orbits, 117 plane orbits: UNKNOWN (900s, 10412710 branches, 26344 conflicts)
+ord13 x=36: 57 point orbits, 567 line orbits, 63 plane orbits: INFEASIBLE (62s, 664163 branches, 3545 conflicts)
+```
+
+## C1 — controls
+
+| instance | answer | s | vars | clauses |
+|---|---|---|---|---|
+| x40_negctl | UNSAT | 3.2 | 2,199,546 | 40,953,443 |
+| x40_pos | SAT | 5.5 | 2,199,546 | 40,953,443 |
+
+
+PRIOR-ART GATE (verbatim):
+
+# Prior-art record
+
+Date of the searches: 14 December 2026. Engines: general web search with full-text snippets; arXiv
+listing pages; the reference lists of the papers the task supplied and of the two deposits of [AG39] and
+[AG39B].
+
+## What was searched
+
+1. `"affine" "Cameron-Liebler" line class AG(3,9) parameter 36 two-intersection set` — eight results
+   inspected.
+2. `Cameron–Liebler line classes AG(3,q)` — the 2020 paper of D'haeseleer, Mannaert, Storme and Švob
+   (arXiv:2002.02700, Finite Fields Appl. 67 (2020) 101706) located and its abstract read.
+3. `Švob Cameron–Liebler line classes AG(3,q) Finite Fields Applications 2020` — the same paper, plus the
+   survey arXiv:2411.16288 and the CDC 2021 talk of Mannaert.
+4. The bibliographies of [AG39B] and [CL8], entry by entry, for "affine" and "AG(3,q)".
+
+## What was found
+
+* **D'haeseleer, Mannaert, Storme, Švob [DMSS20]** define Cameron–Liebler line classes in AG(3,q) by a
+  constant intersection property with line spreads (Definition 3.1), prove that an affine class is a
+  class of PG(3,q) with the same parameter (Theorem 3.2), give equivalent descriptions (Theorem 4.1),
+  and prove the congruences (Lemma 4.4) from which the integer index and plane type of §2 are read;
+  they give classification results and an example. This is the same object as the one studied here, and
+  the paper cites it as the source of the definition. **The index form (Definition 2.1 and Lemmas 2.2,
+  2.3, 2.5 and 2.6 in the v0.13 numbering) is not new**; the paper says so in §8. The full text of
+  DMSS20 was read on 22 December 2026 (arXiv:2002.02700) in the layer-14 audit; the 14 December
+  searches had read its abstract only.
+* The gate record of [AG39] checked [DMSS20, Corollary 4.3] — the only result there that constrains the
+  parameter numerically in the range that matters — and found that it does not exclude parameter 36
+  (the congruence condition it imposes is satisfied by 36).
+* **D'haeseleer–Ihringer [DI21]** and the survey **[DH24]** treat Cameron–Liebler k-sets in AG(n,q) in the
+  same framework; no statement about parameter 36 in AG(3,9) was found.
+* **Rodgers** (arXiv:2006.16352) and **Feng** (arXiv:1406.6526) are about the projective construction and
+  about affine two-intersection sets in AG(2,q); neither bears on AG(3,9).
+* Nothing found states the parameter spectrum of AG(3,9), the profile count of Theorem 4.1(3), or the
+  symmetry statement of Theorem 5.5.
+
+## Coverage limits
+
+A snippet search cannot see a result stated inside a paper on a different space, a thesis, or a paper not
+indexed by the engine used. The Tallini Scafati papers of 1981–82, cited by the step-3 package for the
+affine two-intersection types, were not accessible from here. No claim of first-ness is made anywhere in
+the paper; the sentence in §8 names the three results we have not seen elsewhere and stops there.
+
+## Verdict recorded before the paper was written
+
+`EXISTS-PARTIAL` for the index form (DMSS20), `NONE-FOUND` for the parameter-36 structure and for the
+symmetry theorem, with the two coverage limits above. This is the gate the paper's §8 reports.
+
+## Claims added in v0.10 and v0.11 (addendum, 22 December 2026)
+
+The searches above were not repeated; the date of the searches stays 14 December 2026. Two things
+entered the paper after them and are accounted for here:
+
+* **The eight-value spectrum (Theorem 3.1, v0.10).** The second step uses the projective parameter list
+  of [AG39B, §9] (a class of PG(3,9) has parameter x or 82−x in {26, 30, 32, 36, 37, 40, 41}). That
+  list is cited prior work and the paper claims nothing for it; its own contribution is the affine
+  residue/moment filter (34 → 16 values) and the combination (16 → 8). Nothing in the searches above
+  states the affine spectrum, and the coordinate list used was read from the cited paper.
+* **The half-turn exclusion (Proposition 5.4, v0.10).** A hand proof for diag(−1,−1,1) is an original
+  argument of this paper; it is covered by the `NONE-FOUND` verdict above for the symmetry statement
+  and by the coverage limits. No separate search for this involution was run.
+* **Campaign 2 (v0.11).** New seeded runs of the ten undecided classes (0 of 10 decided) add no
+  mathematical claim; they only extend the record of what was searched.
+* **v0.13 review round (22 December 2026).** The claims did not change; the search date stays
+  14 December 2026. The full text of [DMSS20] was read in the layer-14 audit: Definition 3.1 (line
+  spreads), Theorem 3.2 (affine class is a projective class with the same parameter), Theorem 3.8
+  (converse), Theorem 4.1 (equivalent descriptions) and Lemma 4.4 (congruences giving the integer
+  index) are the source of Definition 2.1 and Lemmas 2.2–2.6; Lemma 2.11 restates Theorem 3.2.
+  [AG39B, Lemma 2.3(c)] gives the parameter 37 of L ∪ Line(H∞). Rodgers (arXiv:2006.16352) and
+  Feng–Momihara–Xiang (arXiv:1406.6526) are now cited in §8. No priority claim is made anywhere.
+
+The statements the paper names as not seen elsewhere (§8) are unchanged: the per-plane second moment
+of Lemma 2.6 in this exact form, the twelve profiles of Theorem 4.1(3), and Theorem 5.5.
+
+
+SPECTRUM CHECK OUTPUT:
+
+{
+ "k_multi": [
+  0,
+  1,
+  16,
+  20,
+  21,
+  25,
+  36,
+  40,
+  41,
+  45,
+  56,
+  60,
+  61,
+  65,
+  80,
+  81
+ ],
+ "spectrum": [
+  0,
+  1,
+  16,
+  20,
+  21,
+  25,
+  36,
+  40,
+  41,
+  45,
+  56,
+  60,
+  61,
+  65,
+  80,
+  81
+ ],
+ "J": {
+  "0": [
+   0,
+   1,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "1": [
+   0,
+   1,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "16": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "20": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "21": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "25": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "36": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "40": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "41": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "45": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "56": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "60": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "61": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "65": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "80": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "81": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ]
+ },
+ "box": {
+  "0": [
+   0,
+   9
+  ],
+  "1": [
+   0,
+   9
+  ],
+  "2": [
+   0,
+   8
+  ],
+  "3": [
+   0,
+   8
+  ],
+  "4": [
+   0,
+   8
+  ],
+  "5": [
+   0,
+   8
+  ],
+  "6": [
+   0,
+   8
+  ],
+  "7": [
+   0,
+   8
+  ],
+  "8": [
+   0,
+   8
+  ],
+  "9": [
+   0,
+   8
+  ],
+  "10": [
+   -1,
+   8
+  ],
+  "11": [
+   -1,
+   8
+  ],
+  "12": [
+   -1,
+   7
+  ],
+  "13": [
+   -1,
+   7
+  ],
+  "14": [
+   -1,
+   7
+  ],
+  "15": [
+   -1,
+   7
+  ],
+  "16": [
+   -1,
+   7
+  ],
+  "17": [
+   -1,
+   7
+  ],
+  "18": [
+   -1,
+   7
+  ],
+  "19": [
+   -1,
+   7
+  ],
+  "20": [
+   -2,
+   7
+  ],
+  "21": [
+   -2,
+   7
+  ],
+  "22": [
+   -2,
+   6
+  ],
+  "23": [
+   -2,
+   6
+  ],
+  "24": [
+   -2,
+   6
+  ],
+  "25": [
+   -2,
+   6
+  ],
+  "26": [
+   -2,
+   6
+  ],
+  "27": [
+   -2,
+   6
+  ],
+  "28": [
+   -2,
+   6
+  ],
+  "29": [
+   -2,
+   6
+  ],
+  "30": [
+   -3,
+   6
+  ],
+  "31": [
+   -3,
+   6
+  ],
+  "32": [
+   -3,
+   5
+  ],
+  "33": [
+   -3,
+   5
+  ],
+  "34": [
+   -3,
+   5
+  ],
+  "35": [
+   -3,
+   5
+  ],
+  "36": [
+   -3,
+   5
+  ],
+  "37": [
+   -3,
+   5
+  ],
+  "38": [
+   -3,
+   5
+  ],
+  "39": [
+   -3,
+   5
+  ],
+  "40": [
+   -4,
+   5
+  ],
+  "41": [
+   -4,
+   5
+  ],
+  "42": [
+   -4,
+   4
+  ],
+  "43": [
+   -4,
+   4
+  ],
+  "44": [
+   -4,
+   4
+  ],
+  "45": [
+   -4,
+   4
+  ],
+  "46": [
+   -4,
+   4
+  ],
+  "47": [
+   -4,
+   4
+  ],
+  "48": [
+   -4,
+   4
+  ],
+  "49": [
+   -4,
+   4
+  ],
+  "50": [
+   -5,
+   4
+  ],
+  "51": [
+   -5,
+   4
+  ],
+  "52": [
+   -5,
+   3
+  ],
+  "53": [
+   -5,
+   3
+  ],
+  "54": [
+   -5,
+   3
+  ],
+  "55": [
+   -5,
+   3
+  ],
+  "56": [
+   -5,
+   3
+  ],
+  "57": [
+   -5,
+   3
+  ],
+  "58": [
+   -5,
+   3
+  ],
+  "59": [
+   -5,
+   3
+  ],
+  "60": [
+   -6,
+   3
+  ],
+  "61": [
+   -6,
+   3
+  ],
+  "62": [
+   -6,
+   2
+  ],
+  "63": [
+   -6,
+   2
+  ],
+  "64": [
+   -6,
+   2
+  ],
+  "65": [
+   -6,
+   2
+  ],
+  "66": [
+   -6,
+   2
+  ],
+  "67": [
+   -6,
+   2
+  ],
+  "68": [
+   -6,
+   2
+  ],
+  "69": [
+   -6,
+   2
+  ],
+  "70": [
+   -7,
+   2
+  ],
+  "71": [
+   -7,
+   2
+  ],
+  "72": [
+   -7,
+   1
+  ],
+  "73": [
+   -7,
+   1
+  ],
+  "74": [
+   -7,
+   1
+  ],
+  "75": [
+   -7,
+   1
+  ],
+  "76": [
+   -7,
+   1
+  ],
+  "77": [
+   -7,
+   1
+  ],
+  "78": [
+   -7,
+   1
+  ],
+  "79": [
+   -7,
+   1
+  ],
+  "80": [
+   -8,
+   1
+  ],
+  "81": [
+   -8,
+   1
+  ],
+  "82": [
+   -8,
+   0
+  ],
+  "83": [
+   -8,
+   0
+  ],
+  "84": [
+   -8,
+   0
+  ],
+  "85": [
+   -8,
+   0
+  ],
+  "86": [
+   -8,
+   0
+  ],
+  "87": [
+   -8,
+   0
+  ],
+  "88": [
+   -8,
+   0
+  ],
+  "89": [
+   -8,
+   0
+  ],
+  "90": [
+   -9,
+   0
+  ],
+  "91": [
+   -9,
+   0
+  ]
+ },
+ "profiles36": [
+  [
+   5,
+   5,
+   5,
+   5,
+   5,
+   4,
+   4,
+   2,
+   1
+  ],
+  [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   2,
+   2,
+   2
+  ],
+  [
+   6,
+   5,
+   5,
+   5,
+   4,
+   4,
+   3,
+   3,
+   1
+  ],
+  [
+   6,
+   5,
+   5,
+   5,
+   5,
+   3,
+   3,
+   2,
+   2
+  ],
+  [
+   6,
+   6,
+   4,
+   4,
+   4,
+   4,
+   4,
+   3,
+   1
+  ],
+  [
+   6,
+   6,
+   5,
+   4,
+   4,
+   4,
+   3,
+   2,
+   2
+  ],
+  [
+   6,
+   6,
+   5,
+   5,
+   3,
+   3,
+   3,
+   3,
+   2
+  ],
+  [
+   6,
+   6,
+   6,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
+   7,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   1
+  ],
+  [
+   7,
+   5,
+   4,
+   4,
+   4,
+   4,
+   4,
+   2,
+   2
+  ],
+  [
+   7,
+   5,
+   5,
+   4,
+   4,
+   3,
+   3,
+   3,
+   2
+  ],
+  [
+   7,
+   6,
+   4,
+   4,
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
+ ],
+ "unknown": [],
+ "rejected_early": [
+  2,
+  3,
+  4,
+  7,
+  8,
+  9,
+  12,
+  13,
+  14,
+  17,
+  18,
+  19,
+  22,
+  23,
+  24,
+  27,
+  28,
+  29,
+  32,
+  33,
+  34,
+  37,
+  38,
+  39,
+  42,
+  43,
+  44,
+  47,
+  48,
+  49,
+  52,
+  53,
+  54,
+  57,
+  58,
+  59,
+  62,
+  63,
+  64,
+  67,
+  68,
+  69,
+  72,
+  73,
+  74,
+  77,
+  78,
+  79,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91
+ ],
+ "profile_counts": {
+  "36": 12,
+  "40": 11,
+  "41": 11,
+  "45": 12,
+  "46": 0
+ },
+ "projective_filter": [
+  0,
+  1,
+  36,
+  40,
+  41,
+  45,
+  80,
+  81
+ ],
+ "spectrum_theorem": [
+  0,
+  1,
+  36,
+  40,
+  41,
+  45,
+  80,
+  81
+ ]
+}
+
+INDEX MODEL CHECK OUTPUT:
+
+{
+ "source": "x40_full.json.gz",
+ "lines": 3640,
+ "kmin": -4,
+ "kmax": 2,
+ "lstsq_residual": 3.681499549657019e-13,
+ "line_sums_exact": true,
+ "sum_k": 360,
+ "sum_k2": 1836,
+ "expected_sum_k": 360,
+ "expected_sum_k2": 1836,
+ "degrees_ok": true,
+ "degrees_match": true,
+ "plane_types_ok": true,
+ "plane_types": [
+  3,
+  4,
+  6
+ ],
+ "profile_ok": true,
+ "profiles": [
+  [
+   3,
+   3,
+   3,
+   3,
+   4,
+   6,
+   6,
+   6,
+   6
+  ]
+ ],
+ "flag_bounds_ok": true,
+ "binary_y": true
+}
+
+ORBIT COUNT OUTPUT:
+
+neg       order  2 (exp  2)  fixed   1  orbits  365/ 3731/ 455 (exp 365/3731/455)  ok
+homology  order  2 (exp  2)  fixed   9  orbits  369/ 3731/ 419 (exp 369/3731/419)  ok
+line2     order  2 (exp  2)  fixed  81  orbits  405/ 3771/ 455 (exp 405/3771/455)  ok
+baer      order  2 (exp  2)  fixed  27  orbits  378/ 3744/ 429 (exp 378/3744/429)  ok
+trans     order  3 (exp  3)  fixed   0  orbits  243/ 2511/ 333 (exp 243/2511/333)  ok
+tv        order  3 (exp  3)  fixed  81  orbits  297/ 2565/ 333 (exp 297/2565/333)  ok
+tvb2      order  3 (exp  3)  fixed   0  orbits  243/ 2511/ 279 (exp 243/2511/279)  ok
+tvb3      order  3 (exp  3)  fixed   0  orbits  243/ 2457/ 279 (exp 243/2457/279)  ok
+j3        order  3 (exp  3)  fixed   9  orbits  249/ 2463/ 279 (exp 249/2463/279)  ok
+ord5      order  5 (exp  5)  fixed   9  orbits  153/ 1475/ 171 (exp 153/1475/171)  ok
+ord7      order  7 (exp  7)  fixed   1  orbits  105/ 1053/ 117 (exp 105/1053/117)  ok
+ord13     order 13 (exp 13)  fixed   1  orbits   57/  567/  63 (exp 57/567/63)  ok
+B5 = (0, 1, 2, 4) order 5
+all twelve classes match the table
+
+
+LAYER 13 — BLIND RESTATEMENT RECORD (verbatim):
+
+# LAYER 13 — blind restatement (no-Lean form)
+
+This paper has no Lean file, so the Lean bidirectional comparison of the `afm-blind-reformalization`
+skill has nothing to compare against. Following the precedent of the no-Lean paper [AG39B] and the
+no-Lean definition in the publishability check, layer 13 is recorded as: a statement sheet (in
+`STATEMENT_SHEET.md`), a blind restatement of the stripped mathematics by an independent model, and a
+row-by-row comparison. Run 2026-12-22 (v0.13, the revision reviewed in layer 12).
+
+## Stage 1 — blind text and leak check
+
+* `layer13/blind_extract.txt` (22,248 chars, 4,304 words; sha256 `7e67254e…`): the mathematics of
+  §§1–6 of `paper/PAPER.md` v0.13, with the verification and acknowledgement sections removed, all
+  displays unfenced, the statement labels and proofs kept, and every reference to a machine, a record
+  file, a script, a check id or a deposit path removed. The automatic `blind_md.py` output on the
+  full paper is kept as `layer13/paperacl36_blind_full.txt`; the extract is the hand-cleaned §§1–6
+  part of it (the automatic script drops display blocks that are mathematics here).
+* Leak check: `layer13/leakcheck.py` (adapted from `blind_leakcheck.py` for a no-Lean paper: machine
+  labels h1/h2, host names, deposit/verification words, file and script names, tool names, URLs and
+  paths, Lean/Mathlib words, check ids and §7 refs, step-3/runbook refs) → **PASS, 0 hits in every
+  class**. The only residual words in the extract are mathematical citations ([DMSS20], [AG39B]).
+
+## Stage 2 — blind writer
+
+* Writer: **gemini-4-argon** via the Genspark Gemini proxy (`generateContent`, thinkingBudget 8192,
+  maxOutputTokens 32000), not the writer of the paper (Genspark, deepseek-v4.1-flash) and not one of
+  its three reviewers (Astra, Fable 5.2, Opus 5.5). It was given only `blind_extract.txt` in the
+  prompt and told to read nothing else. `layer13/argon_blind_times.txt`: 2026-12-22T14:36:5xZ,
+  100 s, finishReason STOP, 16,387 chars.
+* Output: `layer13/BLIND_RESTATEMENT_ARGON.raw.md` (sha256 `e14e8297…`): 24 numbered items (Problem 1.1,
+  Definition 2.1, Lemmas 2.2–2.11, Theorems 3.1, 3.2, 4.1, Lemma 4.2, Remark 4.3, Lemma 5.1,
+  Propositions 5.2, 5.4, Corollary 5.3, Theorem 5.5), Tables 1–3, and a list of undefined terms.
+  It ends "I read only the text of this message." (self-reported, not enforced).
+
+## Stage 3 — pairing (built from the statement sheet, not by the blind writer)
+
+| blind item | paper item | | blind item | paper item |
+|---|---|---|---|---|
+| Problem 1.1 | Problem 1.1 | | Lemma 2.11 | Lemma 2.11 (projective completion) |
+| Definition 2.1 | Definition 2.1 (S1),(S2) | | Theorem 3.1 | Theorem 3.1 (spectrum) |
+| Lemma 2.2 | Lemma 2.2 (index determined) | | Table 1 | Table 1 (eight parameters) |
+| Lemma 2.3 | Lemma 2.3 (degrees, size) | | Theorem 3.2 | Theorem 3.2 |
+| Lemma 2.4 | Lemma 2.4 (second moment) | | Theorem 4.1 | Theorem 4.1 |
+| Lemma 2.5 | Lemma 2.5 (plane type) | | Lemma 4.2 | Lemma 4.2 (two-value case) |
+| Lemma 2.6 | Lemma 2.6 (flag identity) | | Table 2 | Table 2 (12 profiles) |
+| Lemma 2.7 | Lemma 2.7 (plane second moment) | | Remark 4.3 | Remark 4.3 (projective reading) |
+| Lemma 2.8 | Lemma 2.8 (profiles) | | Lemma 5.1 | Lemma 5.1 (twelve classes) |
+| Lemma 2.9 | Lemma 2.9 (directions) | | Proposition 5.2 | Proposition 5.2 |
+| Lemma 2.10 | Lemma 2.10 (complement) | | Corollary 5.3 | Corollary 5.3 |
+| | | | Proposition 5.4 | Proposition 5.4 (half-turn) |
+| | | | Theorem 5.5 | Theorem 5.5 |
+| | | | Table 3 | Table 3 (twelve instances) |
+
+## Stage 4 — comparison row by row
+
+Every one of the 24 items was compared with the printed statement on hypotheses, quantifiers,
+conclusion and numbers. The comparison is a **SAME** in every row; the only differences found were
+wording ambiguities, recorded here:
+
+| item | blind reading | paper | verdict |
+|---|---|---|---|
+| Definition 2.1 | S1/S2 read as the two conditions of §1, x integer, k on 729 points | exactly the printed definition | SAME |
+| Lemmas 2.2–2.10 | hypotheses, conclusions and all constants reproduced (2.3: u_P = x+10k_P, |L| = 91x; 2.4: 9x(91−x)/10; 2.5: 0≤j≤9, 10j lines; 2.6: 0≤k+j≤10; 2.7: 9j(10−j); 2.8: sum j = x, sum j² = x(x+9)/10; 2.9: x lines per direction; 2.10: parameter 81−x) | same | SAME |
+| Lemma 2.11 | weights k_P/9 and 0 on H∞; projective line sums 0 or 1; converse for classes disjoint from Line(H∞) | same; converse cited [DMSS20, Theorems 3.2, 3.8] | SAME |
+| Theorem 3.1, Table 1 | eight values {0,1,36,40,41,45,80,81}; statuses 0,1,40,41,80,81 realised, 36 and 45 open | same | SAME |
+| Theorem 3.2 | 0,1,40,41,80,81 realised | same | SAME |
+| Theorem 4.1 | (1) k∈[−3,5], degrees 6,16,…,86; (2) 1≤j≤7, 10…70 lines; (3) one of 12 multisets; (4) 36 lines per direction, 36 per direction in each parallel class | same | SAME |
+| Lemma 4.2 | values −1, 2 on 378, 351 points; lines meet X in 3 or 6; j ∈ {3,6} | same | SAME |
+| Table 2 | the twelve printed multisets, entries in [1,7] | same, listed as moment-admissible | SAME |
+| Remark 4.3 | weights/degrees as Lemma 2.11; L ∪ Line(H∞) has parameter 37; nothing decided about 36 or 37 | same | SAME |
+| Lemma 5.1 | twelve maps and orbit triples reproduced in order | same | SAME; blind flagged two ambiguities: $v\mapsto v^3$ and $v_3$; after the run the paper now defines both ("v₃ is the third coordinate of v, and v↦v^3 is the componentwise Frobenius map of GF(9)") |
+| Propositions 5.2, 5.4, Corollary 5.3, Theorem 5.5 | point reflection; order-4 elements whose square is −1 or diag(−1,−1,1); half-turn; ten open subgroups | same | SAME |
+| Table 3 | twelve rows with generator, order, vars, clauses and state (UNSAT: neg, homology; others not decided) | same | SAME |
+
+Ambiguities recorded by the blind writer and resolved after the run: (i) v↦v³ and v₃ are now defined
+in Lemma 5.1; (ii) "two-weight case" vs "two-value case" unified to the latter; (iii) the blind
+writer noted that "C5" appears in §1 without definition — the sentence stands as a check reference in
+the paper and was removed from the blind extract only.
+
+## What this layer does not establish
+
+It does not check the proofs (that is layer 12 and the prose itself), nor the truth of the cited
+inputs [DMSS20], [AG39], [AG39B] (taken as printed; their own records). It establishes that the
+printed statements of v0.13 are unambiguous and mean what a reader who sees only the mathematics
+reads into them.
+
+## Files
+
+`layer13/blind_extract.txt`, `layer13/prompt_blind_argon.txt`, `layer13/BLIND_RESTATEMENT_ARGON.raw.md`,
+`layer13/leakcheck.py`, `layer13/build_prompt_blind.py`, `layer13/run_blind_argon.py`,
+`layer13/argon_blind_times.txt`, `layer13/paperacl36_blind_full.txt`.
+
+
+LAYER 14 — RESTATEMENT AUDIT (verbatim):
+
+# Layer 14 — restatement audit (statement by statement, paper against its sources)
+
+The audit asks, for every numbered statement: does the paper state what the source (or the prose
+proof, or the deposited check) establishes, with the same hypotheses and the same conclusion? This
+paper has no Lean file; its sources are [DMSS20] (full text read on 22 December 2026: Definition
+3.1, Theorems 3.2, 3.8, 4.1, Lemma 4.4), [AG39B] (Appendix A, §9, Lemma 2.1, Lemma 2.3(c)), the
+step-3 working note [step3] (Proposition 1), and the prose proofs and records of the paper itself.
+Rows marked **S** are the source statement; rows marked **C** are the comparison with the paper's
+printed sentence. Only substantive differences or checks are listed.
+
+| statement | audit |
+|---|---|
+| Definition 2.1, (S1), (S2) | S (definition): a class is a line set L with a function k on points with line sums 9y and total 9x. C: same; the paper prints (S1), (S2) and says k is integer-valued on the 729 points. No hypothesis dropped. |
+| Lemma 2.2 | S: index determined by L (index form, [DMSS20]). C: same; proof by the 91-line double count and 90U = −729U; no hidden hypothesis on x. |
+| Lemma 2.3 | S: degree u_P = x + 10k_P and |L| = 91x ([DMSS20]). C: same; proof printed. |
+| Lemma 2.4 | S (proved in the paper): sum k² = 9x(91−x)/10 by counting squared line sums. C: same. |
+| Lemma 2.5 | S: for a plane σ, sum_{P∈σ} k_P = 9j_σ with j_σ class lines per direction, 0 ≤ j_σ ≤ 9, 10j_σ class lines ([DMSS20]). C: same. |
+| Lemma 2.6 | S: flag identity, k_P + j_σ class lines of σ through P, 0 ≤ k_P + j_σ ≤ 10 ([DMSS20]). C: same. |
+| Lemma 2.7 | S (proved in the paper): plane second moment 9j_σ(10−j_σ). C: same; §8 names it as not seen elsewhere in this exact form. |
+| Lemma 2.8 | S (proved in the paper): sum j_i = x, sum j_i² = x(x+9)/10 for a parallel class. C: same; proof from Lemmas 2.5, 2.6. |
+| Lemma 2.9 | S (proved in the paper): every direction carries x class lines; equivalently degree x on the plane at infinity. C: same; the equivalence is asserted as the projective completion reading, no hypothesis dropped. |
+| Lemma 2.10 | S (proved in the paper): complement (1−k, complement of L) has parameter 81−x. C: same; note x is the parameter and the total of k is 9x. |
+| Lemma 2.11 | S ([DMSS20, Theorem 3.2, Theorem 3.8; AG39B, Lemma 2.1]): an affine class is a class of PG(3,q) of the same parameter, disjoint from the lines at infinity, and conversely. C: the paper gives the weights k_P/9 on affine points and 0 on H∞ and the line-sum check in one paragraph; same hypotheses. |
+| Lemma 4.2 | S (proved in the paper): two-value case at x = 36 gives k ∈ {−1,2}, 351/378 points, line intersections 3 or 6, plane types 3 or 6. C: same; the moment equation 22 − 4(a+b) + 9ab = 0 and the box leave only (−1,2), checked. |
+| Theorem 3.1 | S: the spectrum {0,1,36,40,41,45,80,81}. C: the second step quotes the projective list of [AG39B, §9] (`y` or `82−y` in {26,30,32,36,37,40,41}) and applies [DMSS20, Cor. 4.3] and [DMSS20, Lemma 3.7]; the residue/moment filter 34 → 16 is the paper's own computation C7; 56 fails because 81−56 = 25 is not in the list. Checked: the list as printed in §9 of [AG39B] is the list used; no extra element is claimed. |
+| Theorem 3.2 | S: the trivial classes give 0, 1, 80, 81; 40 and 41 are the affine two-intersection classes of the earlier searches. C: same; the proof is prose and cites [AG39] only through the two-weight exclusion, not here. |
+| Theorem 4.1(1) | S: from Lemma 2.3 with x = 36 and 0 ≤ u_P ≤ 91. C: same. |
+| Theorem 4.1(2) | S: from Lemma 2.8, no j_i = 0 or ≥ 8. C: same; the checked cases j = 0, 8, 9, 10 are the only possibilities since sum j_i = 36. |
+| Theorem 4.1(3) | S: enumeration of nine-tuples with sum 36 and sum of squares 162. C: C8 (`spectrum_check.json`, 12 multisets; the recorded output agrees with Table 2). |
+| Theorem 4.1(4) | S: Lemma 2.9. C: same, reading the nine planes of a parallel class. |
+| Remark 4.3 | S: projective reading of Lemma 2.9. C: same; explicitly not the weight form of [AG39B, Lemma 2.2]; no claim on parameter 37. |
+| Lemma 5.1 | S ([AG39B, Appendix A]): twelve conjugacy classes of prime-order subgroups of AΓL(3,9), with orbit counts. C: maps and counts agree with the Appendix A list; recomputed by C5 (`sym12.py`, 12/12). One discrepancy of labels is recorded in §5 and in `RUNS.md` (the runbook's two involution rows carry the other's counts; the paper uses the maps of `sym12.py`). |
+| Proposition 5.2 | S (step-3 report, Proposition 1): no class of parameter 36 is invariant under a point reflection, nor under a collineation with a point reflection among its powers. C: the paper states the point reflection; the order-4 consequence is Corollary 5.3 (same as the step-3 sentence). Proof identical. |
+| Corollary 5.3 | S: an order-4 element has a point reflection as its square. C: same, with the example v ↦ ω¹⁸²v (squares to −1). |
+| Proposition 5.4 | S (paper's own): no class invariant under diag(−1,−1,1) (axis a line, −1 on a complementary direction plane). C: same. The bound j_σ ∈ [1,7] is Theorem 4.1(2); the index range Theorem 4.1(1); the parity argument is the paper's. |
+| Theorem 5.5 | S: the twelve conjugacy classes of Lemma 5.1 are reduced to the decided ones; the SAT-certified class is `homology` = diag(−1,−1,1) (the half-turn), by the row `homology` of Table 3 and C3; the ten other maps remain open. C: the paper states exactly this and no more; the two-weight regression is C2 (12/12) and [AG39]'s theorem. |
+| Problem 1.1 / Problem 6.1 | open question; the two printings are deliberately identical in content. |
+| Table 2 | S: C8 output; agreement checked row by row (12 multisets). |
+| Table 3 | S: `RUNS.md` and `verification/results_h1.jsonl` / `results_h2.jsonl`; the table was checked against the records (vars, clauses, solve times, proof MB, VERIFIED flags, state, generator). |
+
+Two statements were recomputed here rather than taken on trust: the 34 → 16 residue/moment filter of
+Theorem 3.1 (C7 output and the `spectrum_check.json` list of 16 values) and the two-value claim in §3
+(the moment sums at x = 36 give k ∈ {−1,2} as the only two-value solution). The q = 9 enumeration of
+Theorem 4.1(3) is the C8 output.
+
+What the audit does not cover: the published inputs [DMSS20], [AG39], [AG39B] themselves are taken as
+printed (each carries its own verification record); their full texts were not re-read here beyond the
+sentences recorded in `GATE.md` and the Appendix A list. The step-3 report is a working note, not a
+published paper; its Proposition 1 is the only statement of it that the paper reprints.
+
+
+LAYER 15 — CLAIM-BY-CLAIM TABLE (verbatim):
+
+# Layer 15 — claim by claim against the literature (from the gate)
+
+The gate (`records/GATE.md`) was recorded before the paper text was written (searches 14 December
+2026) and has an addendum of 22 December 2026 for the claims added by v0.10/v0.11. This layer carries
+its verdicts into the paper's statements. Verdicts: EXISTS-FULL (the statement is in the literature),
+EXISTS-PARTIAL (related or partly overlapping statements), NONE-FOUND (the searches did not find it),
+with the coverage limits of the gate repeated below.
+
+| statement / claim of the paper | gate verdict | what the paper may say (and says) |
+|---|---|---|
+| Definition 2.1; Lemmas 2.2, 2.2, 2.4, 2.5 (index form) | EXISTS-FULL ([DMSS20]: equivalent descriptions, index form among them) | cited as a re-derivation of [DMSS20]; §8 claims no priority for them |
+| Lemma 2.4 (second moment) | NONE-FOUND as printed for AG(3,9); an elementary double count | proved in prose; not named as new |
+| Lemma 2.7 (plane second moment) | NONE-FOUND in this exact form | §8 names it among the statements not seen elsewhere |
+| Lemma 2.8 (profiles) | NONE-FOUND | proved in prose; not named as new |
+| Lemma 2.9 (directions), Lemma 2.10 (complement) | NONE-FOUND (elementary from the index form and [DMSS20, Lemma 3.7]) | proved in prose; not named as new |
+| Theorem 3.1 (eight-value spectrum) | NONE-FOUND for the affine spectrum (addendum); its projective second step is the cited list [AG39B, §9] through [DMSS20, Theorem 3.2] | §8/§9 state the list is cited, not re-derived; the affine residue and moment filter (34 → 16, then the cited list) is the paper's own; no priority claimed |
+| Theorem 3.2 (parameters realised) | trivial classes; 40 from the earlier searches (the deposit's known class, check C4), 41 by complement | stated from the earlier searches; no priority claimed |
+| Theorem 4.1(1),(2),(4) | consequences of the index form; NONE-FOUND as a package | proved in prose |
+| Lemma 4.2 (two-value case) | elementary; [AG39] for the nonexistence of (3,6) sets | proved in prose; not claimed as new |
+| Theorem 4.1(3), Table 2 (twelve profiles; moment-admissible) | NONE-FOUND | §8 names the twelve profiles among the statements not seen elsewhere |
+| Remark 4.3 (projective reading) | EXISTS-FULL [DMSS20, Theorem 3.2]; [AG39B, Lemma 2.3(c)] | cited; parameter 37 of L ∪ Line(H∞), nothing more |
+| Lemma 5.1 (twelve prime-order classes) | EXISTS-FULL ([AG39B, Appendix A]) | cited; completeness not re-derived, orbit counts re-checked here |
+| Proposition 5.2 (point reflection) | NONE-FOUND (already in [step3]'s report) | stated with its prose proof |
+| Corollary 5.3 (order 4) | elementary corollary | proved in prose |
+| Proposition 5.4 (half-turn, diag(−1,−1,1)) | NONE-FOUND (addendum: original hand argument) | proved in prose; not claimed as first-ness |
+| Theorem 5.5 (no symmetry of the decided classes) | NONE-FOUND; its two-weight regression is [AG39]'s theorem re-derived | §8 names Theorem 5.5 among the statements not seen elsewhere; §5/§7 state the [AG39] regression and the ten undecided classes |
+| Problems 1.1, 6.1 (existence at 36) | open | stated as open; no claim |
+| Campaigns 1 and 2 (0 of 10 decided) | computation, no literature claim | verification record only; no mathematical claim |
+| C9 ord13 INFEASIBLE | uncertified solver answer | reported, not used |
+
+The paper's "what is new" sentence (§8) names exactly three statements as not seen elsewhere: the
+per-plane second moment of Lemma 2.7 in this exact form, the twelve profiles of Theorem 4.1(3), and
+Theorem 5.5.
+
+Searches actually run (recorded in `records/GATE.md`): full-text web searches for "affine
+Cameron–Liebler" with "AG(3,9)" and for "Cameron–Liebler line class parameter 36" (eight results
+inspected, including [DMSS20], [DI21], [DH24], Rodgers' survey material, Feng, Mannaert's CDC talk);
+arXiv listing pages for 2002.02700, 2411.16288, 1406.6526; the bibliographies of [AG39B] and [CL8]
+entry by entry. Coverage limits: a snippet search cannot see a result inside a paper on a different
+space, a thesis, or an unindexed paper; the Tallini Scafati papers of 1981–82 were not accessible; no
+claim of first-ness is made anywhere in the paper.
+
+
+STATEMENT SHEET (verbatim):
+
+# STATEMENT_SHEET — PaperACL36 (affine CL classes of AG(3,9), parameter 36)
+
+Every printed numbered statement of `paper/PAPER.md` (v0.12) and what it rests on. The paper has no
+Lean formalisation: "prose" means a proof in the paper; "computation" means a checked record in the
+deposit (`VERIFICATION.md`, `RUNS.md`); "cited" means a statement taken from a named source.
+
+| statement | form | rests on |
+|---|---|---|
+| Problem 1.1 | open question | the definition of a class of parameter 36 (Definition 2.1) |
+| Definition 2.1 | definition | conditions (S1), (S2) |
+| Lemma 2.2 | iff / uniqueness | prose proof; [DMSS20] index form (re-derivation, §8) |
+| Lemma 2.3 | identity | prose proof; [DMSS20] index form (re-derivation, §8) |
+| Lemma 2.4 | identity | prose proof (double counting line sums) |
+| Lemma 2.5 | identity | prose proof; [DMSS20] index form (re-derivation, §8) |
+| Lemma 2.6 | identity | prose proof; [DMSS20] index form (re-derivation, §8) |
+| Lemma 2.7 | identity | prose proof; §8 names it as not seen elsewhere in this exact form |
+| Lemma 2.8 | identities | prose proof |
+| Lemma 2.9 | identity | prose proof |
+| Lemma 2.10 | existence / closure | prose proof |
+| Lemma 2.11 | equivalence | prose proof; cited [DMSS20, Theorems 3.2, 3.8] |
+| Table 1 | list | the eight parameters of Theorem 3.1 with status |
+| Theorem 3.1 | classification | prose proof; computation C7 (`spectrum_check.py`; 34 → 16 values); cited list [AG39B, §9]; trivial cases Theorem 3.2 |
+| Theorem 3.2 | existence | prose (trivial classes); [AG39] for the two-weight (3,6) exclusion invoked in §1; §8 |
+| Theorem 4.1 | structure | (1) Lemma 2.3; (2) Lemma 2.8; (3) computation C8 (`spectrum_check.py`, Table 2); (4) Lemma 2.9 |
+| Lemma 4.2 | two-value case | prose proof from the moments; plane types 3, 6 |
+| Remark 4.3 | reading | Lemma 2.11, Lemma 2.9, [AG39B, Lemma 2.3(c)] (parameter 37 of L ∪ Line(H∞)) |
+| Lemma 5.1 | classification | cited [AG39B, Appendix A]; orbit counts re-checked C5 (`sym12.py`) |
+| Proposition 5.2 | exclusion | prose proof (point reflection) |
+| Corollary 5.3 | exclusion | prose (an order-4 square is a point reflection) |
+| Proposition 5.4 | exclusion | prose proof (the half-turn diag(−1,−1,1)) |
+| Theorem 5.5 | exclusion | Proposition 5.2, Corollary 5.3, Proposition 5.4; computation C3 for the SAT-certified half-turn (`homology`, row of Table 3); [AG39] for the two-weight regression C2; 10 classes open |
+| Table 2 | list | computation C8 (`spectrum_check.py`, 12 moment-admissible multisets) |
+| Table 3 | run table | records `RUNS.md`, `verification/results_h1.jsonl` / `results_h2.jsonl` |
+
+Named unnumbered displays: (S1), (S2) in §1 (the defining equations of a class); the eight-parameter
+table of §3 (Table 3.1 is unnumbered); the twelve profiles (Table 2); the twelve instances (Table 3).
+
+Checks the sheet invokes: C0a gadget tests, C0b/C5 orbit counts (`sym12.py`), C1 controls (x = 40),
+C2 two-weight regression 12/12, C3 general mode (2 decided, 10 not decided), C4 index model on the
+x = 40 class, C6 cross-machine CNF identity, C7 spectrum, C8 profiles, C9 CP-SAT second model.
+
+
+EARLIER REVIEW TRIAGE (verbatim):
+
+# REVIEW_TRIAGE — PaperACL36 (layers 12–15)
+
+House rules applied: three independent families, all on the same frozen revision, concurrent, each with
+the full remit (statement apparatus, statement-to-code, mathematics, numbers, claims and scope, prior
+art); every report dispositioned; changed text re-reviewed (delta round); no machine names in prompts
+or reports; a report counts only if it exists.
+
+## Round 1 — frozen revision v0.12, PAPER.md sha256 `e2cb17c2585a8480be7405c6114773eb3db679bc04b9f5b00043910cd1b5f9a3`
+
+Dispatched concurrently 2026-12-22T14:05:36Z (Opus 14:05:37Z). Prompt `reviews/prompt_full_v012.txt`
+(113,556 chars, sha256 `6e53cb9e…`): `paper/PAPER.md` v0.12, `records/{VERIFICATION,RUNS,GATE}.md`,
+`verification/{spectrum_check.json,index_check.json,sym12_h1.txt}` and code (`sym12.py`,
+`spectrum_check.py`, `index_check.py`, `campaign.py`, `acl_cnf.py`).
+
+| family | model | dispatch / reply | report | findings |
+|---|---|---|---|---|
+| Astra | `gpt-6.2-astra`, effort high | 14:05:36Z → 14:09:10Z (214 s) | `reviews/REPORT_ASTRA_v012.md` | 18 findings (F1–F8 major, F9–F11 major, F12 informational, F13–F18 minor), verdict major revision |
+| Fable 5.2 | `claude-fable-5-2`, effort medium | 14:05:36Z: two empty answers at 24k tokens (the reasoning budget was consumed); retry at `--max-tokens 60000` dispatched 14:10:51Z → 14:16:30Z | `reviews/REPORT_FABLE52_v012.md` | F1–F18 (F1–F7 major), F19 informational; verdict major revision |
+| Opus 5.5 | `claude-opus-5-5`, effort medium | 14:05:37Z: two empty answers at 24k tokens; retry at 60k dispatched 14:10:51Z → 14:16:30Z | `reviews/REPORT_OPUS55_v012.md` | F1–F5 major, F6–F25 minor, F26 informational; verdict major revision |
+
+The two empty 24k dispatches were failed attempts, not reports; logs are kept
+(`reviews/log_r1_fable52_24k_empty.txt`, `log_r1_opus55_24k_empty.txt`). All three reports were received
+on the same frozen text. The reports agree on the three blocking items: the order-4 corollary, the
+projective completion against Remark 4.3, and the record/paper disagreement. No two reviewers disagreed
+on any mathematical statement.
+
+### Dispositions (applied to v0.13, PAPER.md sha256 `1471f3f7…`)
+
+| # | finding (reporter ids) | severity | disposition | fix |
+|---|---|---|---|---|
+| 1 | Corollary 5.3 / Theorem 5.5 overclaim on order 4: diag(i,1,1) has order 4 and squares to diag(−1,1,1), the undecided class (A F1, Fa F1, O F2) | major | APPLIED | Corollary 5.3 restricted to elements whose square is a point reflection or a conjugate of diag(−1,−1,1); "order 4" removed from Theorem 5.5 and its proof |
+| 2 | Theorem 3.1's projective step unproved and contradicted by Remark 4.3 (A F2, Fa F2, O F1) | major | APPLIED | new Lemma 2.11 (weights k_P/9 on affine points, 0 on H∞; [DMSS20, Theorems 3.2, 3.8]); proof of Theorem 3.1 uses it; Remark 4.3 rewritten with the parameter 37 of L ∪ Line(H∞) ([AG39B, Lemma 2.3(c)]); §1 sentences corrected |
+| 3 | VERIFICATION.md stale/mislabelled: "homology (diag(−1,1,1))", "line2 (the half-turn)", "nine undecided" (A F9, Fa F4, O F4) | major | APPLIED | VERIFICATION.md rewritten; `homology` = diag(−1,−1,1) (the half-turn), `line2` = diag(−1,1,1); ten undecided; §5 note states the label convention; RUNS.md sentence fixed |
+| 4 | campaign-1 coverage claim "ten on both machines" false (14 stopped records; h1 seven, h2 ten); seed 0 on both and kissat deterministic (A F13, Fa F5, O F3) | major | APPLIED | §5, §7, RUNS.md, VERIFICATION and the abstract/intro say the actual coverage and the shared-seed determinism |
+| 5 | C9 (CP-SAT) omitted from §7: INFEASIBLE for ord13 twice, neg, homology; HiGHS listed without a run (A F10, Fa F3, O F5) | major | APPLIED | C9 row added to §7 (§9, VERIFICATION, RUNS C9 heading); stated uncertified and not used; HiGHS removed from the tools; "no HiGHS run is reported" in §9 |
+| 6 | `spectrum_check.py` treats CP-SAT UNKNOWN as infeasible ("exhaustive count" inaccurate); the 8 values are not a script output (A F3, A F4, Fa F6, O F11) | major | APPLIED | script keeps every status in the JSON and aborts on UNKNOWN (none occurred); plane-type loop 0..9; explicit projective-filter step (A4) added; C7 row and §3 proof wording rewritten; docstring updated |
+| 7 | two-value claim cites a nonexistent Lemma 4.1 and has no proof (A F5, Fa F8, O F9) | major/minor | APPLIED | Lemma 4.2 (two-value case) with proof from the two moments; statement after Table 1 rewritten |
+| 8 | wrong profile tuple "3 3 3 3 3 6 6 6 6" (sums to 39); duplicated uniform-profile sentences (A F7, Fa F9, O F6) | minor | APPLIED | corrected to 6 6 6 3 3 3 3 3 3; duplicate paragraph removed; Table 2 caption says moment-admissible |
+| 9 | "a plane has … ten in each of its ten directions" (A F6, Fa F10, O F7) | minor | APPLIED | nine in each |
+| 10 | Lemma 2.9 proof "parallel class with normal d" (A F6, Fa F10, O F8) | minor | APPLIED | proof sums (S1) over the 81 lines of direction d |
+| 11 | (S1),(S2) referenced but not printed; parameter domain (A F6, Fa F10, O F9) | minor | APPLIED | labels printed at the displays; "integer parameter x" |
+| 12 | numbering: Definition 2.1 and Lemma 2.1 share 2.1; Remark 4.3 has no 4.2; unnumbered parameter table; Problem 6.1 duplicate; script docstrings stale (A F16, Fa F16, O F9) | minor | APPLIED | Definition 2.1, Lemmas 2.2–2.11 (new Lemma 2.11), Theorem 4.1, Lemma 4.2, Remark 4.3; Table 1 labelled; Problem 6.1 removed; docstrings fixed |
+| 13 | §8 misstates [DMSS20, Cor. 4.3] ("not congruent to 0 mod 10"); DMSS20's index form not verified; "almost certainly" (A F17, Fa F17, O F10) | minor | APPLIED | DMSS20 full text read (arXiv:2002.02700): Definition 3.1, Theorems 3.2/3.8/4.1, Lemma 4.4 cited exactly; Cor. 4.3 = x(x−1) ≡ 0 (mod 20); §8 rewritten; GATE addendum |
+| 14 | Theorem 3.2 proof: 41 by complement; 40 provenance and C4 (A F7, Fa F7, O F20) | minor | APPLIED | 40 = deposit's known class (C4); 41 = complement (Lemma 2.10) |
+| 15 | C1 fixes the whole line vector; negative control is not "one line prescribed absent"; heap 20000 for the control; C1 wording (A F14, Fa F15, O F15–F16) | minor | APPLIED | §7 C1 row and VERIFICATION rewritten; heap 20000 stated; §9 says C1 is a unit-consistency test and no satisfiable quotient control exists |
+| 16 | C2 twelve symmetry-restricted instances do not re-derive [AG39]'s theorem (A F11, O F16) | major/minor | APPLIED | §5 proof, §7 C2 row and VERIFICATION call it a regression against a consequence of [AG39] |
+| 17 | soundness of the orbit quotient / parameter fixed by profile rows (A F11) | major | APPLIED | §7 sentence added: invariant class gives orbit-constant solution; vertical flag rows and profile rows give (S1) and x |
+| 18 | `solve_s` is time to reaping, not the solve time (A F14, Fa F12, O F12) | minor | PARTIAL | §7 and RUNS header now call `s` an elapsed-time-to-reap upper bound; historical values not recomputed (`kissat -q` logs carry no time) |
+| 19 | campaign-2 duration 45 m vs 46 m / 44 m (A F13, Fa F13, O F13) | minor | APPLIED | 6 d 23 h 46 m (h1), 6 d 23 h 44 m (h2) in §5, §7, RUNS.md, VERIFICATION |
+| 20 | tvb3 cubes "three hours" (6018–6078 s); Run D outcome not deposited (A F13, Fa F11, O F14) | minor | APPLIED | about 100 minutes; Run D numbers attributed to [step3] and stated as not separately recorded |
+| 21 | "eleven general runs" (A F14, Fa F13, O F22) | minor | APPLIED | twelve |
+| 22 | RUNS.md "carries the proof hashes" (O F17) | minor | APPLIED | "instance hashes"; RUNS has no proof hashes |
+| 23 | §9 omissions: completeness of Lemma 5.1 cited not derived; C9 uncertified; projective transfer (O F23) | minor | APPLIED | all three in §9 |
+| 24 | §1 overreach ("last open case", Problem 1.1 consequences, "every count is a machine record") (O F21) | minor | APPLIED | §1 and Problem 1.1 rewritten; "every computational count …; the other counts are proved by hand" in the abstract |
+| 25 | AI statement mentions Lean proofs although there is no Lean (A F18, Fa F18, O F18) | minor | DECLINED | the house format requires the canonical paragraph verbatim (format gate checks the four sentences in order); the scope sentence states no Lean and §7/§9 repeat it |
+| 26 | w vs ω, u used twice, n_P unused, ASCII mathematics (Fa F18, O F25) | minor | PARTIAL | w→ω; u→h in Lemma 2.2; n_P removed; display blocks keep the paper's ASCII style |
+| 27 | references: uncited [draft5], Plaisted–Greenbaum; missing Rodgers/Feng/CP-SAT; Heule initials; Feng congruence (Fa F18, O F24) | minor | APPLIED | [draft5] and Plaisted–Greenbaum removed; Rodgers, Feng–Momihara–Xiang, CP-SAT added; initials fixed; "six results inspected" |
+| 28 | 176 dual / step-3 measurements unsourced (Fa F14, O F26) | minor | APPLIED | cited to [step3] in §6 |
+| 29 | script audit substring checks (A F15) | minor | PARTIAL | not changed; the two certificates were re-checked with fresh manual drat-trim / cake_lpr runs (cert_provenance.txt) |
+| 30 | C0 and C5 are the same run (A F14, Fa F13) | minor | APPLIED | C5 says "same run as C0b" |
+| 31 | "the runbook's Table 1" vs our Table 1 (A F16, Fa F16) | minor | APPLIED | our Table 1 labelled; the other is "[runbook] Table 1" |
+| 32 | §1 "eight results inspected" listed six (Fa F17, O F24) | minor | APPLIED | six |
+| 33 | the deposited copy of `x40_full.json.gz` provenance (A F7, Fa F7) | minor | APPLIED | §3 cites the deposit file and the earlier searches |
+
+After the fixes: `paper/PAPER.md` sha256 `1471f3f7b7916e5ebae143a03f71af90d839aec9408bf95da1e5234c1b37e20c`,
+`paper.pdf` 13 pp sha256 `847cf750…`, format gate 0 failures / 2 known warnings. Delta round below.
+
+## Round 2 (delta) — v0.13, PAPER.md sha256 `1471f3f7…` (after the first round of fixes)
+
+Dispatched concurrently 2026-12-22T14:34:55Z, prompt `reviews/prompt_delta_v013.txt`
+(sha256 `f0d3b38f…`, full revised paper plus the change list). Both replies received 14:38:18Z.
+
+| family | model | dispatch / reply | report | outcome |
+|---|---|---|---|---|
+| Astra | `gpt-6.2-astra`, high | 14:34:55Z → 14:38:18Z (202 s) | `reviews/DELTA_ASTRA_v013.md` | six remaining points (Lemma 2.11 converse, soundness sentence, determinism wording, abstract "completely", deposit locator, [DH24] authorship) — all applied or worded down |
+| Fable 5.2 | `claude-fable-5-2`, medium | 14:34:55Z → 14:38:18Z | `reviews/DELTA_FABLE52_v013.md` | **no mathematical error found**; eight small gaps (Lemma 2.11 converse, Lemma 4.2 mean, E1 described three ways, `neg` certificate, C9 times, "every number" overstatement, campaign-1 wording, Cor 5.3 order, Theorem 3.1 hypothesis) — all applied |
+
+Opus 5.5 did not re-read the delta (its round-1 report is on v0.12); the changed sections are the
+ones listed above.
+
+Dispositions of the delta findings: Lemma 2.11 converse dropped (forward only); §7 soundness
+sentence now cites [step3, §1] and the C1 rows; campaign-1 wording says "the second host supplied
+no additional seed" (prefix agreement across architectures is not claimed); "describe completely"
+and "feasible search" toned down; Run D and the dimension-176 number are marked as quoted from
+[step3]; C9 times given (neg 1 s, homology 132 s, ord13 90 s and 62 s); `neg` certificate named in
+the abstract, §1 and Theorem 5.5 proof; Corollary 5.3 moved after Proposition 5.4; Theorem 3.1
+title adds the cited list; §8 sentence rewritten; [Ih24] = F. Ihringer.
+
+## Round 3 (final check) — PAPER.md sha256 `1641f27c…`, after the delta fixes
+
+Astra was asked to check only the last edits (prompt `reviews/prompt_final_check.txt`), 73 s,
+`reviews/FINAL_CHECK_ASTRA.md`: three wording points, all applied — the [Ih24] initial, "the C1
+plane-direction rows together with the vertical flag rows imply (S1)", and the campaign-1 sentence
+"No additional seed" instead of "one search". Fable 5.2 and Opus 5.5 did not re-read this last
+wording pass; the three points are their own delta items.
+
+Final frozen text: `paper/PAPER.md` sha256 `aca34875dccd76606d8185a58831dd26f0a3d50cbaef952a76b6bdb97d77bfbd`,
+`paper.pdf` 13 pp sha256 `58102c6b…`, `paper.tex` sha256 `f8cc374b…`, format gate 0 failures / 2
+known warnings (title lacks "Lean 4" — nothing is formalised; pdftotext ligature). No further edits.
+
+
+CODE (the encodings and checking scripts referred to by the records):
+
+
+--- code/sym12.py ---
+#!/usr/bin/env python3
+"""The twelve prime-order classes of AΓL(3,9) as point permutations of AG(3,9), for the orbit quotient.
+
+Table (paper on the q = 9 case, Appendix A, Lemma 11.1):
+
+  neg      v -> -v                       order 2   365 / 3731 / 455
+  homology diag(-1,-1,1)                 order 2   369 / 3731 / 419
+  line2    diag(-1,1,1)                  order 2   405 / 3771 / 455
+  baer     v -> v^3                      order 2   378 / 3744 / 429
+  trans    v -> v + e1                   order 3   243 / 2511 / 333
+  tv       v -> v + v3 e1                order 3   297 / 2565 / 333
+  tvb2     v -> v + v3 e1 + e2           order 3   243 / 2511 / 279
+  tvb3     v -> v + v3 e1 + e3           order 3   243 / 2457 / 279
+  j3       v -> J3 v                     order 3   249 / 2463 / 279
+  ord5     B (+) 1,  B in GL(2,9)        order 5   153 / 1475 / 171
+  ord7     v -> w^104 v                  order 7   105 / 1053 / 117
+  ord13    v -> w^56 v                   order 13   57 /  567 /  63
+
+(orbits on points / lines / planes).  Run this file: it prints, for each class, the order, the number of
+fixed points and the orbit counts, and exits non-zero if any of them disagrees with the table.
+
+Note on the labels: the runbook's Table 1 prints 405 / 3771 / 455 on the row labelled "homology" and
+369 / 3731 / 419 on the row labelled "line2"; with the maps of its own legend (diag(-1,-1,1) for homology,
+diag(-1,1,1) for line2) the counts are the other way round, as here and in Appendix A of the q = 9 paper.
+The counts and the maps are what matter; the labels of those two rows are exchanged in the runbook.
+"""
+import sys
+import acl_cnf as A
+import sym as S
+
+M_, Ad_ = A.MUL, A.ADD
+
+
+def _neg(c): return M_[2][c]
+
+
+def _frob(c):
+    """a + 3b -> a - 3b : the Frobenius a -> a^3 on GF(9) = F3[i]/(i^2+1)"""
+    return c % 3 + 3 * ((2 * (c // 3)) % 3)
+
+
+# ---------------------------------------------------------------- order-5 matrix B in GL(2,9)
+def _det2(m):
+    a, b, c, d = m
+    return Ad_[M_[a][d]][M_[2][M_[b][c]]]
+
+
+def _mul2(m, n):
+    a, b, c, d = m
+    e, f, g, h = n
+    return (Ad_[M_[a][e]][M_[b][g]], Ad_[M_[a][f]][M_[b][h]],
+            Ad_[M_[c][e]][M_[d][g]], Ad_[M_[c][f]][M_[d][h]])
+
+
+def _pow2(m, k):
+    r = (1, 0, 0, 1)
+    for _ in range(k):
+        r = _mul2(r, m)
+    return r
+
+
+def find_B(order=5):
+    """first 2x2 matrix over GF(9) (scan order) of the given order, not scalar"""
+    for a in range(9):
+        for b in range(9):
+            for c in range(9):
+                for d in range(9):
+                    m = (a, b, c, d)
+                    if _det2(m) == 0:
+                        continue
+                    if _pow2(m, order) == (1, 0, 0, 1) and all(_pow2(m, k) != (1, 0, 0, 1) for k in range(1, order)):
+                        return m
+    raise RuntimeError('no matrix of the required order')
+
+
+B5 = find_B(5)
+
+
+def _B5(v):
+    x, y, z = v
+    a, b, c, d = B5
+    return (Ad_[M_[a][x]][M_[b][y]], Ad_[M_[c][x]][M_[d][y]], z)
+
+
+def _singer_powers():
+    g = S.singer()
+    return S.power(g, 104), S.power(g, 56)          # orders 7 and 13
+
+
+P7, P13 = _singer_powers()
+
+
+def _m7(v): return S.matvec(P7, v)
+def _m13(v): return S.matvec(P13, v)
+
+
+def _j3(v):
+    x, y, z = v
+    return (Ad_[x][y], Ad_[y][z], z)
+
+
+MAPS = {
+    'neg':      lambda v: (_neg(v[0]), _neg(v[1]), _neg(v[2])),
+    'homology': lambda v: (_neg(v[0]), _neg(v[1]), v[2]),
+    'line2':    lambda v: (_neg(v[0]), v[1], v[2]),
+    'baer':     lambda v: (_frob(v[0]), _frob(v[1]), _frob(v[2])),
+    'trans':    lambda v: (Ad_[v[0]][1], v[1], v[2]),
+    'tv':       lambda v: (Ad_[v[0]][v[2]], v[1], v[2]),
+    'tvb2':     lambda v: (Ad_[v[0]][v[2]], Ad_[v[1]][1], v[2]),
+    'tvb3':     lambda v: (Ad_[v[0]][v[2]], v[1], Ad_[v[2]][1]),
+    'j3':       _j3,
+    'ord5':     _B5,
+    'ord7':     _m7,
+    'ord13':    _m13,
+}
+
+EXPECTED = {          # points / lines / planes
+    'neg':      (2,  365, 3731, 455),
+    'homology': (2,  369, 3731, 419),
+    'line2':    (2,  405, 3771, 455),
+    'baer':     (2,  378, 3744, 429),
+    'trans':    (3,  243, 2511, 333),
+    'tv':       (3,  297, 2565, 333),
+    'tvb2':     (3,  243, 2511, 279),
+    'tvb3':     (3,  243, 2457, 279),
+    'j3':       (3,  249, 2463, 279),
+    'ord5':     (5,  153, 1475, 171),
+    'ord7':     (7,  105, 1053, 117),
+    'ord13':    (13,  57,  567,  63),
+}
+
+_pm = {}
+
+
+def point_map(name):
+    if name not in _pm:
+        f = MAPS[name]
+        _pm[name] = [A.PID[f(p)] for p in A.PTS]
+    return _pm[name]
+
+
+def orbit_counts(name):
+    perm = point_map(name)
+    lperm, sperm = S.induced(perm)
+    def norb(p):
+        seen = set(); n = 0
+        for i in range(len(p)):
+            if i in seen:
+                continue
+            n += 1; j = i
+            while j not in seen:
+                seen.add(j); j = p[j]
+        return n
+    return norb(perm), norb(lperm), norb(sperm), sum(1 for i in range(729) if perm[i] == i)
+
+
+def check(verbose=True):
+    bad = []
+    for name, (o, np_, nl, ns) in EXPECTED.items():
+        perm = point_map(name)
+        got_o = S.order(perm)
+        a, b, c, fix = orbit_counts(name)
+        ok = (got_o == o, a == np_, b == nl, c == ns)
+        if verbose:
+            print(f'{name:9s} order {got_o:2d} (exp {o:2d})  fixed {fix:3d}  orbits {a:4d}/{b:5d}/{c:4d} '
+                  f'(exp {np_}/{nl}/{ns})  {"ok" if all(ok) else "MISMATCH"}', flush=True)
+        if not all(ok):
+            bad.append(name)
+    return bad
+
+
+if __name__ == '__main__':
+    bad = check()
+    print('B5 =', B5, 'order', 5)
+    if bad:
+        print('MISMATCHED CLASSES:', bad)
+        sys.exit(1)
+    print('all twelve classes match the table')
+
+
+--- code/spectrum_check.py ---
+#!/usr/bin/env python3
+"""Finite checks behind Sections 3 and 4 of the paper.  CP-SAT 9.15 (ortools) for the tiny moment models.
+
+Index form (Section 2): a class of parameter x is a function k on the 729 points with
+   (S1) sum_{P in l} k_P in {0,9} for every line,   (S2) sum_P k_P = 9x ;
+hence (M1) k_P in [klo,khi] = [-(x//10), (91-x)//10] with u_P = x + 10 k_P (Lemma 2.2);
+      (M2) sum_P k_P^2 = 9x(91-x)/10 (Lemma 2.3);
+      (M3) every plane s has sum_{P in s}k_P = 9 j_s, j_s in [0,9], sum_{P in s}k_P^2 = 9 j_s(10-j_s), and the
+           nine j's of a parallel class satisfy sum j = x, sum j^2 = x(x+9)/10 (Lemmas 2.6, 2.7).
+
+(A1) k multiset: non-negative integer counts of the values in [klo,khi] over 729 points with the two moments
+     of (S2),(M2).  CP-SAT is exact on these integer models, but a CP-SAT status UNKNOWN is NOT an exclusion:
+     every status is kept in the JSON ('unknown' entries abort the filter) and the result says which values
+     were excluded by a solver answer and which by arithmetic alone.
+(A2) plane types J(x): local moment filter — j in [0,9] such that 81 integers in [klo,khi] have sum 9j and
+     sum of squares 9j(10-j).
+(A3) class level: nine j's from J(x) with sum x and sum of squares x(x+9)/10.
+(A4) projective filter: the cited list of [AG39B, section 9] (y or 82-y in {26,30,32,36,37,40,41}), applied
+     to x and to the affine complement's parameter 81-x, leaves the eight values of Theorem 3.1.
+(B)  profiles of x = 36 (sum 36, sum of squares 162) and their entry range.
+"""
+import json
+import sys
+from itertools import combinations_with_replacement
+from ortools.sat.python import cp_model
+
+
+def kbox(x):
+    # u_P = x + 10 k_P in [0,91]  =>  -x/10 <= k_P <= (91-x)/10
+    lo = -(x // 10)
+    hi = (91 - x) // 10
+    return lo, hi
+
+
+def counts_feasible(n, vals, S, Q):
+    """status of non-negative integer counts of the values in vals with total n, sum S, sum of squares Q.
+    Returns ('yes', witness), ('no', None) when CP-SAT proves the model infeasible, or ('unknown', None)
+    when it times out — an UNKNOWN is never treated as an exclusion."""
+    m = cp_model.CpModel()
+    c = [m.NewIntVar(0, n, f'c{i}') for i in range(len(vals))]
+    m.Add(sum(c) == n)
+    m.Add(sum(vals[i] * c[i] for i in range(len(vals))) == S)
+    m.Add(sum(vals[i] * vals[i] * c[i] for i in range(len(vals))) == Q)
+    s = cp_model.CpSolver()
+    s.parameters.max_time_in_seconds = 20
+    s.parameters.num_workers = 4
+    st = s.Solve(m)
+    if st == cp_model.INFEASIBLE:
+        return 'no', None
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return 'yes', {vals[i]: s.Value(c[i]) for i in range(len(vals)) if s.Value(c[i])}
+    return 'unknown', None
+
+
+def plane_types(x):
+    """local moment filter: j in [0,9] for which 81 values in the box have sum 9j and sum of squares
+    9j(10-j).  Returns (J, unknowns)."""
+    lo, hi = kbox(x)
+    vals = list(range(lo, hi + 1))
+    J, unk = [], []
+    for j in range(0, 10):
+        st, _ = counts_feasible(81, vals, 9 * j, 9 * j * (10 - j))
+        if st == 'yes':
+            J.append(j)
+        elif st == 'unknown':
+            unk.append(j)
+    return J, unk
+
+
+def profiles(x):
+    """the distinct multisets of nine non-negative integers with sum x and sum of squares x(x+9)/10"""
+    Q = x * (x + 9) // 10
+    out = set()
+
+    def rec(remaining, parts, maxpart, acc):
+        if parts == 1:
+            if remaining <= maxpart:
+                t = tuple(sorted(acc + [remaining], reverse=True))
+                if sum(v * v for v in t) == Q:
+                    out.add(t)
+            return
+        for v in range(min(remaining, maxpart), -1, -1):
+            rec(remaining - v, parts - 1, v, acc + [v])
+    rec(x, 9, x, [])
+    return sorted(out)
+
+
+if __name__ == '__main__':
+    res = {'k_multi': [], 'spectrum': [], 'J': {}, 'box': {}, 'profiles36': [], 'unknown': []}
+    for x in range(0, 92):
+        lo, hi = kbox(x)
+        res['box'][x] = [lo, hi]
+        if 91 * x > 7371 or (9 * x * (91 - x)) % 10:
+            res.setdefault('rejected_early', []).append(x)
+            continue
+        st, _ = counts_feasible(729, list(range(lo, hi + 1)), 9 * x, 9 * x * (91 - x) // 10)
+        if st == 'yes':
+            res['k_multi'].append(x)
+        elif st == 'unknown':
+            res['unknown'].append(['k_multi', x])
+    for x in res['k_multi']:
+        J, unk = plane_types(x)
+        res['J'][x] = J
+        for j in unk:
+            res['unknown'].append(['J', x, j])
+        if not J:
+            continue
+        Q = x * (x + 9) // 10
+        hits = [t for t in combinations_with_replacement(J, 9) if sum(t) == x and sum(v * v for v in t) == Q]
+        if hits:
+            res['spectrum'].append(x)
+    for xx in (36, 40, 41, 45, 46):
+        res.setdefault('profile_counts', {})[xx] = len(profiles(xx))
+    P = profiles(36)
+    res['profiles36'] = [list(t) for t in P]
+    # A4: the cited projective list of [AG39B, section 9]: y or 82-y in the list; both x and 81-x must be
+    # parameters of projective classes that are not among the trivial ones; the trivial parameters
+    # 0, 1, 80, 81 are realised by trivial classes.
+    TRIV = {0, 1, 80, 81}
+    PLIST = {26, 30, 32, 36, 37, 40, 41}
+
+    def proj_ok(y):
+        return y in TRIV or y in PLIST or (82 - y) in PLIST
+
+    res['projective_filter'] = sorted(y for y in res['spectrum'] if proj_ok(y) and proj_ok(81 - y))
+    res['spectrum_theorem'] = sorted(set(TRIV) | (set(res['projective_filter']) - TRIV))
+    print('k-multiset feasible x :', res['k_multi'])
+    print('after plane types     :', res['spectrum'])
+    print('projective filter     :', res['projective_filter'])
+    print('Theorem 3.1 spectrum :', res['spectrum_theorem'])
+    print('UNKNOWN statuses      :', res['unknown'])
+    print('J(x) for those        :', {x: res['J'][x] for x in res['k_multi']})
+    print('profile counts', res.get('profile_counts'))
+    print(f'profiles of 36: {len(P)}; entries [{min(min(t) for t in P)}, {max(max(t) for t in P)}]')
+    for t in P:
+        print('   ', t)
+    json.dump(res, open(sys.argv[1] if len(sys.argv) > 1 else 'spectrum_check.json', 'w'), indent=1)
+    if res['unknown']:
+        raise SystemExit('UNRESOLVED cases: ' + repr(res['unknown']))
+
+
+--- code/index_check.py ---
+#!/usr/bin/env python3
+"""C4: re-check Lemmas 2.2, 2.3, 2.6 and 2.7 on a known class of parameter 40 (cubes/x40_full.json.gz).
+
+Solves the line-sum system for k by least squares (the 7371x729 incidence matrix has trivial kernel by
+Lemma 2.1, and the least-squares solution is checked back exactly against the system).  Then verifies,
+with exact integers:
+  u_P = 40 + 10 k_P for all 729 points and |L| = 91*40;
+  sum k^2 = 9*40*51/10;
+  every plane: sum_{P in s} k = 9 j_s with j_s integer, and sum_{P in s} k^2 = 9 j_s (10-j_s);
+  every parallel class: sum j = 40 and 10 sum j^2 = 40*49;
+  every point and plane: 0 <= k_P + j_s <= 10 on the flag (Lemma 2.5).
+"""
+import json
+import gzip
+import os
+import sys
+import numpy as np
+import acl_cnf as A
+
+here = os.path.dirname(os.path.abspath(__file__))
+src = os.path.join(here, '..', 'cubes', 'x40_full.json.gz')
+d = json.load(gzip.open(src))
+Inc = np.zeros((7371, 729))
+for l, (di, pts) in enumerate(A.LINES):
+    for p in pts:
+        Inc[l, p] = 1
+y = np.array([d['y'][str(l)] for l in range(7371)], float)
+k, *_ = np.linalg.lstsq(Inc, 9 * y, rcond=None)
+res = float(np.abs(Inc @ k - 9 * y).max())
+k = np.round(k).astype(int)
+out = dict(source=os.path.basename(src), lines=int(y.sum()), kmin=int(k.min()), kmax=int(k.max()),
+           lstsq_residual=res, line_sums_exact=bool(np.all(np.abs(Inc @ k - 9 * y) == 0)),
+           sum_k=int(k.sum()), sum_k2=int((k * k).sum()), expected_sum_k=9 * 40,
+           expected_sum_k2=9 * 40 * 51 // 10, degrees_ok=bool(np.all((40 + 10 * k) >= 0) and np.all((40 + 10 * k) <= 91)))
+# degrees
+deg = Inc.T @ y
+out['degrees_match'] = bool(np.all(deg == 40 + 10 * k))
+# planes
+js = []
+ok_plane = True
+for s, P in enumerate(A.PLANE_PTS):
+    tot = int(k[P].sum()); tot2 = int((k[P] ** 2).sum())
+    if tot % 9:
+        ok_plane = False
+        continue
+    j = tot // 9
+    js.append(j)
+    if tot2 != 9 * j * (10 - j):
+        ok_plane = False
+out['plane_types_ok'] = ok_plane
+out['plane_types'] = sorted(set(js))
+# parallel classes
+ok_prof = True
+profs = set()
+for ni in range(91):
+    cls = js[ni * 9:(ni + 1) * 9]
+    if sum(cls) != 40 or 10 * sum(v * v for v in cls) != 40 * 49:
+        ok_prof = False
+    profs.add(tuple(sorted(cls)))
+out['profile_ok'] = ok_prof
+out['profiles'] = [list(t) for t in sorted(profs)]
+# flags
+ok_flag = True
+for s, P in enumerate(A.PLANE_PTS):
+    j = js[s]
+    for p in P:
+        if not (0 <= k[p] + j <= 10):
+            ok_flag = False
+out['flag_bounds_ok'] = ok_flag
+out['binary_y'] = bool(np.all((y == 0) | (y == 1)))
+json.dump(out, open(os.path.join(here, 'index_check.json'), 'w'), indent=1)
+print(json.dumps({kk: vv for kk, vv in out.items() if kk != 'profiles'}))
+print('profiles', out['profiles'])
+bad = [kk for kk in ('line_sums_exact', 'degrees_ok', 'degrees_match', 'plane_types_ok', 'profile_ok',
+                     'flag_bounds_ok', 'binary_y') if not out[kk]]
+if bad:
+    raise SystemExit('index_check FAILED: ' + ', '.join(bad))
+
+
+--- code/campaign.py ---
+#!/usr/bin/env python3
+"""Campaign driver for the AG(3,9) parameter-36 paper (encodings E1/E2 of the step-3 package).
+
+Subcommands (all append to $WORK/results.jsonl, one JSON record per run):
+
+  gen      --mode two|general [--classes ...]        build the CNF per class (E1 under the class's group)
+  sat      --mode ... [--classes ...] --jobs N --timeout S
+                                                     kissat on each CNF, keep the DRAT proof, record hashes
+  check    --mode ... [--classes ...]                drat-trim (DRAT -> LRAT) then cake_lpr on each UNSAT class
+  cpsat    --mode ... [--classes ...] --secs S --workers W
+                                                     E2 (index model, CP-SAT) under the class's group
+  mip      --mode ... [--classes ...] --secs S       E2 in HiGHS (when highspy is installed)
+  controls                                           positive control (x = 40 class from x40_full.json) and its
+                                                     one-line-removed negative control, in general mode
+  summary                                            $WORK/summary.md and summary.csv
+  audit                                              re-check every recorded UNSAT class from its CNF and LRAT
+
+Environment: WORK (default ~/acl36/work), SAT_SOLVER, DRAT_TRIM, CAKE_LPR, HOSTTAG.
+"""
+import os
+import sys
+import json
+import time
+import gzip
+import socket
+import hashlib
+import argparse
+import subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = os.environ.get('WORK') or os.path.expanduser('~/acl36/work')
+KISSAT = os.environ.get('SAT_SOLVER') or os.path.expanduser('~/ag39/tools/kissat/build/kissat')
+DRAT = os.environ.get('DRAT_TRIM') or os.path.expanduser('~/ag39/tools/drat-trim/drat-trim')
+CAKE = os.environ.get('CAKE_LPR') or os.path.expanduser('~/cake_lpr/cake_lpr')
+HOST = os.environ.get('HOSTTAG') or socket.gethostname().split('.')[0]
+CLASSES = ['neg', 'homology', 'line2', 'baer', 'trans', 'tv', 'tvb2', 'tvb3', 'j3', 'ord5', 'ord7', 'ord13']
+# the runbook's two machines, by the order in which their classes appear in Table 1
+M1 = ['neg', 'homology', 'line2', 'baer', 'trans', 'tv', 'tvb2', 'tvb3', 'j3']
+M2 = ['ord5', 'ord7', 'ord13']
+
+sys.path.insert(0, HERE)
+
+
+def now():
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+
+
+def sha256(path, limit=None):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        while True:
+            b = f.read(1 << 22)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
+
+
+def log(rec):
+    os.makedirs(WORK, exist_ok=True)
+    rec.setdefault('ts', now())
+    rec.setdefault('host', HOST)
+    with open(f'{WORK}/results.jsonl', 'a') as f:
+        f.write(json.dumps(rec, sort_keys=True) + '\n')
+    print(json.dumps(rec, sort_keys=True), flush=True)
+
+
+def cnf_path(mode, cls):
+    return f'{WORK}/cnf/{mode}_{cls}.cnf'
+
+
+def tag(seed):
+    """'' for the default seed (the paths of the first campaign), '_sN' otherwise"""
+    return '' if not seed else f'_s{int(seed)}'
+
+
+def proof_path(mode, cls, ext, seed=0):
+    return f'{WORK}/proofs/{mode}_{cls}{tag(seed)}.{ext}'
+
+
+# ---------------------------------------------------------------- gen
+def gen(args):
+    import acl_cnf as A
+    import sym12
+    import sym
+    os.environ['LSUM'] = '1'
+    os.makedirs(f'{WORK}/cnf', exist_ok=True)
+    for cls in args.classes:
+        fn = cnf_path(args.mode, cls)
+        if os.path.exists(fn) and not args.force:
+            print(f'{cls}: exists, {os.path.getsize(fn)} bytes', flush=True)
+        else:
+            perm = sym12.point_map(cls)
+            lp, sp = sym.induced(perm)
+            t0 = time.time()
+            cnf, meta = A.build(x=args.x, flags='vertical', c3=True,
+                                restrict=('two' if args.mode == 'two' else None),
+                                units=None, extra=None, group=(perm, lp, sp))
+            # the comment line records the instance; it is part of the hashed bytes
+            A.write(cnf, fn, f'acl36 {args.mode} {cls} x={args.x} flags=vertical lsum=1 sym={cls}')
+            dt = time.time() - t0
+        h = sha256(fn)
+        hdr = open(fn, 'rb').read(200).split(b'\n')
+        nv = nc = 0
+        for line in hdr:
+            if line.startswith(b'p cnf'):
+                _, _, nv, nc = line.split()
+                nv, nc = int(nv), int(nc)
+                break
+        log(dict(kind='gen', mode=args.mode, cls=cls, cnf=os.path.basename(fn), bytes=os.path.getsize(fn),
+                 var=nv, clause=nc, sha256=h))
+
+
+# ---------------------------------------------------------------- sat
+def done_sat():
+    """(mode, cls) pairs already decided: an UNSAT record in results.jsonl, or a proof on disk with an s-line"""
+    out = set()
+    for r in (load() if os.path.exists(f'{WORK}/results.jsonl') else []):
+        if r.get('kind') == 'sat' and str(r.get('result', '')).startswith('s '):
+            out.add((r['mode'], r['cls']))
+    for mode in ('two', 'general'):
+        for cls in CLASSES:
+            lg = f'{WORK}/logs/sat_{mode}_{cls}.log'
+            pf = proof_path(mode, cls, 'drat')
+            if os.path.exists(lg) and os.path.exists(pf):
+                if any(l.strip().startswith('s UNSATISFIABLE') for l in open(lg)):
+                    out.add((mode, cls))
+    return out
+
+
+def sat(args):
+    os.makedirs(f'{WORK}/proofs', exist_ok=True)
+    os.makedirs(f'{WORK}/logs', exist_ok=True)
+    skip = done_sat()
+    todo = [c for c in args.classes if os.path.exists(cnf_path(args.mode, c)) and (args.mode, c) not in skip]
+    if len(todo) < len(args.classes):
+        print('missing CNFs:', sorted(set(args.classes) - set(todo)), flush=True)
+    running = []
+    for cls in todo:
+        cnf = cnf_path(args.mode, cls)
+        drat = proof_path(args.mode, cls, 'drat', args.seed)
+        out = f'{WORK}/logs/sat_{args.mode}_{cls}{tag(args.seed)}.log'
+        cmd = [KISSAT, '-q', '--unsat'] + ([f'--seed={args.seed}'] if args.seed else []) + [cnf, drat]
+        if args.timeout:
+            cmd = ['timeout', str(int(args.timeout))] + cmd
+        t0 = time.time()
+        f = open(out, 'w')
+        p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT)
+        running.append((cls, p, f, t0, cnf, drat))
+        print(f'started {cls} seed {args.seed} pid {p.pid}', flush=True)
+        if args.jobs and len(running) >= args.jobs:
+            _reap(running.pop(0), args)
+    for item in running:
+        _reap(item, args)
+
+
+def _reap(item, args):
+    cls, p, f, t0, cnf, drat = item
+    rc = p.wait()
+    f.close()
+    dt = time.time() - t0
+    lines = open(f.name).read().splitlines()
+    st = next((l.strip() for l in lines if l.strip().startswith('s ')), '')
+    rec = dict(kind='sat', mode=args.mode, cls=cls, rc=rc, result=st or '(no s-line)', solve_s=round(dt, 1),
+               cnf_sha256=sha256(cnf), cnf_bytes=os.path.getsize(cnf), log=os.path.basename(f.name),
+               seed=args.seed)
+    if st == 's UNSATISFIABLE' and os.path.exists(drat):
+        rec['proof_bytes'] = os.path.getsize(drat)
+        rec['proof_sha256'] = sha256(drat)
+    log(rec)
+
+
+# ---------------------------------------------------------------- collect
+def collect(args):
+    """record sat results already on disk (the driver may have been killed while kissat kept running)"""
+    have = {(r['mode'], r['cls']) for r in load() if r['kind'] == 'sat'} if os.path.exists(f'{WORK}/results.jsonl') else set()
+    for cls in args.classes:
+        if (args.mode, cls) in have:
+            continue
+        cnf, drat = cnf_path(args.mode, cls), proof_path(args.mode, cls, 'drat')
+        lg = f'{WORK}/logs/sat_{args.mode}_{cls}.log'
+        if not (os.path.exists(cnf) and os.path.exists(drat) and os.path.exists(lg)):
+            continue
+        lines = open(lg).read().splitlines()
+        st = next((l.strip() for l in lines if l.strip().startswith('s ')), '')
+        if not st:
+            continue
+        t = None
+        for l in lines:
+            if 'total real time since initialization' in l:
+                t = float(l.split(':')[1].split()[0])
+        if t is None:
+            t = round(os.path.getmtime(lg) - os.path.getmtime(cnf), 1)
+        rec = dict(kind='sat', mode=args.mode, cls=cls, rc=0, result=st, solve_s=t, collected=True,
+                   cnf_sha256=sha256(cnf), cnf_bytes=os.path.getsize(cnf), log=os.path.basename(lg))
+        if st == 's UNSATISFIABLE':
+            rec['proof_bytes'] = os.path.getsize(drat)
+            rec['proof_sha256'] = sha256(drat)
+        log(rec)
+
+
+# ---------------------------------------------------------------- check
+def check(args):
+    for cls in args.classes:
+        cnf = cnf_path(args.mode, cls)
+        drat = proof_path(args.mode, cls, 'drat', args.seed)
+        lrat = proof_path(args.mode, cls, 'lrat', args.seed)
+        if not (os.path.exists(cnf) and os.path.exists(drat)):
+            print(f'{cls}: no cnf/drat', flush=True)
+            continue
+        t1 = time.time()
+        d = subprocess.run([DRAT, cnf, drat, '-L', lrat, '-t', str(args.drat_timeout)],
+                           capture_output=True, text=True)
+        dver = [l.strip() for l in d.stdout.splitlines() if l.strip().startswith('s ')]
+        rec = dict(kind='check', mode=args.mode, cls=cls, drat_s=round(time.time() - t1, 1),
+                   drat_out=dver[-3:], drat_verified=any('VERIFIED' in l for l in dver),
+                   heap=args.heap, seed=args.seed)
+        if os.path.exists(lrat):
+            rec['lrat_bytes'] = os.path.getsize(lrat)
+            rec['lrat_sha256'] = sha256(lrat)
+            t2 = time.time()
+            c = subprocess.run([CAKE, f'--CML_HEAP_SIZE={args.heap}'] + [cnf, lrat], capture_output=True, text=True)
+            out = (c.stdout + c.stderr).strip().splitlines()[-4:]
+            rec['cake_out'] = out
+            rec['cake_s'] = round(time.time() - t2, 1)
+            rec['cake'] = any('VERIFIED' in l or 'verified' in l for l in out)
+        else:
+            rec['cake'] = False
+            rec['cake_out'] = ['no lrat produced']
+        log(rec)
+
+
+# ---------------------------------------------------------------- cpsat / mip
+def cpsat(args):
+    for cls in args.classes:
+        env = dict(os.environ, WORKERS=str(args.workers))
+        t0 = time.time()
+        p = subprocess.run([sys.executable, 'orbit_ip.py', cls, str(args.x), str(args.secs)],
+                           cwd=HERE, capture_output=True, text=True, env=env)
+        out = (p.stdout + p.stderr).strip().splitlines()
+        log(dict(kind='cpsat', mode=args.mode, cls=cls, x=args.x, secs=args.secs, out=out[-3:],
+                 wall=round(time.time() - t0, 1)))
+
+
+def mip(args):
+    for cls in args.classes:
+        t0 = time.time()
+        p = subprocess.run([sys.executable, 'orbit_mip.py', cls, str(args.x), str(args.secs)],
+                           cwd=HERE, capture_output=True, text=True)
+        out = (p.stdout + p.stderr).strip().splitlines()
+        log(dict(kind='mip', mode=args.mode, cls=cls, x=args.x, secs=args.secs, out=out[-3:],
+                 wall=round(time.time() - t0, 1)))
+
+
+# ---------------------------------------------------------------- controls
+def controls(args):
+    """positive: the known x = 40 class (x40_full.json); negative: one of its lines removed."""
+    import acl_cnf as A
+    os.environ['LSUM'] = '1'
+    base = json.load(gzip.open(os.path.join(HERE, '..', 'cubes', 'x40_full.json.gz')))
+    y = base['y']
+    assert sum(y.values()) == 91 * 40, sum(y.values())
+    os.makedirs(f'{WORK}/cnf', exist_ok=True)
+    k0 = min(kk for kk, vv in y.items() if vv == 1)
+    flip = {k: v for k, v in y.items()}
+    flip[k0] = 0                      # the one-line change: that line is forced OUT of the class
+    for tag, units in (('pos', {'y': y}), ('negctl', {'y': flip})):
+        fn = f'{WORK}/cnf/control_x40_{tag}.cnf'
+        cnf, meta = A.build(x=40, flags='vertical', c3=True, restrict=None, units=units, extra=None, group=None)
+        A.write(cnf, fn, f'control x=40 {tag}')
+        t0 = time.time()
+        p = subprocess.run([KISSAT, '-q', '--unsat', fn, f'{WORK}/proofs/control_x40_{tag}.drat'],
+                           capture_output=True, text=True)
+        st = next((l.strip() for l in p.stdout.splitlines() if l.strip().startswith('s ')), '')
+        log(dict(kind='control', mode='general', cls=f'x40_{tag}', x=40, result=st,
+                 secs=round(time.time() - t0, 1), cnf_sha256=sha256(fn), var=meta['nv'], clause=cnf.n))
+
+
+# ---------------------------------------------------------------- summary
+def load():
+    recs = []
+    for line in open(f'{WORK}/results.jsonl'):
+        line = line.strip()
+        if line:
+            recs.append(json.loads(line))
+    return recs
+
+
+def summary(args):
+    recs = load()
+    by = {}
+    for r in recs:
+        by.setdefault((r.get('mode'), r.get('cls')), {}).setdefault(r['kind'], []).append(r)
+    rows = []
+    cls_all = [c for c in CLASSES if any(k[1] == c for k in by)] + \
+              sorted({k[1] for k in by if k[1] and k[1] not in CLASSES})
+    for cls in cls_all:
+        for mode in ('two', 'general'):
+            d = by.get((mode, cls))
+            if not d:
+                continue
+            g = (d.get('gen') or [{}])[-1]
+            s = (d.get('sat') or [{}])[-1]
+            c = (d.get('check') or [{}])[-1]
+            cp = (d.get('cpsat') or [{}])[-1]
+            mp = (d.get('mip') or [{}])[-1]
+            rows.append(dict(cls=cls, mode=mode, var=g.get('var'), clause=g.get('clause'), cnf_sha=g.get('sha256'),
+                             sat=s.get('result'), sat_s=s.get('solve_s'), proof=s.get('proof_sha256'),
+                             drat=c.get('drat_verified'), cake=c.get('cake'), lrat_sha=c.get('lrat_sha256'),
+                             cpsat=' '.join(cp.get('out') or []), mip=' '.join(mp.get('out') or []),
+                             host=s.get('host')))
+    cols = ['cls', 'mode', 'var', 'clause', 'sat', 'sat_s', 'drat', 'cake', 'host', 'cnf_sha', 'proof', 'lrat_sha',
+            'cpsat', 'mip']
+    with open(f'{WORK}/summary.csv', 'w') as f:
+        f.write(','.join(cols) + '\n')
+        for r in rows:
+            f.write(','.join('' if r.get(c) is None else str(r.get(c)).replace(',', ';') for c in cols) + '\n')
+    with open(f'{WORK}/summary.md', 'w') as f:
+        f.write('# acl36 summary\n\n| class | mode | vars | clauses | SAT answer | s | drat-trim | cake_lpr | host | CP-SAT |\n')
+        f.write('|---|---|---|---|---|---|---|---|---|---|\n')
+        for r in rows:
+            f.write(f"| {r['cls']} | {r['mode']} | {r['var']} | {r['clause']} | {r['sat']} | {r['sat_s']} | "
+                    f"{r['drat']} | {r['cake']} | {r['host']} | {r['cpsat']} |\n")
+    print(open(f'{WORK}/summary.md').read())
+
+
+# ---------------------------------------------------------------- audit
+def audit(args):
+    """independent re-check of each recorded UNSAT class: CNF hash, then cake_lpr on the recorded LRAT."""
+    recs = load()
+    ok = True
+    seen = set()
+    for r in recs:
+        if r['kind'] != 'check' or not r.get('cake'):
+            continue
+        key = (r['mode'], r['cls'])
+        if key in seen:
+            continue
+        seen.add(key)
+        cnf = cnf_path(r['mode'], r['cls'])
+        h = sha256(cnf)
+        reg = [x for x in recs if x['kind'] == 'sat' and (x['mode'], x['cls']) == key][-1]
+        same = (h == reg['cnf_sha256'])
+        c = subprocess.run([CAKE, '--CML_HEAP_SIZE=8000', cnf, proof_path(r['mode'], r['cls'], 'lrat')],
+                           capture_output=True, text=True)
+        out = (c.stdout + c.stderr)
+        ver = 'VERIFIED' in out
+        print(f'{r["mode"]:8s} {r["cls"]:9s} cnf {h[:16]} match {same}  cake_lpr {ver}', flush=True)
+        ok &= same and ver
+    print('audit', 'PASS' if ok else 'FAIL')
+    return 0 if ok else 1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('cmd', choices=['gen', 'sat', 'collect', 'check', 'cpsat', 'mip', 'controls', 'summary', 'audit'])
+    ap.add_argument('--mode', default='general', choices=['two', 'general'])
+    ap.add_argument('--classes', default='')
+    ap.add_argument('--x', type=int, default=36)
+    ap.add_argument('--jobs', type=int, default=1)
+    ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--timeout', type=int, default=0)
+    ap.add_argument('--secs', type=float, default=600)
+    ap.add_argument('--drat-timeout', type=int, default=2000000)
+    ap.add_argument('--heap', type=int, default=8000, help='cake_lpr --CML_HEAP_SIZE, MiB')
+    ap.add_argument('--force', action='store_true')
+    ap.add_argument('--seed', type=int, default=0,
+                    help='kissat --seed; 0 is the default of the first campaign, non-zero also suffixes '
+                         'the proof and log names (proofs/<mode>_<cls>_sN.drat)')
+    args = ap.parse_args()
+    args.classes = [c for c in args.classes.split(',') if c] or CLASSES
+    sys.exit(getattr(sys.modules[__name__], args.cmd)(args) or 0)
+
+
+if __name__ == '__main__':
+    main()
+
+
+--- code/acl_cnf.py ---
+#!/usr/bin/env python3
+"""CNF for an affine Cameron-Liebler line class of AG(3,9) with parameter x (default 36).  Own code.
+
+Variables
+  y[l]       l in L                            (7371 affine lines)
+  J[s][t]    [j_s >= t], order encoding        (plane type, s one of 819 affine planes)
+  K[P][t]    [k_P >= t], order encoding        (point index, P one of 729 affine points)
+Constraints (note, Section 2)
+  C1  every plane s and each of its 10 directions: exactly j_s of the 9 lines of s in that direction are in L
+  C2  flags (P in s): the number of lines of L through P inside s equals k_P + j_s
+      FLAGS=all: every flag;  FLAGS=vertical: only planes containing the direction (0,0,1) -- this already implies
+      all line sums sum_{P in l} k_P = 9 y_l, hence the class property, because every affine line lies in a vertical
+      plane and C1 holds there
+  C3  every parallel class: the multiset of the nine types is one of the admissible profiles for x
+      (sum j = x and sum j^2 = x(x+9)/10); this fixes the parameter
+Options (environment): X=36, FLAGS=all|vertical, C3=1, RESTRICT=two (j in {3,6}, k in {-1,2}: the AG39 case),
+  UNITS=file.json  ({"y": {line_id: 0/1}, "k": {point: value}, "j": {plane: value}})
+usage: python3 acl_cnf.py OUT.cnf      (writes OUT.cnf and OUT.cnf.map.json with the variable numbering)"""
+import os, sys, json, itertools
+
+# ---------------------------------------------------------------- GF(9) = F3[i]/(i^2+1), element a + 3b
+def _mul(x, y):
+    a, b, c, d = x % 3, x // 3, y % 3, y // 3
+    return (a*c - b*d) % 3 + 3*((a*d + b*c) % 3)
+def _add(x, y): return (x % 3 + y % 3) % 3 + 3*((x//3 + y//3) % 3)
+MUL = [[_mul(a, b) for b in range(9)] for a in range(9)]
+ADD = [[_add(a, b) for b in range(9)] for a in range(9)]
+INV = [None] + [next(b for b in range(1, 9) if MUL[a][b] == 1) for a in range(1, 9)]
+
+# ---------------------------------------------------------------- AG(3,9)
+PTS = [(a, b, c) for a in range(9) for b in range(9) for c in range(9)]
+PID = {p: i for i, p in enumerate(PTS)}
+def normv(v):
+    nz = next(c for c in v if c); s = INV[nz]; return tuple(MUL[s][c] for c in v)
+DIRS = sorted({normv(v) for v in itertools.product(range(9), repeat=3) if any(v)})
+assert len(DIRS) == 91
+def dot(n, v):
+    s = 0
+    for a, b in zip(n, v): s = ADD[s][MUL[a][b]]
+    return s
+LINES = []; LINE_OF = [[None]*91 for _ in range(729)]
+for di, d in enumerate(DIRS):
+    for p in PTS:
+        if LINE_OF[PID[p]][di] is not None: continue
+        L = [PID[tuple(ADD[a][MUL[t][e]] for a, e in zip(p, d))] for t in range(9)]
+        lid = len(LINES); LINES.append((di, sorted(L)))
+        for q in L: LINE_OF[q][di] = lid
+assert len(LINES) == 7371
+PLANE_OF = [[ni*9 + dot(n, PTS[p]) for ni, n in enumerate(DIRS)] for p in range(729)]
+PLANE_PTS = [[] for _ in range(819)]
+for p in range(729):
+    for ni in range(91): PLANE_PTS[PLANE_OF[p][ni]].append(p)
+DIRS_IN = [[di for di, d in enumerate(DIRS) if dot(DIRS[ni], d) == 0] for ni in range(91)]   # 10 directions
+assert all(len(v) == 10 for v in DIRS_IN)
+VERTICAL = [ni for ni, n in enumerate(DIRS) if n[2] == 0]                                    # normals of vertical planes
+assert len(VERTICAL) == 10
+
+def profiles(x):
+    return sorted(t for t in itertools.combinations_with_replacement(range(10), 9)
+                  if sum(t) == x and 10*sum(v*v for v in t) == x*(x + 9))
+
+# ---------------------------------------------------------------- CNF with constants
+TRUE, FALSE = 'T', 'F'
+class CNF:
+    """clauses are streamed to a body file (memory stays small); finish() writes the DIMACS file"""
+    def __init__(self, body=None):
+        import tempfile
+        self.nv = 0; self.n = 0
+        self.body = body or tempfile.mktemp(suffix='.body', dir=os.environ.get('TMPDIR', '/tmp'))
+        self.f = open(self.body, 'w'); self.buf = []
+    def new(self): self.nv += 1; return self.nv
+    def add(self, lits):
+        out = []
+        for l in lits:
+            if l is TRUE: return
+            if l is FALSE: continue
+            out.append(l)
+        if not out: raise ValueError('empty clause from constants')
+        self.buf.append(' '.join(map(str, out)) + ' 0\n'); self.n += 1
+        if len(self.buf) >= 100000: self.f.write(''.join(self.buf)); self.buf = []
+    def finish(self, fn, comment=''):
+        self.f.write(''.join(self.buf)); self.buf = []; self.f.close()
+        with open(fn, 'w') as g: g.write(f'c {comment}\np cnf {self.nv} {self.n}\n')
+        os.system(f'cat {self.body} >> {fn}'); os.remove(self.body)
+    @property
+    def cl(self):
+        """clauses as lists (small instances only: tests)"""
+        self.f.write(''.join(self.buf)); self.buf = []; self.f.flush()
+        return [list(map(int, line.split()[:-1])) for line in open(self.body)]
+def neg(l): return FALSE if l is TRUE else TRUE if l is FALSE else -l
+
+def totalizer(cnf, xs):
+    """outputs R[1..n] with R[t] <-> (at least t of xs), bidirectional"""
+    if len(xs) == 1: return [xs[0]]
+    h = len(xs) // 2
+    A = totalizer(cnf, xs[:h]); B = totalizer(cnf, xs[h:])
+    a, b = len(A), len(B); R = [cnf.new() for _ in range(a + b)]
+    def At(i): return TRUE if i == 0 else (FALSE if i > a else A[i - 1])
+    def Bt(j): return TRUE if j == 0 else (FALSE if j > b else B[j - 1])
+    for i in range(a + 1):
+        for j in range(b + 1):
+            if i + j >= 1: cnf.add([neg(At(i)), neg(Bt(j)), R[i + j - 1]])
+            if i + j + 1 <= a + b: cnf.add([At(i + 1), Bt(j + 1), -R[i + j]])
+    return R
+
+class Order:
+    """integer variable v in [lo, hi] as literals [v >= t]"""
+    def __init__(self, cnf, lo, hi):
+        self.lo, self.hi = lo, hi; self.v = {t: cnf.new() for t in range(lo + 1, hi + 1)}
+        for t in range(lo + 2, hi + 1): cnf.add([-self.v[t], self.v[t - 1]])
+    def ge(self, t):
+        if t <= self.lo: return TRUE
+        if t > self.hi: return FALSE
+        return self.v[t]
+    def fix(self, cnf, val):
+        for t in range(self.lo + 1, self.hi + 1): cnf.add([self.v[t] if t <= val else -self.v[t]])
+    def allow(self, cnf, vals):
+        """restrict to a set of values: forbid every value not in vals"""
+        for w in range(self.lo, self.hi + 1):
+            if w not in vals: cnf.add([neg(self.ge(w)), self.ge(w + 1)])
+
+def eq_count(cnf, R, lit_ge):
+    """count (outputs R, n inputs) == value given by lit_ge(t) = [value >= t] for t = 1..n+1"""
+    n = len(R)
+    for t in range(1, n + 1):
+        g = lit_ge(t)
+        cnf.add([neg(g), R[t - 1]]); cnf.add([g, -R[t - 1]])
+    cnf.add([neg(lit_ge(n + 1))])
+    cnf.add([lit_ge(0)])
+
+def sum_link(cnf, R, Kv, Jv):
+    """count n (outputs R of 10 inputs) == k + j for order variables Kv, Jv"""
+    n = len(R)
+    def Rge(t): return TRUE if t <= 0 else (FALSE if t > n else R[t - 1])
+    for a in range(Kv.lo, Kv.hi + 1):
+        for b in range(Jv.lo, Jv.hi + 1):
+            cnf.add([neg(Kv.ge(a)), neg(Jv.ge(b)), Rge(a + b)])                 # k>=a, j>=b -> n>=a+b
+            cnf.add([Kv.ge(a + 1), Jv.ge(b + 1), neg(Rge(a + b + 1))])          # k<=a, j<=b -> n<=a+b
+
+
+def merge_cap(cnf, A_, B_, cap):
+    """bidirectional totalizer node over two sorted unary sequences, outputs truncated at cap (R[t-1] <-> sum >= t)"""
+    a, b = len(A_), len(B_); m = min(a + b, cap); R = [cnf.new() for _ in range(m)]
+    def At(i): return TRUE if i == 0 else (FALSE if i > a else A_[i - 1])
+    def Bt(j): return TRUE if j == 0 else (FALSE if j > b else B_[j - 1])
+    for i in range(0, min(a, cap) + 1):
+        for j in range(0, min(b, cap) + 1):
+            if 1 <= i + j <= m: cnf.add([neg(At(i)), neg(Bt(j)), R[i + j - 1]])
+            if i + j + 1 <= m: cnf.add([At(i + 1), Bt(j + 1), -R[i + j]])
+    return R
+
+def sum_unary(cnf, seqs, cap):
+    """sum of several sorted unary sequences (each already a valid unary number), outputs up to cap"""
+    seqs = [list(q) for q in seqs]
+    while len(seqs) > 1:
+        seqs.sort(key=len); a = seqs.pop(0); b = seqs.pop(0); seqs.append(merge_cap(cnf, a, b, cap))
+    return seqs[0][:cap]
+
+def linear_sum_eq(cnf, orders, base, y):
+    """sum of the order variables (each v in [lo, hi]) equals base + 9 y"""
+    shift = sum(o.lo for o in orders)
+    seqs = [[o.v[t] for t in range(o.lo + 1, o.hi + 1)] for o in orders]
+    lo_t = base - shift; hi_t = base + 9 - shift              # the unary count must be lo_t or hi_t
+    R = sum_unary(cnf, seqs, hi_t + 1)
+    def Rge(t): return TRUE if t <= 0 else (FALSE if t > len(R) else R[t - 1])
+    cnf.add([Rge(lo_t)]); cnf.add([neg(Rge(hi_t + 1))])
+    for t in range(lo_t + 1, hi_t + 1): cnf.add([neg(Rge(t)), y]); cnf.add([Rge(t), -y])
+
+def build(x=36, flags='all', c3=True, restrict=None, units=None, extra=None, group=None):
+    """group = (perm, lperm, sperm): a collineation (points, lines, planes); the class is required to be invariant
+    under it: one variable per orbit, and each constraint is generated once per orbit of its support"""
+    if group:
+        perm, lperm, sperm = group
+        pw = [(list(range(729)), list(range(7371)), list(range(819)))]
+        while True:
+            a, b, c = pw[-1]; n = ([perm[i] for i in a], [lperm[i] for i in b], [sperm[i] for i in c])
+            if n[0] == list(range(729)): break
+            pw.append(n)
+        prep = [min(P[0][i] for P in pw) for i in range(729)]
+        lrep = [min(P[1][i] for P in pw) for i in range(7371)]
+        srep = [min(P[2][i] for P in pw) for i in range(819)]
+        def pair_key(p, s): return min((P[0][p], P[2][s]) for P in pw)
+    else:
+        prep = list(range(729)); lrep = list(range(7371)); srep = list(range(819))
+        def pair_key(p, s): return (p, s)
+    profs = profiles(x)
+    jlo = min(min(t) for t in profs); jhi = max(max(t) for t in profs)
+    klo = -(x // 10); khi = (91 - x) // 10                 # degree u = 10k + x in [0, 91]
+    assert 10*klo + x >= 0 > 10*(klo - 1) + x and 10*khi + x <= 91 < 10*(khi + 1) + x
+    cnf = CNF()
+    yv = {r: cnf.new() for r in sorted(set(lrep))}; y = [yv[lrep[l]] for l in range(7371)]
+    Jv = {r: Order(cnf, jlo, jhi) for r in sorted(set(srep))}; J = [Jv[srep[s]] for s in range(819)]
+    Kv = {r: Order(cnf, klo, khi) for r in sorted(set(prep))}; K = [Kv[prep[p]] for p in range(729)]
+    # C1
+    for s in range(819):
+        if srep[s] != s: continue
+        ni = s // 9; pts = PLANE_PTS[s]
+        for di in DIRS_IN[ni]:
+            ls = sorted({LINE_OF[p][di] for p in pts}); assert len(ls) == 9
+            R = totalizer(cnf, [y[l] for l in ls])
+            eq_count(cnf, R, J[s].ge)
+    # C2
+    normals = range(91) if flags == 'all' else VERTICAL
+    nflags = 0; done_pairs = set()
+    for p in range(729):
+        for ni in normals:
+            s = PLANE_OF[p][ni]
+            key = pair_key(p, s)
+            if key in done_pairs: continue
+            done_pairs.add(key)
+            ls = [LINE_OF[p][di] for di in DIRS_IN[ni]]
+            R = totalizer(cnf, [y[l] for l in ls])
+            sum_link(cnf, R, K[p], J[s]); nflags += 1
+    # C3
+    if c3:
+        for ni in range(91):
+            planes = [ni*9 + h for h in range(9)]
+            if group and min(P[2][ni*9] // 9 for P in pw) != ni: continue
+            E = {}
+            for t in range(jlo, jhi + 1):
+                lits = []
+                for s in planes:
+                    g1, g2 = J[s].ge(t), J[s].ge(t + 1)
+                    e = cnf.new(); lits.append(e)
+                    cnf.add([-e, g1]); cnf.add([-e, neg(g2)]); cnf.add([e, neg(g1), g2])
+                E[t] = totalizer(cnf, lits)
+            S = [cnf.new() for _ in profs]
+            cnf.add(S)
+            for i in range(len(S)):
+                for k2 in range(i + 1, len(S)): cnf.add([-S[i], -S[k2]])
+            for i, pr in enumerate(profs):
+                for t in range(jlo, jhi + 1):
+                    c = pr.count(t); O = E[t]
+                    if c >= 1: cnf.add([-S[i], O[c - 1]])
+                    if c + 1 <= 9: cnf.add([-S[i], -O[c]])
+    if os.environ.get('LSUM') == '1':                    # sum of k over the 9 points of a line = 9 y
+        for l in range(7371):
+            if lrep[l] != l: continue
+            linear_sum_eq(cnf, [K[p] for p in LINES[l][1]], 0, y[l])
+    if os.environ.get('DSUM') == '1':                    # sum of j over the 10 planes through a line = x + 9 y
+        for l in range(7371):
+            if lrep[l] != l: continue
+            di, pts = LINES[l]
+            planes = [PLANE_OF[pts[0]][ni] for ni in range(91) if di in DIRS_IN[ni]]; assert len(planes) == 10
+            linear_sum_eq(cnf, [J[s] for s in planes], x, y[l])
+    if restrict == 'two':
+        for o in Jv.values(): o.allow(cnf, {3, 6})
+        for o in Kv.values(): o.allow(cnf, {-1, 2})
+    if units:
+        for l, v in units.get('y', {}).items(): cnf.add([y[int(l)] if v else -y[int(l)]])
+        for p, v in units.get('k', {}).items(): K[int(p)].fix(cnf, v)
+        for s, v in units.get('j', {}).items(): J[int(s)].fix(cnf, v)
+    if extra: extra(cnf, y, J, K)
+    meta = dict(x=x, flags=flags, c3=c3, restrict=restrict, nv=cnf.nv, nflags=nflags,
+                y=y, J=[{str(t): v for t, v in o.v.items()} for o in J], K=[{str(t): v for t, v in o.v.items()} for o in K], orbits=[len(set(prep)), len(set(lrep)), len(set(srep))],
+                jrange=[jlo, jhi], krange=[klo, khi], nprofiles=len(profs))
+    return cnf, meta
+
+def write(cnf, fn, comment=''):
+    cnf.finish(fn, comment)
+
+if __name__ == '__main__':
+    out = sys.argv[1]
+    x = int(os.environ.get('X', '36')); flags = os.environ.get('FLAGS', 'all'); c3 = os.environ.get('C3', '1') == '1'
+    restrict = os.environ.get('RESTRICT') or None
+    units = json.load(open(os.environ['UNITS'])) if os.environ.get('UNITS') else None
+    extra = None
+    if os.environ.get('SYM'):
+        import sym
+        perm = sym.point_map(os.environ['SYM']); lp, sp = sym.induced(perm); grp = (perm, lp, sp)
+        print(f"symmetry {os.environ['SYM']}: order {sym.order(perm)}, {sum(1 for i in range(729) if perm[i] == i)} fixed points (orbit variables)", flush=True)
+    else: grp = None
+    cnf, meta = build(x, flags, c3, restrict, units, extra, grp)
+    n_cl = cnf.n
+    write(cnf, out, f'affine CL class AG(3,9) x={x} flags={flags} c3={c3} restrict={restrict} units={os.environ.get("UNITS")} sym={os.environ.get("SYM")}')
+    json.dump(meta, open(out + '.map.json', 'w'))
+    print(f'{out}: {cnf.nv} variables, {cnf.n} clauses, flags {meta["nflags"]}, k in {meta["krange"]}, '
+          f'j in {meta["jrange"]}, {meta["nprofiles"]} profiles', flush=True)
+
+
+YOUR REMIT — check all of it, and report findings:
+
+(A) Mathematics. Is every numbered statement TRUE as stated, with its hypotheses? Attack the proofs of
+every definition, lemma, theorem, proposition and corollary in the text (the index form in §2, the spectrum
+and its lemmas, the parameter-36 structure of §4 including the two-value lemma and the profile count, the
+twelve prime-order classes and the symmetry exclusions of §5 including the projective-completion lemma,
+the half-turn exclusion and the restricted order-4 corollary, Theorem 5.5, and Problems 1.1). Look for
+missing hypotheses, wrong quantifiers, gaps, edge cases, parity and sign slips, wrong or unverifiable
+sentence-level claims, and numbers in the tables or in the text that do not match.
+
+(B) The class names and the records. Check that the class labels of Table 3 and of the records (`neg`,
+`homology`, `line2`, `baer`, `trans`, `tv`, `tvb2`, `tvb3`, `j3`, `ord5`, `ord7`, `ord13`) correspond to
+the generators and orbit counts actually used in `code/sym12.py`, in the orbit-count output, and in the
+instance sizes of `RUNS.md`; that the decided/undecided status, the orbit counts, the variable and clause
+counts, the solve times, the proof sizes and the VERIFIED flags are exactly those of the records; and that
+every count and range the paper quotes (2/12, ten undecided, the campaign-1 and campaign-2 coverage,
+20 h and the campaign-2 durations, the GiB totals and per-class ranges, the clause counts, 36/81,
+729/7371/819/91) matches.
+
+(C) The internal statement apparatus. Build the two inventories. Inventory 1: every printed numbered
+result (Definition, Lemma, Theorem, Proposition, Corollary, Problem, Remark, Table) and every numbered
+cross-reference — every reference must resolve to a printed statement of that number and kind, no two
+statements may share a number, and no residual numbering from an earlier layout may survive. Inventory 2:
+the paper against the records (`VERIFICATION.md`, `RUNS.md`, `GATE.md`) and against the layer records
+(`LAYER13_BLIND.md`, `LAYER14.md`, `LAYER15_CLAIMS.md`, `STATEMENT_SHEET.md`, `REVIEW_TRIAGE.md`) — the
+verification table and its rows, the statement of what was not done, the prior-art claims and the limits.
+
+(D) Claims and scope. Is anything over-claimed? Prior art: is the prior-art section correctly scoped
+(the index form is the re-derivation of [DMSS20]; the projective parameter list is cited from [AG39B,
+§9]; the profile count and the half-turn proof are the paper's own; no first-ness claim); does the
+"What is new" / limits section name everything that is not established; are the existence question and
+the projective reading stated without overreach? Does the claim table (layer 15) agree with the text?
+
+(E) The verification record and the layers. Does the verification section claim any computation, time,
+size, count or check that the records below do not support? Is anything asserted about the campaigns that
+the stop record and `RUNS.md` do not show? Are the limits (no Lean, ten undecided, partial DRAT output not
+certificates, the second model's uncertified answers, Run D budget) stated honestly? Does the restatement
+audit (layer 14) actually compare every numbered statement with its source (the cited text, the prose
+proof or the deposited check) — is any row wrong, missing or overstated? Does the blind restatement
+(layer 13) cover every numbered statement and is its comparison honest?
+
+(F) Consistency and presentation. Abstract against the body (including no citations in the abstract),
+the introduction's claims against the body, references cited in the text and vice versa, table numbering,
+British spelling, Unicode mathematics in running text, and no machine or host names and no private paths.
+
+(G) The symmetry question. Check the list of twelve prime-order classes and its orbit counts; the proofs
+of the point-reflection exclusion, the half-turn exclusion and the restricted order-4 corollary; the
+reduction of Theorem 5.5 and whether its conclusion matches the set of classes actually decided by the
+records; and whether any conclusion about parameters or profiles goes beyond what is proved or computed.
+
+OUTPUT FORMAT. Start with one line: "**Verdict: <accept | minor revision | major revision>**" and one
+sentence. Then a numbered list of findings, each: "**F<n> (<major|minor|informational>) — <section>.**
+<what is wrong> <why it matters> <the concrete fix>". Be specific and terse; quote the offending
+phrase. If you find no issue in a category, say so in one line ("Checked: ...; no issue."). Do not invent
+problems; do not praise.

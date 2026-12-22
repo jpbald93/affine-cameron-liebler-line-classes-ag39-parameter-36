@@ -1,10 +1,10 @@
 # Runs
 
-`results_h1.jsonl` and `results_h2.jsonl` hold the raw records. The two machines are h1, a 32-core x86-64 machine with 30 GB of memory, and h2, an 18-core arm64 machine with 48 GB; no other name is used for them here. The `s` column is the driver's elapsed time to reaping (wall-clock seconds on one core per class; an upper bound for a queued run, the solve time for a single run); "proof" is the DRAT size in MiB; the checks are drat-trim (DRAT → LRAT) and cake_lpr on that LRAT. A verification is shown on the machine where it was made: for the nine classes whose check column is filled on h2 the same instance was also solved unsatisfiable on h1, and the three checked on h1 were also solved on h2.
+`results_h1.jsonl` and `results_h2.jsonl` hold the raw records. The two machines are h1, a 32-core x86-64 machine with 30 GB of memory, and h2, an 18-core arm64 machine with 48 GB; no other name is used for them here. The `s` column is the driver's elapsed time to reaping (wall-clock seconds on one core per class; an upper bound for a queued run, the solve time for a single run); "proof" is the DRAT size in MiB; the instance hashes are in `verification/cnf_sha256.txt`; the checks are drat-trim (DRAT → LRAT) and cake_lpr on that LRAT. A verification is shown on the machine where it was made: for the nine classes whose check column is filled on h2 the same instance was also solved unsatisfiable on h1, and the three checked on h1 were also solved on h2. Each proof was checked on one machine only.
 
 ## A1 (runbook) — two-weight regression (parameter 36 with k ∈ {−1,2}; twelve symmetry-restricted instances; [AG39] says none)
 
-| class | generator | h1 | s | proof MB | drat / cake | h2 | s | proof MB | drat / cake |
+| class | generator | h1 | s | proof MiB | drat / cake | h2 | s | proof MiB | drat / cake |
 |---|---|---|---|---|---|---|---|---|---|
 | neg | −v | UNSAT | 7.1 | 180 | VERIFIED / VERIFIED | UNSAT | 4.0 | 180 |  |
 | homology | diag(−1,−1,1) | UNSAT | 7.3 | 178 | VERIFIED / VERIFIED | UNSAT | 4.2 | 178 |  |
@@ -21,7 +21,7 @@
 
 ## A2 (runbook) — general case, one instance per conjugacy class (Theorem 5.5)
 
-| class | generator | order | vars | clauses | SAT | s | proof MB | drat-trim | cake_lpr | host |
+| class | generator | order | vars | clauses | SAT-solver status | s | proof MiB | drat-trim | cake_lpr | host |
 |---|---|---|---|---|---|---|---|---|---|---|
 | neg | −v | 2 | 1,014,543 | 15,917,899 | UNSAT | 307.7 | 144 | VERIFIED | VERIFIED | h1 |
 | homology | diag(−1,−1,1) | 2 | 994,159 | 15,825,307 | UNSAT | 646.3 | 87 | VERIFIED | VERIFIED | h1 |
@@ -38,7 +38,7 @@
 
 ## The ten undecided runs (campaign 1)
 
-The stopped records (14 of the 20 class/host pairs: campaign 1 ran the ten instances on h2 and seven on h1, at the default seed 0) were written when the first campaign was stopped on 15 December 2026 at 11:38Z (06:38 EST), 20 hours and 27 minutes after they started and about 50 minutes before the 07:30 EST deadline the author had set; each log ends without an s-line, so the state is not decided. The proof sizes are those of the moment the runs were stopped. The `note` field of each stopped record reads "stopped at the 7:30 AM EST deadline"; the recorded `ts` is the true instant, 11:38Z, so the stop was early and that note overstates it. The timestamps were not altered.
+The stopped records (14 of the 20 class/host pairs: seven instances on each machine — baer, j3, line2 and trans on both, tv, tvb2 and tvb3 on h1 only, ord5, ord7 and ord13 on h2 only — at the default seed 0; `verification/cnf_sha256.txt` also lists three small unseeded h2 proof files (tv, tvb2, tvb3: 45, 42, 43 MiB) which are not among these records and are not used) were written when the first campaign was stopped on 15 December 2026 at 11:38Z (06:38 EST), 20 hours and 27 minutes after they started and about 50 minutes before the 07:30 EST deadline the author had set; each log ends without an s-line, so the state is not decided. The proof sizes are those of the moment the runs were stopped. The `note` field of each stopped record reads "stopped at the 7:30 AM EST deadline"; the recorded `ts` is the true instant, 11:38Z, so the stop was early and that note overstates it. The timestamps were not altered.
 
 | class | machine | hours | proof GiB |
 |---|---|---|---|
@@ -74,13 +74,13 @@ The ten classes undecided after campaign 1 were relaunched with new seeds becaus
 | tvb2 | 2210142 | 9,572,450,304 | 8.9 | 26198 | 16,464,740,352 | 15.3 |
 | tvb3 | 2210143 | 9,090,105,344 | 8.5 | 26199 | 15,820,914,688 | 14.7 |
 
-Totals: h1 129,154,154,496 bytes (120.3 GiB), h2 210,950,422,528 bytes (196.5 GiB). The class names are the runbook's: `homology` is diag(−1,−1,1), the half-turn (also excluded by Proposition 5.4), and `line2` is diag(−1,1,1); the `line2` instance is one of the ten undecided classes.
+Totals: h1 129,154,154,496 bytes (120.3 GiB), h2 210,950,422,528 bytes (196.5 GiB). The class names are the runbook's: `homology` is diag(−1,−1,1), the half-turn (also excluded by Proposition 5.3), and `line2` is diag(−1,1,1); the `line2` instance is one of the ten undecided classes.
 
 ## The split of the tvb3 instance into nine cubes
 
 The index of the orbit of the origin under v ↦ v + v₃e₁ + e₃ takes one of nine values; the nine instances with that value fixed exhaust the possibilities, so nine unsatisfiable cubes imply the instance itself is unsatisfiable.
 
-| cube | answer | s | proof MB |
+| cube | answer | s | proof MiB |
 |---|---|---|---|
 | tvb3_k-1 |  | 6066.1 | 262 |
 | tvb3_k-2 |  | 6072.2 | 260 |

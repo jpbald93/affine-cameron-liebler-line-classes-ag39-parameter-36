@@ -32,5 +32,9 @@
   ]
  ],
  "flag_bounds_ok": true,
- "binary_y": true
+ "binary_y": true,
+ "lines_ok": true,
+ "sum_k_ok": true,
+ "sum_k2_ok": true,
+ "residual_ok": true
 }

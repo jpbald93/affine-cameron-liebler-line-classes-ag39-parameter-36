@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""C4: re-check Lemmas 2.2, 2.3, 2.6 and 2.7 on a known class of parameter 40 (cubes/x40_full.json.gz).
+"""C4: re-check the index form (Lemmas 2.3, 2.4, 2.5, 2.7, 2.8; flag bounds of Lemma 2.6) on a known class
+of parameter 40 (cubes/x40_full.json.gz).
 
 Solves the line-sum system for k by least squares (the 7371x729 incidence matrix has trivial kernel by
-Lemma 2.1, and the least-squares solution is checked back exactly against the system).  Then verifies,
-with exact integers:
-  u_P = 40 + 10 k_P for all 729 points and |L| = 91*40;
-  sum k^2 = 9*40*51/10;
-  every plane: sum_{P in s} k = 9 j_s with j_s integer, and sum_{P in s} k^2 = 9 j_s (10-j_s);
-  every parallel class: sum j = 40 and 10 sum j^2 = 40*49;
-  every point and plane: 0 <= k_P + j_s <= 10 on the flag (Lemma 2.5).
+Lemma 2.2, and the least-squares solution is checked back exactly against the system).  Then verifies,
+with exact integers, and fails (non-zero exit) unless every check holds:
+  |L| = 91*40 and u_P = 40 + 10 k_P for all 729 points (Lemma 2.3);
+  sum k = 360 and sum k^2 = 9*40*51/10 (Lemma 2.4);
+  every plane: sum_{P in s} k = 9 j_s with j_s integer, and sum_{P in s} k^2 = 9 j_s (10-j_s) (Lemmas 2.5, 2.7);
+  every parallel class: sum j = 40 and 10 sum j^2 = 40*49 (Lemma 2.8);
+  every point and plane: 0 <= k_P + j_s <= 10 (the flag bounds of Lemma 2.6; the flag identity itself —
+  the number of class lines of s through P equals k_P + j_s — is not re-counted here).
 """
 import json
 import gzip
@@ -68,10 +70,14 @@ for s, P in enumerate(A.PLANE_PTS):
             ok_flag = False
 out['flag_bounds_ok'] = ok_flag
 out['binary_y'] = bool(np.all((y == 0) | (y == 1)))
+out['lines_ok'] = bool(int(y.sum()) == 91 * 40)
+out['sum_k_ok'] = bool(out['sum_k'] == 9 * 40)
+out['sum_k2_ok'] = bool(out['sum_k2'] == 9 * 40 * 51 // 10)
+out['residual_ok'] = bool(res < 1e-6)
 json.dump(out, open(os.path.join(here, 'index_check.json'), 'w'), indent=1)
 print(json.dumps({kk: vv for kk, vv in out.items() if kk != 'profiles'}))
 print('profiles', out['profiles'])
 bad = [kk for kk in ('line_sums_exact', 'degrees_ok', 'degrees_match', 'plane_types_ok', 'profile_ok',
-                     'flag_bounds_ok', 'binary_y') if not out[kk]]
+                     'flag_bounds_ok', 'binary_y', 'lines_ok', 'sum_k_ok', 'sum_k2_ok', 'residual_ok') if not out[kk]]
 if bad:
     raise SystemExit('index_check FAILED: ' + ', '.join(bad))

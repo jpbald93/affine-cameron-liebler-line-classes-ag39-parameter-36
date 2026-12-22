@@ -1,0 +1,9 @@
+totalizer n=9: 512 assignments, failures 0
+totalizer n=10: 1024 assignments, failures 0
+eq_count (9 inputs, j in 1..7): 3584 cases, failures 0
+sum_link k in [-3,5], j in [1,7]: 64512 cases, failures 0
+sum_link k in [-4,5], j in [2,7]: 61440 cases, failures 0
+Order.allow: failures 0
+profile gadget: 6205 cases (482 admissible), failures 0
+linear_sum_eq (9 indices in [-3,5], sum = 9y): 40000 cases, failures 0
+linear_sum_eq (10 types in [1,7], sum = 36 + 9y): 40000 cases, failures 0

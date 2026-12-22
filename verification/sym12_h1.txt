@@ -1,14 +1,14 @@
-neg       order  2 (exp  2)  fixed   1  orbits  365/ 3731/ 455 (exp 365/3731/455)  ok
-homology  order  2 (exp  2)  fixed   9  orbits  369/ 3731/ 419 (exp 369/3731/419)  ok
-line2     order  2 (exp  2)  fixed  81  orbits  405/ 3771/ 455 (exp 405/3771/455)  ok
-baer      order  2 (exp  2)  fixed  27  orbits  378/ 3744/ 429 (exp 378/3744/429)  ok
-trans     order  3 (exp  3)  fixed   0  orbits  243/ 2511/ 333 (exp 243/2511/333)  ok
-tv        order  3 (exp  3)  fixed  81  orbits  297/ 2565/ 333 (exp 297/2565/333)  ok
-tvb2      order  3 (exp  3)  fixed   0  orbits  243/ 2511/ 279 (exp 243/2511/279)  ok
-tvb3      order  3 (exp  3)  fixed   0  orbits  243/ 2457/ 279 (exp 243/2457/279)  ok
-j3        order  3 (exp  3)  fixed   9  orbits  249/ 2463/ 279 (exp 249/2463/279)  ok
-ord5      order  5 (exp  5)  fixed   9  orbits  153/ 1475/ 171 (exp 153/1475/171)  ok
-ord7      order  7 (exp  7)  fixed   1  orbits  105/ 1053/ 117 (exp 105/1053/117)  ok
-ord13     order 13 (exp 13)  fixed   1  orbits   57/  567/  63 (exp 57/567/63)  ok
+neg       order  2 (exp  2)  fixed   1 (exp  1)  orbits  365/ 3731/ 455 (exp 365/3731/455)  ok
+homology  order  2 (exp  2)  fixed   9 (exp  9)  orbits  369/ 3731/ 419 (exp 369/3731/419)  ok
+line2     order  2 (exp  2)  fixed  81 (exp 81)  orbits  405/ 3771/ 455 (exp 405/3771/455)  ok
+baer      order  2 (exp  2)  fixed  27 (exp 27)  orbits  378/ 3744/ 429 (exp 378/3744/429)  ok
+trans     order  3 (exp  3)  fixed   0 (exp  0)  orbits  243/ 2511/ 333 (exp 243/2511/333)  ok
+tv        order  3 (exp  3)  fixed  81 (exp 81)  orbits  297/ 2565/ 333 (exp 297/2565/333)  ok
+tvb2      order  3 (exp  3)  fixed   0 (exp  0)  orbits  243/ 2511/ 279 (exp 243/2511/279)  ok
+tvb3      order  3 (exp  3)  fixed   0 (exp  0)  orbits  243/ 2457/ 279 (exp 243/2457/279)  ok
+j3        order  3 (exp  3)  fixed   9 (exp  9)  orbits  249/ 2463/ 279 (exp 249/2463/279)  ok
+ord5      order  5 (exp  5)  fixed   9 (exp  9)  orbits  153/ 1475/ 171 (exp 153/1475/171)  ok
+ord7      order  7 (exp  7)  fixed   1 (exp  1)  orbits  105/ 1053/ 117 (exp 105/1053/117)  ok
+ord13     order 13 (exp 13)  fixed   1 (exp  1)  orbits   57/  567/  63 (exp 57/567/63)  ok
 B5 = (0, 1, 2, 4) order 5
 all twelve classes match the table

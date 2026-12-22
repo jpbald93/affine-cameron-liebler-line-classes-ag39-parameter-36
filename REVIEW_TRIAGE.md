@@ -1,9 +1,12 @@
 # REVIEW_TRIAGE — PaperACL36 (layers 12–15)
 
-House rules applied: three independent families, all on the same frozen revision, concurrent, each with
-the full remit (statement apparatus, statement-to-code, mathematics, numbers, claims and scope, prior
-art); every report dispositioned; changed text re-reviewed (delta round); no machine names in prompts
-or reports; a report counts only if it exists.
+House rules applied: three reviewers (one model of one family — `gpt-6.2-astra` — and two models of a
+second family — `claude-fable-5-2` and `claude-opus-5-5`; not three independent families), all on the
+same frozen revision, concurrent, each with the full remit (statement apparatus, statement-to-code,
+mathematics, numbers, claims and scope, prior art); every report dispositioned; changed text
+re-reviewed (delta round); no machine names in prompts or reports; a report counts only if it exists.
+Statement numbers in the round 1–3 entries are those of v0.12/v0.13; v0.14 renumbers the half-turn
+proposition as Proposition 5.3 and its corollary as Corollary 5.4.
 
 ## Round 1 — frozen revision v0.12, PAPER.md sha256 `e2cb17c2585a8480be7405c6114773eb3db679bc04b9f5b00043910cd1b5f9a3`
 
@@ -97,3 +100,94 @@ wording pass; the three points are their own delta items.
 Final frozen text: `paper/PAPER.md` sha256 `aca34875dccd76606d8185a58831dd26f0a3d50cbaef952a76b6bdb97d77bfbd`,
 `paper.pdf` 13 pp sha256 `58102c6b…`, `paper.tex` sha256 `f8cc374b…`, format gate 0 failures / 2
 known warnings (title lacks "Lean 4" — nothing is formalised; pdftotext ligature). No further edits.
+
+
+## Round 4 — second external review (Astra 6.3) of the final v0.13 text, 22 December 2026
+
+Frozen text: `paper/PAPER.md` v0.13 sha256 `aca34875dccd76606d8185a58831dd26f0a3d50cbaef952a76b6bdb97d77bfbd`.
+Dispatch `gpt-6.3-astra`, effort high, `reviews/prompt_astra63_final.txt` (sha256 `24ac78cb…`, full
+paper, records, code and layer files), 269 s, 64,357 tokens. Report `reviews/FINAL_REVIEW_ASTRA63.md`
+(20,409 chars), verdict **major revision**: no mathematical error (F22–F24 confirm lemmas, numbers,
+maps, orbit counts and Table 3), but the layer records still described an earlier draft and two record
+sentences were wrong. Every finding was dispositioned in v0.14:
+
+| # | finding | severity | disposition in v0.14 |
+|---|---|---|---|
+| F1 | verification apparatus: no public locator, missing dependencies/witness/certificate location, "every number is a line of" overstated | major | APPLIED in part (packet artifact): §7 prints the repository locator and `SHA256SUMS`, names `code/` (including `sym.py`, `orbit_ip.py`), the x = 40 witness and `verification/cnf_sha256.txt`, says what is not shipped and how it is regenerated, and distinguishes raw records from the narrative `VERIFICATION.md`; certificates re-checked in `cert_provenance.txt` |
+| F2 | campaign-1 coverage said ten on h2 and seven on h1 (17) but the records hold 14 (7 + 7) | major | APPLIED: §5, §7, §9, abstract, intro, `RUNS.md`, `VERIFICATION.md` now list the fourteen records (baer, j3, line2, trans both; tv, tvb2, tvb3 h1; ord5, ord7, ord13 h2), qualify the size ranges and the s-line statement |
+| F3 | "`RUNS.md` carries the instance hashes" false; C6 locator "proof column" false | major | APPLIED: hashes located in `verification/cnf_sha256.txt` (paired values); §5, §7, C6 row, `RUNS.md` header and README corrected |
+| F4 | layer 13 comparison claimed Table 3 and marred by a "C5" leak and a Lemma 2.11 converse | major | APPLIED: layer 13 repeated on the v0.14 text with a new blind extract that includes Tables 1–3, a clean leak check and a row-by-row comparison of the 22 numbered items and 3 tables |
+| F5 | layer 14 rows stale (unrestricted order 4, converse, parameter 37, two-intersection 40/41, j = 10, Lemma 2.8 deps, Problem 6.1) | major | APPLIED: `LAYER14.md` rewritten against the v0.14 text |
+| F6 | statement sheet says v0.12, "equivalence", wrong dependencies, obsolete sentence | major | APPLIED: `STATEMENT_SHEET.md` regenerated from v0.14, with proof dependencies separated from corroborating checks |
+| F7 | layer 15 / gate: "re-derived" claim, duplicate Lemma 2.2, Lemma 2.4 twice, missing index-form refs, "three" vs five unseen, Lemma 2.6 stale | major | APPLIED: `LAYER15_CLAIMS.md` and `GATE.md` corrected |
+| F8 | `campaign.py` acceptance by substring; audit skips, seeds, LRAT hash, completeness | major | APPLIED: exact success lines (`s VERIFIED`, `s VERIFIED UNSAT`) with exit status 0, fresh LRAT (deleted before drat-trim), CNF/DRAT/LRAT SHA-256 checks, expected-key completeness in `audit`; recorded in §7 and `VERIFICATION.md` |
+| F9 | Theorem 3.1 need not use C7: Lemma 2.8 gives x(x−1) ≡ 0 (mod 20) | minor | APPLIED: proof rewritten; C7 retained as a separate moment-feasibility observation |
+| F10 | C7 status recording and provisional output | minor | APPLIED: `spectrum_check.py` records `k_status` for every parameter, `k_witness` for feasible ones, leaves theorem fields null on any UNKNOWN |
+| F11 | Theorem 4.1(3) elementary enumeration; "nine-tuples" wording | minor | APPLIED: enumeration via d_i = j_i − 4 added; "non-increasing nine-tuples (multisets)" |
+| F12 | reverse identification with the spread definition | minor | APPLIED: unnumbered paragraph after Lemma 2.11 with the derivation; the lemma stays forward only |
+| F13 | subgroup vs element conjugacy | minor | APPLIED: §5 wording (prime-order subgroup, Cauchy, chosen generator) |
+| F14 | orbit-quotient description | minor | APPLIED: §5 and §7 explain the retained flags, multiplicities and the flag sum giving (S1); no unsound reduction found |
+| F15 | C2/C4/C5 precise scope | minor | APPLIED: C2 checked on one machine per class (3 h1, 9 h2); `index_check.py` asserts totals; flag bounds only; `sym12.py` compares fixed points with the expected table |
+| F16 | abstract's cube-search reach | minor | APPLIED: abstract and §6 word it as the observed failure at the stated budgets |
+| F17 | `VERIFICATION.md` determinism sentence | minor | APPLIED: "the second host supplied no additional seed"; identical output no longer claimed |
+| F18 | search-result count six vs eight; DMSS20 reading; version-specific refs; Prop 5.2 attribution | minor | APPLIED: eight returned, six inspected; DMSS20 abstract-only 14 Dec / full text 22 Dec; [AG39B] v1.0.2 URL, [step3] package, [runbook] v2; Proposition 5.2 attributed to [step3, Proposition 1] |
+| F19 | inventory 22 items + 3 tables; Proposition 5.4 before Corollary 5.3; docstrings | minor | APPLIED: renumbered Proposition 5.3 / Corollary 5.4 in reading order, inventory corrected, all docstrings updated |
+| F20 | review sequence; acknowledgement Lean phrase | minor | APPLIED: §7 and this file state the actual sequence (v0.12 round, v0.13 deltas, final check; two model families); the acknowledgement places "Lean proofs" in the wider project and says this paper has none |
+| F21 | MiB units, "SAT-solver status", "two certified UNSAT, ten unresolved by SAT", integer k, constraint vs check labels | minor | APPLIED: Tables and `RUNS.md` in MiB; column and row wording; abstract says integer; §2/§7 distinguish constraint groups C1–C3 of [step3] from checks C0–C9 |
+| F22–F24 | informational: mathematics, symmetry checks, numerical reconciliation | info | NOTED: no change; confirmations recorded |
+
+After the fixes the paper is v0.14 (`paper/PAPER.md`); the delta was re-read by Astra 6.3 (report in
+`reviews/`), and the review record with the final hashes is in `verification/frozen_revision_v014.txt` (deposited at that path; `GATE.md` is at the deposit root).
+
+
+## Round 5 — delta re-review (Astra 6.3) of v0.14, 22 December 2026
+
+Frozen text `paper/PAPER.md` sha256 `c00acad8…` (the delta prompt's change list carried the earlier hash
+`9e493e1a…` by mistake — corrected in the record). Dispatch `gpt-6.3-astra`, effort high, 91 s,
+`reviews/DELTA_REVIEW_ASTRA63_v014.md` (5,392 bytes). Verdict: a further list of defects (F1–F25, some
+major), mostly still pointing at the stale campaign-1 sentence and at the stricter check/audit fields;
+the report was dispositioned and the fixes applied to the final text (v0.14, second freeze):
+
+| # | finding | disposition |
+|---|---|---|
+| F1 | locator not pinned; deposit files "omitted"; C0a only console | PARTIAL (packet): all deposit files exist in the public repo and the prompt now carries `SHA256SUMS`, `cnf_sha256.txt`, both raw results files, `campaign2_stop.json`, `cert_provenance.txt`; C0a output added as `verification/c0_gadgets.txt`; tags/releases remain the author's |
+| F2 | campaign-1 "ten on h2, seven on h1" still in six places | APPLIED: all six places now say seven instances on each machine (14 records listed); RUNS.md/VERIFICATION regenerated |
+| F3 | hash file not supplied | PARTIAL (packet): in the deposit/repo, now included in the review prompt |
+| F4 | delta prompt hash mismatch; LAYER13 Lemma 5.1 ambiguity left | APPLIED: prompt change list uses the current hash; LAYER13 row corrected; layer 13 re-run on the final text |
+| F5 | LAYER14: 91 lines in a spread; 91 parallel classes; 34/18 wording | APPLIED |
+| F6 | STATEMENT_SHEET: Theorem 3.8 citation; maps provenance | APPLIED: Theorem 3.2 + Lemma 4.4; maps [AG39B, Appendix A], implementation sym12.py; §7 wording fixed |
+| F7 | GATE: Lemma 2.4 in DMSS20 list; non-trivial qualifier; LAYER15 subgroup wording | APPLIED |
+| F8 | campaign.py check/audit gaps (rc, hashes, completeness, seeds, summary, exit status) | APPLIED: check requires lrat hash + previous/sat match, returns non-zero; audit complete expected set (12 two + general neg/homology), requires rc 0 and all three hashes, refuses empty set, hashes local DRAT; collect uses seed suffixes; summary groups by seed and reports check_ok. Historical pre-v0.14 check records are stated in VERIFICATION as predating these fields; the two C3 certificates re-checked fresh |
+| F9 | Theorem 3.1 sentence applied list to both x and 81−x and still listed 56 | APPLIED: list for x leaves 56; applying to 81−x removes it |
+| F10 | spectrum_check UNKNOWN paths crash; "witness of every case" | APPLIED: keys initialised, provisional handling safe; "witness for each feasible one" |
+| F12 | affine spread has 81 lines, not 91 | APPLIED in PAPER §2 and LAYER14 |
+| F14 | acl_cnf.py build() docstring stale | APPLIED |
+| F18 | search strings vs GATE; [DH24] label; note locators | APPLIED: §8 and LAYER15 quote the three GATE queries; GATE survey label [Ih24]; [step3]/[runbook] remain working notes named by file |
+| F25 | controls(): proofs dir missing, rc unchecked, exit 0 | APPLIED: proofs dir created, rc and expected s-line checked, non-zero exit on failure |
+
+After these fixes the text was frozen again, the blind restatement repeated on the final text, the deposit
+rebuilt and the delta reviewer sent the final text with the deposit manifest.
+
+## Round 6 — second delta re-review (Astra 6.3) of v0.14, 22 December 2026
+
+Frozen text `paper/PAPER.md` sha256 `0a65560b…`; dispatch `gpt-6.3-astra` high, 99 s, report
+`reviews/DELTA_REVIEW_ASTRA63_v014_r2.md` (4,852 B). Dispositions (applied before the final freeze):
+
+| # | finding | disposition |
+|---|---|---|
+| F1 | locator unpinned; prompt has excerpts only; historical cert bytes | PARTIAL: the tag/commit is the author's step and the hand-back gives the commit; §7 prints the repo and `SHA256SUMS`; the strict criteria chapter now separates historical flags from fresh verification |
+| F2 | h2 ord5 file 8,222,932,992 B = 7.7 GiB; three small unseeded h2 files | APPLIED: h2 range 3.2–7.7 GiB in PAPER §7/§9 and VERIFICATION; the three files (tv 45, tvb2 42, tvb3 43 MiB) named as not among the fourteen records and not used (PAPER §7, RUNS.md, VERIFICATION) |
+| F4 | `argon_blind_times.txt` / v013 in manifest; "whole Table 3" wording | APPLIED: argon_blind_times.txt added to the deposit; v013 stated as working-directory only; "six statement columns of Table 3" |
+| F5 | LAYER14 Theorem 4.1(4) directions vs parallel classes | APPLIED: ten line directions of each of 91 parallel classes of nine planes |
+| F6 | STATEMENT_SHEET Lemma 2.8 deps and quoted [step3] numbers | APPLIED: Lemma 2.5 + (S2) + Lemmas 2.4, 2.7; quoted [step3] measurements excepted |
+| F7 | LAYER15 Lemma 2.9/2.10 degree-at-infinity | APPLIED: established [DMSS20, Theorem 3.2] property vs elementary index-form proof |
+| F8 | check/audit/summary strictness; §7 historical note | APPLIED: sat result/rc required, sat LRAT hash compared (an updated sat record is appended with the LRAT hash when check creates it), audit requires ok/lrat_ok/matches and explicit 64-hex hashes, hashes each existing local file, summary check_ok only from the record's `ok`; §7 and VERIFICATION say the historical C2/C3 flags predate the new fields and only the two C3 certificates are re-checked fresh |
+| F10 | "34 candidate parameters", not residues or "at x = 36" | APPLIED: §3 sentence; §7 C7 row and VERIFICATION say 34 candidate parameters (moment-feasibility observation over all parameters that pass the elementary congruences) |
+| F18 | [step3]/[runbook] locators | NOTED: working notes supplied with the task data, not deposited; named by file and date in the references and GATE |
+| F20 | deposit paths | APPLIED: `verification/frozen_revision_v014.txt`, `GATE.md` at the deposit root |
+| F21 | unescaped bars in Markdown tables | APPLIED: `\|L\|`, `\|d_i\|`, `\mid` in LAYER14 |
+| F25 | controls rc 10 vs 20 | APPLIED: positive expects 10, negative 20 |
+| F26 | done_sat seed-insensitive/any s-line; sat silent on missing CNF; collect rc 0 | APPLIED: done_sat keys on (mode, cls, seed) and only `s UNSATISFIABLE`; sat returns 1 on missing CNFs; collect records rc None with a note |
+
+After these fixes the text was frozen a third time (`paper/PAPER.md` sha256 `47b1bbc5…`), the blind
+restatement repeated on that text, the deposit rebuilt (86 files, 85/85 SHA256SUMS), and the repo updated.

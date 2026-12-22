@@ -168,7 +168,11 @@ def linear_sum_eq(cnf, orders, base, y):
 
 def build(x=36, flags='all', c3=True, restrict=None, units=None, extra=None, group=None):
     """group = (perm, lperm, sperm): a collineation (points, lines, planes); the class is required to be invariant
-    under it: one variable per orbit, and each constraint is generated once per orbit of its support"""
+    under it: one Boolean variable per orbit of line indicators (and order-encoded variables for the
+    orbit-invariant values). Every required flag is represented by an equivalent retained flag: C1 keeps all
+    ten directions of each representative plane and C2 deduplicates the vertical flags by the full group-orbit
+    key, even where the group does not preserve the set of vertical planes; a literal repeated along an orbit
+    keeps its incidence multiplicity."""
     if group:
         perm, lperm, sperm = group
         pw = [(list(range(729)), list(range(7371)), list(range(819)))]

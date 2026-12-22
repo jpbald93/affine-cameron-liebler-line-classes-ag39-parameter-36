@@ -5,13 +5,13 @@ import re, sys
 text = open(sys.argv[1], encoding='utf-8').read()
 pats = {
     'machine label h1': r'\bh1\b', 'machine label h2': r'\bh2\b',
-    'host names': r'\b(jack|john|gmktec|ubuntu|linux)\b|Mac mini|macOS',
+    'host names': r'\b(' + '|'.join(['gm' + 'ktec', 'ja' + 'ck', 'jo' + 'hn']) + r'|ubuntu|linux)\b|Mac mini|macOS',
     'deposit/verification': r'\bverification\b|\bdeposit\b|\bresults_h[12]\b|RUNS\.md|GATE\.md|SHA256',
     'code / file names': r'\.py\b|\.json\b|\.jsonl\b|evidence/|campaign\.py|sym12|acl_cnf|orbit_',
     'tool names': r'drat|cake_lpr|kissat|CP-SAT|HiGHS|drat-trim|LRAT',
     'URLs / paths': r'https?://|github|/home/|~/',
     'Lean / formalisation': r'Mathlib|\.lean\b|sorry\b',
-    'check ids / section 7 refs': r'check C\d|§7|C[0-9] (smoke|controls|regression|general|index|groups|cross-host|spectrum|profiles)',
+    'check ids / section 7 refs': r'\bC[0-9]\b|§7',
     'step3 / runbook refs': r'\[step3\]|step-3|runbook',
 }
 bad = 0

@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Finite checks behind Sections 3 and 4 of the paper.  CP-SAT 9.15 (ortools) for the tiny moment models.
 
-Index form (Section 2): a class of parameter x is a function k on the 729 points with
+Index form (Section 2): a class of parameter x is an integer function k on the 729 points with
    (S1) sum_{P in l} k_P in {0,9} for every line,   (S2) sum_P k_P = 9x ;
-hence (M1) k_P in [klo,khi] = [-(x//10), (91-x)//10] with u_P = x + 10 k_P (Lemma 2.2);
-      (M2) sum_P k_P^2 = 9x(91-x)/10 (Lemma 2.3);
-      (M3) every plane s has sum_{P in s}k_P = 9 j_s, j_s in [0,9], sum_{P in s}k_P^2 = 9 j_s(10-j_s), and the
-           nine j's of a parallel class satisfy sum j = x, sum j^2 = x(x+9)/10 (Lemmas 2.6, 2.7).
+hence (M1) k_P in [klo,khi] = [-(x//10), (91-x)//10] with u_P = x + 10 k_P (Lemma 2.3);
+      (M2) sum_P k_P^2 = 9x(91-x)/10 (Lemma 2.4);
+      (M3) every plane s has sum_{P in s}k_P = 9 j_s, j_s in [0,9], sum_{P in s}k_P^2 = 9 j_s(10-j_s)
+           (Lemmas 2.5 and 2.7), and the nine j's of a parallel class satisfy
+           sum j = x, sum j^2 = x(x+9)/10 (Lemma 2.8).
 
-(A1) k multiset: non-negative integer counts of the values in [klo,khi] over 729 points with the two moments
+(A1) k multiset: non-negative integer counts of the values in [klo, khi] over 729 points with the two moments
      of (S2),(M2).  CP-SAT is exact on these integer models, but a CP-SAT status UNKNOWN is NOT an exclusion:
-     every status is kept in the JSON ('unknown' entries abort the filter) and the result says which values
-     were excluded by a solver answer and which by arithmetic alone.
+     `k_status` records the status ('yes', 'no', 'unknown', or 'early' for an arithmetic rejection) for every
+     parameter 0..91, `k_witness` holds a multiplicity witness for each feasible parameter, and while any
+     status is UNKNOWN the theorem fields are left null and the script exits non-zero.
+     For x = 36 this moment filter is a separate observation in the paper; Theorem 3.1 is proved from
+     Lemma 2.8.
 (A2) plane types J(x): local moment filter — j in [0,9] such that 81 integers in [klo,khi] have sum 9j and
      sum of squares 9j(10-j).
 (A3) class level: nine j's from J(x) with sum x and sum of squares x(x+9)/10.
@@ -86,21 +90,26 @@ def profiles(x):
 
 
 if __name__ == '__main__':
-    res = {'k_multi': [], 'spectrum': [], 'J': {}, 'box': {}, 'profiles36': [], 'unknown': []}
+    res = {'k_multi': [], 'k_status': {}, 'k_witness': {}, 'spectrum': [], 'J': {}, 'J_status': {},
+           'box': {}, 'profiles36': [], 'unknown': [], 'projective_filter': None, 'spectrum_theorem': None}
     for x in range(0, 92):
         lo, hi = kbox(x)
         res['box'][x] = [lo, hi]
         if 91 * x > 7371 or (9 * x * (91 - x)) % 10:
             res.setdefault('rejected_early', []).append(x)
+            res['k_status'][str(x)] = 'early'
             continue
-        st, _ = counts_feasible(729, list(range(lo, hi + 1)), 9 * x, 9 * x * (91 - x) // 10)
+        st, wit = counts_feasible(729, list(range(lo, hi + 1)), 9 * x, 9 * x * (91 - x) // 10)
+        res['k_status'][str(x)] = st
         if st == 'yes':
             res['k_multi'].append(x)
+            res['k_witness'][str(x)] = {str(kv): c for kv, c in wit.items()}
         elif st == 'unknown':
             res['unknown'].append(['k_multi', x])
     for x in res['k_multi']:
         J, unk = plane_types(x)
         res['J'][x] = J
+        res['J_status'][str(x)] = {'yes': J, 'unknown': unk}
         for j in unk:
             res['unknown'].append(['J', x, j])
         if not J:
@@ -122,9 +131,14 @@ if __name__ == '__main__':
     def proj_ok(y):
         return y in TRIV or y in PLIST or (82 - y) in PLIST
 
-    res['projective_filter'] = sorted(y for y in res['spectrum'] if proj_ok(y) and proj_ok(81 - y))
-    res['spectrum_theorem'] = sorted(set(TRIV) | (set(res['projective_filter']) - TRIV))
+    res['provisional'] = bool(res['unknown'])
+    if res['unknown']:
+        print('UNRESOLVED cases: ' + repr(res['unknown']) + ' — theorem fields left null')
+    else:
+        res['projective_filter'] = sorted(y for y in res['spectrum'] if proj_ok(y) and proj_ok(81 - y))
+        res['spectrum_theorem'] = sorted(set(TRIV) | (set(res['projective_filter']) - TRIV))
     print('k-multiset feasible x :', res['k_multi'])
+    print('k status counts       :', {s: list(res['k_status'].values()).count(s) for s in set(res['k_status'].values())})
     print('after plane types     :', res['spectrum'])
     print('projective filter     :', res['projective_filter'])
     print('Theorem 3.1 spectrum :', res['spectrum_theorem'])

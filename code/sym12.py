@@ -129,6 +129,11 @@ EXPECTED = {          # points / lines / planes
     'ord13':    (13,  57,  567,  63),
 }
 
+EXPECTED_FIXED = {   # fixed points on the 729 affine points
+    'neg': 1, 'homology': 9, 'line2': 81, 'baer': 27, 'trans': 0, 'tv': 81,
+    'tvb2': 0, 'tvb3': 0, 'j3': 9, 'ord5': 9, 'ord7': 1, 'ord13': 1,
+}
+
 _pm = {}
 
 
@@ -160,9 +165,9 @@ def check(verbose=True):
         perm = point_map(name)
         got_o = S.order(perm)
         a, b, c, fix = orbit_counts(name)
-        ok = (got_o == o, a == np_, b == nl, c == ns)
+        ok = (got_o == o, a == np_, b == nl, c == ns, fix == EXPECTED_FIXED[name])
         if verbose:
-            print(f'{name:9s} order {got_o:2d} (exp {o:2d})  fixed {fix:3d}  orbits {a:4d}/{b:5d}/{c:4d} '
+            print(f'{name:9s} order {got_o:2d} (exp {o:2d})  fixed {fix:3d} (exp {EXPECTED_FIXED[name]:2d})  orbits {a:4d}/{b:5d}/{c:4d} '
                   f'(exp {np_}/{nl}/{ns})  {"ok" if all(ok) else "MISMATCH"}', flush=True)
         if not all(ok):
             bad.append(name)

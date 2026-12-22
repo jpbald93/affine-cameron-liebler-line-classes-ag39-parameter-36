@@ -6,7 +6,7 @@ authors:
     given-names: Josh
     orcid: "https://orcid.org/0009-0002-1317-6489"
 date-released: 2026-12-22
-version: "0.13"
+version: "0.14"
 repository-code: "https://github.com/jpbald93/affine-cameron-liebler-line-classes-ag39-parameter-36"
 license: CC-BY-4.0
 type: article
