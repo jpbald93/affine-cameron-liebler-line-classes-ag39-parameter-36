@@ -1,0 +1,3 @@
+- **[Ih24]:** The reference still says “J. F. Ihringer”; it should say “F. Ihringer.”
+- **§2, closing paragraph:** Say “the C1 plane-direction rows **together with** the vertical flag rows imply (S1),” as in §7. Summing the flag identities along a line needs C1 to identify the contribution from the nine transverse directions as \(9j_\sigma\).
+- **§§5 and 7, campaign 1:** The records establish that the seven shared instances repeated the same **seeded configuration**. Determinism on each host does not by itself establish identical search prefixes across x86-64 and arm64. Unless the prefixes were compared, say “the second host supplied no additional seed” rather than “the two machines were one search.”

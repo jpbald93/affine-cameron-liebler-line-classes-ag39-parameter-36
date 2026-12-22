@@ -1,0 +1,85 @@
+{
+ "campaign": "campaign 2 \u2014 seeded restart of the ten undecided general-mode classes",
+ "seeds": {
+  "h1": 11,
+  "h2": 13
+ },
+ "started": {
+  "h1": "2026-12-15T13:46:33Z",
+  "h2": "2026-12-15T13:48:42Z"
+ },
+ "stopped": {
+  "h1": "2026-12-22T13:32:21Z",
+  "h2": "2026-12-22T13:32:26Z"
+ },
+ "elapsed_s": {
+  "h1": 603948,
+  "h2": 603824
+ },
+ "monitor_log": {
+  "first": "2026-12-15T13:49:29Z",
+  "last": "2026-12-22T13:21:54Z"
+ },
+ "classes": 10,
+ "decided": 0,
+ "s_lines": 0,
+ "pids": {
+  "h1": {
+   "campaign": 2210137,
+   "kissat": {
+    "line2": 2210138,
+    "baer": 2210139,
+    "trans": 2210140,
+    "tv": 2210141,
+    "tvb2": 2210142,
+    "tvb3": 2210143,
+    "j3": 2210144,
+    "ord5": 2210145,
+    "ord7": 2210146,
+    "ord13": 2210147
+   }
+  },
+  "h2": {
+   "campaign": 26193,
+   "kissat": {
+    "line2": 26194,
+    "baer": 26195,
+    "trans": 26196,
+    "tv": 26197,
+    "tvb2": 26198,
+    "tvb3": 26199,
+    "j3": 26200,
+    "ord5": 26201,
+    "ord7": 26202,
+    "ord13": 26203
+   }
+  }
+ },
+ "final_proof_bytes": {
+  "h1": {
+   "baer": 7610564608,
+   "j3": 9206497280,
+   "line2": 10734272512,
+   "ord13": 17939038208,
+   "ord5": 19659751424,
+   "ord7": 11280580608,
+   "trans": 18084790272,
+   "tv": 15976103936,
+   "tvb2": 9572450304,
+   "tvb3": 9090105344
+  },
+  "h2": {
+   "baer": 14054064128,
+   "j3": 15852371968,
+   "line2": 19056820224,
+   "ord13": 27321696256,
+   "ord5": 31112298496,
+   "ord7": 18107858944,
+   "trans": 27194818560,
+   "tv": 25964838912,
+   "tvb2": 16464740352,
+   "tvb3": 15820914688
+  }
+ },
+ "note": "Stopped by the author's decision on 22 December 2026 at 13:32Z (kissat processes first, then the campaign drivers, then the local monitor). No s-line appeared in any of the twenty logs; the ten classes remain not decided. The DRAT files are partial search output, not certificates."
+}

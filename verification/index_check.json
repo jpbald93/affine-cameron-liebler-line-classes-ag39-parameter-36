@@ -1,0 +1,36 @@
+{
+ "source": "x40_full.json.gz",
+ "lines": 3640,
+ "kmin": -4,
+ "kmax": 2,
+ "lstsq_residual": 3.681499549657019e-13,
+ "line_sums_exact": true,
+ "sum_k": 360,
+ "sum_k2": 1836,
+ "expected_sum_k": 360,
+ "expected_sum_k2": 1836,
+ "degrees_ok": true,
+ "degrees_match": true,
+ "plane_types_ok": true,
+ "plane_types": [
+  3,
+  4,
+  6
+ ],
+ "profile_ok": true,
+ "profiles": [
+  [
+   3,
+   3,
+   3,
+   3,
+   4,
+   6,
+   6,
+   6,
+   6
+  ]
+ ],
+ "flag_bounds_ok": true,
+ "binary_y": true
+}

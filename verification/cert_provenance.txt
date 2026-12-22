@@ -1,0 +1,37 @@
+Provenance re-check of the two general-mode UNSAT certificates (neg, homology)
+checked on h1 (32-core machine), 2026-12-22.
+
+Recorded in verification/results_h1.jsonl (kind=sat and kind=check, mode=general):
+
+  neg       cnf  general_neg.cnf        sha256 9b6192850961bd25ae6ea640e7cc6d4ab620c5514e1da1f6327e5d30da00d963
+            drat general_neg.drat       sha256 b9c2be4f75d5ee894d75ebb3fe6107bc799c13a1ff00ff60c35bf7db93430c81  151,405,951 B
+            lrat general_neg.lrat       sha256 f0e02ff33847e74dfc67a76d05b021566c3dda52ad7fb270118839cae89fa414  134,497,274 B
+            result s UNSATISFIABLE, solve_s 307.7; drat-trim VERIFIED; cake_lpr VERIFIED UNSAT
+  homology  cnf  general_homology.cnf   sha256 2dfd5643c89c393b48458bdb3e40229ce4aa78c99a09d342634c670e5d67d1f7
+            drat general_homology.drat  sha256 7a7bcae377d86aa0848e229a6703e0d06db43b348915377f2bb9e9eaba87a545  91,362,171 B
+            lrat general_homology.lrat  sha256 5f8071a0fe629cd6b790caad8650ab191ec77877ed4ccbae55c8bb9edbb43985  137,857,177 B
+            result s UNSATISFIABLE, solve_s 646.3; drat-trim VERIFIED; cake_lpr VERIFIED UNSAT
+
+Fresh re-run on the stored files at 2026-12-22 (~08:30Z):
+
+  neg       sha256 of cnf, drat, lrat all equal to the recorded values.
+            drat-trim cnf/general_neg.cnf proofs/general_neg.drat -L /tmp/recheck_neg.lrat
+              -> s VERIFIED in 19.5 s; the LRAT it wrote is byte-identical (sha256 f0e02ff3...)
+            cake_lpr --CML_HEAP_SIZE=8000 cnf/general_neg.cnf proofs/general_neg.lrat
+              -> s VERIFIED UNSAT in 19.1 s
+  homology  sha256 of cnf, drat, lrat all equal to the recorded values.
+            drat-trim cnf/general_homology.cnf proofs/general_homology.drat -L /tmp/recheck_homology.lrat
+              -> s VERIFIED in 24.5 s; the LRAT it wrote is byte-identical (sha256 5f8071a0...)
+            cake_lpr --CML_HEAP_SIZE=8000 cnf/general_homology.cnf proofs/general_homology.lrat
+              -> s VERIFIED UNSAT in 15.8 s
+
+So both certificates still verify as recorded: the instance hashes, the DRAT and LRAT hashes match the
+records, drat-trim reproduces the LRAT byte for byte, and cake_lpr accepts it. Neither check depends on
+the stopped campaign-2 files (they are partial DRAT output, not certificates).
+
+Control certificate (x40_negctl), re-checked at the same time on h1:
+  cnf/control_x40_negctl.cnf (sha256 1eabf69c...) and the stored DRAT and LRAT
+  (2,142,496 B and 357,469,910 B) with drat-trim -> s VERIFIED in 16.2 s; the LRAT written
+  is byte-identical (sha256 df35762079dff7dc874f32e3af6c382d31241dda7821512dad12d2fb74fee950);
+  cake_lpr --CML_HEAP_SIZE=20000 on the stored LRAT -> s VERIFIED UNSAT in 48.7 s.  (Heap 8000
+  exhausts on this 41-million-clause control; the general sixteen-million-clause instances use 8000.)

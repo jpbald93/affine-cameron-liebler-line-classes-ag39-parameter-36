@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "Affine Cameron–Liebler line classes of AG(3,9) with parameter 36: the index form, the structure, and the symmetry question"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-22
+version: "0.13"
+repository-code: "https://github.com/jpbald93/affine-cameron-liebler-line-classes-ag39-parameter-36"
+license: CC-BY-4.0
+type: article
+abstract: >-
+  An affine Cameron–Liebler line class of AG(3,9) with parameter 36 is
+  studied through its index form: degrees, second moments, plane types and
+  the profile condition on each parallel class. The indices lie in [-3,5],
+  every plane type in [1,7], the nine types of a parallel class form one of
+  twelve moment-admissible multisets, and every direction carries 36 lines.
+  Using the cited projective parameter list, the parameter is confined to
+  eight values. The symmetry question is reduced to the twelve prime-order
+  conjugacy classes of AΓL(3,9); the point reflection and the half-turn
+  diag(-1,-1,1) are excluded by hand (both also by certified SAT proofs) and
+  the other ten instances remain undecided after two search campaigns
+  (0 of 10). No Lean formalisation. The deposit carries the paper, the
+  verification and run records, the prior-art gate, the independent review
+  reports with triage, and the layer 13-15 restatement records.

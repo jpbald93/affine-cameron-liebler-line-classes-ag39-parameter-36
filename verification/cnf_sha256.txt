@@ -1,0 +1,140 @@
+# h1
+1eabf69c4c64ecc745a618029df0c0b7999f160cbc60ca0a223878e167d808ee  cnf/control_x40_negctl.cnf
+04d885b3e5b66d673ea149717b7ecb04cd9826c5f16159f321255563638e8eff  cnf/control_x40_pos.cnf
+7cf9becf26e72a3ae7c8271e3b80bb914da45a297c6910c674ab5b61df95d073  cnf/general_baer.cnf
+2dfd5643c89c393b48458bdb3e40229ce4aa78c99a09d342634c670e5d67d1f7  cnf/general_homology.cnf
+5a1e35c6088fbee323cbec09047e66f591f349a9115a85c5ed41a5e88f0dcf3c  cnf/general_j3.cnf
+cc53abaa2ffb5858cdf3c852492f9f328979ec6c1c94157d8332a6e41239b647  cnf/general_line2.cnf
+9b6192850961bd25ae6ea640e7cc6d4ab620c5514e1da1f6327e5d30da00d963  cnf/general_neg.cnf
+ae9b1c8a92348bcf34390b048ccaac224cb47f393d26d982ffb56a8728376b04  cnf/general_ord13.cnf
+8c90ae722405d3b38484641000b4cc773d3a9fddae395cf1688e1689030f0666  cnf/general_ord5.cnf
+6f614daa889725af0ea468812879f92270fd6f5c4d32d52027ab2f4d1502f233  cnf/general_ord7.cnf
+adb63842b56bb8ddcc161d79d0d7bd9c8dbf6ed627692ce3526cddd1da291c91  cnf/general_trans.cnf
+fd7a6fd27e52e770d7d4d3898aa203b03e279e175acd3a248ce66df2e3139eaa  cnf/general_tvb2.cnf
+09bcd2b3497fec9bd6cc79022a6525e8d795601f3ef390bcc87f212c4ee39abd  cnf/general_tvb3.cnf
+2cdda4bd68b87ad5916e0078daeff9fac2354684c34ba62e94cb85b90b361a38  cnf/general_tv.cnf
+99cc9fc8c3655cbca7402386179faee38f832c04ba039ddd1f30d4b3a2343cd5  cnf/split_tvb3_k0.cnf
+c218c3527577d1a431eb8d3ccac3c603843be31ba83cef724e5b5028a645bba1  cnf/split_tvb3_k-1.cnf
+ebcd98cfb02d2cc710f2d281bff7831788020eb8c711adcc7a52597844865135  cnf/split_tvb3_k1.cnf
+46701282e66b62c075137486a09ba43fbde11a4e5dd85f08f4a5f8168dda9900  cnf/split_tvb3_k-2.cnf
+158d7c60019d030f4a28c93bc96510bb6c7c955e302ab16ecf971a96713a161b  cnf/split_tvb3_k2.cnf
+5311b227aa21c0a1b8c4355697e2fa9673a146e320b3e9dd0a1eef4ab312aca8  cnf/split_tvb3_k-3.cnf
+b30ee1c2f140cc18be4b5d0950f94a93240d462133b861eb5ce18c0e4e04b53e  cnf/split_tvb3_k3.cnf
+bded9ad555b84c16a0b31fd6e570eec29f4b2ee57425979650c103a504144457  cnf/split_tvb3_k4.cnf
+d847282614f840c955c15c2f7ebef545a579336229d50dc7c7a6dc28e9c20cd6  cnf/split_tvb3_k5.cnf
+877a703513111d4609c1ae874ff2fd85e5a84475e7cf6a32ad7682536d6c6802  cnf/two_baer.cnf
+89d0e66e2725f2d3697a76c5aad79e195145daefd15990bd8e351134b803b6c4  cnf/two_homology.cnf
+19c948fa5eb633b3cf4ef823f992532b51eb215764f0ebc5a42034ecc4fe84c4  cnf/two_j3.cnf
+bddd348fe18994c973ac450ed5599934d37f3c032b4cf57c03876cdcf6a7681a  cnf/two_line2.cnf
+2228ab4812dbe20706950ee09ea5ad53b7e3ef5fe16cd37e116f095c20f561ae  cnf/two_neg.cnf
+083f20dec4a8f50089224b0c87e127c47b1e00b6446a5bbe31333e98ebb4dd34  cnf/two_ord13.cnf
+7aa314eb2d5f7f714a92f320e740d15a746460b1d6911f3de6e4c4b61f1163b3  cnf/two_ord5.cnf
+a31450949c5ef2ab1c5feab6b08d81a6fce7bbbc4aa4ad98c2e4350833f6aea1  cnf/two_ord7.cnf
+5b07cc24c4fd420c9c3d83cfa4f52a9db0d5ca8e27ea4a1eb11588a6659abd11  cnf/two_trans.cnf
+8ba5bbc1679deda76e45de506973f794bb97174bf2d8da65c5d96490e34637e3  cnf/two_tvb2.cnf
+c3bc33d89a6a6c250987a5c330beb0d971f1f8fe89f01e5ba9c2d7e0e1100360  cnf/two_tvb3.cnf
+f9b50c1f19883324df181504103469e51f16f932b20f5ff056387448713e269e  cnf/two_tv.cnf
+---PROOFS---
+-rw-rw-r-- 1 h1 h1     2142496 Dec 14 15:59 proofs/control_x40_negctl.drat
+-rw-rw-r-- 1 h1 h1    11972782 Dec 14 15:59 proofs/control_x40_pos.drat
+-rw-rw-r-- 1 h1 h1  1714421760 Dec 15 11:38 proofs/general_baer.drat
+-rw-rw-r-- 1 h1 h1  7610564608 Dec 22 13:32 proofs/general_baer_s11.drat
+-rw-rw-r-- 1 h1 h1    91362171 Dec 14 15:23 proofs/general_homology.drat
+-rw-rw-r-- 1 h1 h1  1582301184 Dec 15 11:37 proofs/general_j3.drat
+-rw-rw-r-- 1 h1 h1  9206497280 Dec 22 13:32 proofs/general_j3_s11.drat
+-rw-rw-r-- 1 h1 h1  2077229056 Dec 15 11:38 proofs/general_line2.drat
+-rw-rw-r-- 1 h1 h1 10734272512 Dec 22 13:32 proofs/general_line2_s11.drat
+-rw-rw-r-- 1 h1 h1   151405951 Dec 14 15:12 proofs/general_neg.drat
+-rw-rw-r-- 1 h1 h1 17939038208 Dec 22 13:32 proofs/general_ord13_s11.drat
+-rw-rw-r-- 1 h1 h1 19659751424 Dec 22 13:31 proofs/general_ord5_s11.drat
+-rw-rw-r-- 1 h1 h1 11280580608 Dec 22 13:31 proofs/general_ord7_s11.drat
+-rw-rw-r-- 1 h1 h1  3998220288 Dec 15 11:38 proofs/general_trans.drat
+-rw-rw-r-- 1 h1 h1 18084790272 Dec 22 13:31 proofs/general_trans_s11.drat
+-rw-rw-r-- 1 h1 h1  3304062976 Dec 15 11:36 proofs/general_tv.drat
+-rw-rw-r-- 1 h1 h1 15976103936 Dec 22 13:32 proofs/general_tv_s11.drat
+-rw-rw-r-- 1 h1 h1  1994391552 Dec 15 11:38 proofs/general_tvb2.drat
+-rw-rw-r-- 1 h1 h1  9572450304 Dec 22 13:32 proofs/general_tvb2_s11.drat
+-rw-rw-r-- 1 h1 h1  1872756736 Dec 15 11:38 proofs/general_tvb3.drat
+-rw-rw-r-- 1 h1 h1  9090105344 Dec 22 13:31 proofs/general_tvb3_s11.drat
+-rw-rw-r-- 1 h1 h1   274726912 Dec 14 18:33 proofs/split_tvb3_k-1.drat
+-rw-rw-r-- 1 h1 h1   272629760 Dec 14 18:33 proofs/split_tvb3_k-2.drat
+-rw-rw-r-- 1 h1 h1   273678336 Dec 14 18:33 proofs/split_tvb3_k-3.drat
+-rw-rw-r-- 1 h1 h1   277872640 Dec 14 18:34 proofs/split_tvb3_k0.drat
+-rw-rw-r-- 1 h1 h1   275775488 Dec 14 18:33 proofs/split_tvb3_k1.drat
+-rw-rw-r-- 1 h1 h1   273678336 Dec 14 18:33 proofs/split_tvb3_k2.drat
+-rw-rw-r-- 1 h1 h1   275775488 Dec 14 18:33 proofs/split_tvb3_k3.drat
+-rw-rw-r-- 1 h1 h1   273678336 Dec 14 18:34 proofs/split_tvb3_k4.drat
+-rw-rw-r-- 1 h1 h1   270532608 Dec 14 18:33 proofs/split_tvb3_k5.drat
+-rw-rw-r-- 1 h1 h1   340065991 Dec 14 14:52 proofs/two_baer.drat
+-rw-rw-r-- 1 h1 h1   186941505 Dec 14 14:51 proofs/two_homology.drat
+-rw-rw-r-- 1 h1 h1   287334481 Dec 14 14:54 proofs/two_j3.drat
+-rw-rw-r-- 1 h1 h1   368684426 Dec 14 14:52 proofs/two_line2.drat
+-rw-rw-r-- 1 h1 h1   189105093 Dec 14 14:51 proofs/two_neg.drat
+-rw-rw-r-- 1 h1 h1    53242082 Dec 14 14:53 proofs/two_ord13.drat
+-rw-rw-r-- 1 h1 h1    73885585 Dec 14 14:52 proofs/two_ord5.drat
+-rw-rw-r-- 1 h1 h1   100479080 Dec 14 14:53 proofs/two_ord7.drat
+-rw-rw-r-- 1 h1 h1   194791830 Dec 14 14:51 proofs/two_trans.drat
+-rw-rw-r-- 1 h1 h1   135898730 Dec 14 14:51 proofs/two_tv.drat
+-rw-rw-r-- 1 h1 h1   176754056 Dec 14 14:51 proofs/two_tvb2.drat
+-rw-rw-r-- 1 h1 h1  2566041453 Dec 14 15:49 proofs/two_tvb3.drat
+
+# h2
+7cf9becf26e72a3ae7c8271e3b80bb914da45a297c6910c674ab5b61df95d073  cnf/general_baer.cnf
+2dfd5643c89c393b48458bdb3e40229ce4aa78c99a09d342634c670e5d67d1f7  cnf/general_homology.cnf
+5a1e35c6088fbee323cbec09047e66f591f349a9115a85c5ed41a5e88f0dcf3c  cnf/general_j3.cnf
+cc53abaa2ffb5858cdf3c852492f9f328979ec6c1c94157d8332a6e41239b647  cnf/general_line2.cnf
+9b6192850961bd25ae6ea640e7cc6d4ab620c5514e1da1f6327e5d30da00d963  cnf/general_neg.cnf
+ae9b1c8a92348bcf34390b048ccaac224cb47f393d26d982ffb56a8728376b04  cnf/general_ord13.cnf
+8c90ae722405d3b38484641000b4cc773d3a9fddae395cf1688e1689030f0666  cnf/general_ord5.cnf
+6f614daa889725af0ea468812879f92270fd6f5c4d32d52027ab2f4d1502f233  cnf/general_ord7.cnf
+adb63842b56bb8ddcc161d79d0d7bd9c8dbf6ed627692ce3526cddd1da291c91  cnf/general_trans.cnf
+2cdda4bd68b87ad5916e0078daeff9fac2354684c34ba62e94cb85b90b361a38  cnf/general_tv.cnf
+fd7a6fd27e52e770d7d4d3898aa203b03e279e175acd3a248ce66df2e3139eaa  cnf/general_tvb2.cnf
+09bcd2b3497fec9bd6cc79022a6525e8d795601f3ef390bcc87f212c4ee39abd  cnf/general_tvb3.cnf
+877a703513111d4609c1ae874ff2fd85e5a84475e7cf6a32ad7682536d6c6802  cnf/two_baer.cnf
+89d0e66e2725f2d3697a76c5aad79e195145daefd15990bd8e351134b803b6c4  cnf/two_homology.cnf
+19c948fa5eb633b3cf4ef823f992532b51eb215764f0ebc5a42034ecc4fe84c4  cnf/two_j3.cnf
+bddd348fe18994c973ac450ed5599934d37f3c032b4cf57c03876cdcf6a7681a  cnf/two_line2.cnf
+2228ab4812dbe20706950ee09ea5ad53b7e3ef5fe16cd37e116f095c20f561ae  cnf/two_neg.cnf
+083f20dec4a8f50089224b0c87e127c47b1e00b6446a5bbe31333e98ebb4dd34  cnf/two_ord13.cnf
+7aa314eb2d5f7f714a92f320e740d15a746460b1d6911f3de6e4c4b61f1163b3  cnf/two_ord5.cnf
+a31450949c5ef2ab1c5feab6b08d81a6fce7bbbc4aa4ad98c2e4350833f6aea1  cnf/two_ord7.cnf
+5b07cc24c4fd420c9c3d83cfa4f52a9db0d5ca8e27ea4a1eb11588a6659abd11  cnf/two_trans.cnf
+f9b50c1f19883324df181504103469e51f16f932b20f5ff056387448713e269e  cnf/two_tv.cnf
+8ba5bbc1679deda76e45de506973f794bb97174bf2d8da65c5d96490e34637e3  cnf/two_tvb2.cnf
+c3bc33d89a6a6c250987a5c330beb0d971f1f8fe89f01e5ba9c2d7e0e1100360  cnf/two_tvb3.cnf
+---PROOFS---
+-rw-r--r--  1 h2  staff   3590324224 Dec 15 03:38 proofs/general_baer.drat
+-rw-r--r--  1 h2  staff  14054064128 Dec 22 05:32 proofs/general_baer_s13.drat
+-rw-r--r--  1 h2  staff   3424649216 Dec 15 03:38 proofs/general_j3.drat
+-rw-r--r--  1 h2  staff  15852371968 Dec 22 05:32 proofs/general_j3_s13.drat
+-rw-r--r--  1 h2  staff   4738514944 Dec 15 03:38 proofs/general_line2.drat
+-rw-r--r--  1 h2  staff  19056820224 Dec 22 05:32 proofs/general_line2_s13.drat
+-rw-r--r--  1 h2  staff   6776946688 Dec 15 03:38 proofs/general_ord13.drat
+-rw-r--r--  1 h2  staff  27321696256 Dec 22 05:32 proofs/general_ord13_s13.drat
+-rw-r--r--  1 h2  staff   8222932992 Dec 15 03:38 proofs/general_ord5.drat
+-rw-r--r--  1 h2  staff  31112298496 Dec 22 05:32 proofs/general_ord5_s13.drat
+-rw-r--r--  1 h2  staff   4625268736 Dec 15 03:38 proofs/general_ord7.drat
+-rw-r--r--  1 h2  staff  18107858944 Dec 22 05:32 proofs/general_ord7_s13.drat
+-rw-r--r--  1 h2  staff   7951351808 Dec 15 03:38 proofs/general_trans.drat
+-rw-r--r--  1 h2  staff  27194818560 Dec 22 05:32 proofs/general_trans_s13.drat
+-rw-r--r--  1 h2  staff     47185920 Dec 15 03:38 proofs/general_tv.drat
+-rw-r--r--  1 h2  staff  25964838912 Dec 22 05:31 proofs/general_tv_s13.drat
+-rw-r--r--  1 h2  staff     44040192 Dec 15 03:38 proofs/general_tvb2.drat
+-rw-r--r--  1 h2  staff  16464740352 Dec 22 05:32 proofs/general_tvb2_s13.drat
+-rw-r--r--  1 h2  staff     45088768 Dec 15 03:38 proofs/general_tvb3.drat
+-rw-r--r--  1 h2  staff  15820914688 Dec 22 05:32 proofs/general_tvb3_s13.drat
+-rw-r--r--  1 h2  staff    340065991 Dec 14 07:02 proofs/two_baer.drat
+-rw-r--r--  1 h2  staff    339710479 Dec 14 15:17 proofs/two_baer_seed7.drat
+-rw-r--r--  1 h2  staff    186941505 Dec 14 07:01 proofs/two_homology.drat
+-rw-r--r--  1 h2  staff    287334481 Dec 14 07:03 proofs/two_j3.drat
+-rw-r--r--  1 h2  staff    368684426 Dec 14 07:01 proofs/two_line2.drat
+-rw-r--r--  1 h2  staff    189105093 Dec 14 07:01 proofs/two_neg.drat
+-rw-r--r--  1 h2  staff     53242082 Dec 14 07:31 proofs/two_ord13.drat
+-rw-r--r--  1 h2  staff     73885585 Dec 14 07:02 proofs/two_ord5.drat
+-rw-r--r--  1 h2  staff    100479080 Dec 14 07:02 proofs/two_ord7.drat
+-rw-r--r--  1 h2  staff    194791830 Dec 14 07:01 proofs/two_trans.drat
+-rw-r--r--  1 h2  staff    135898730 Dec 14 07:01 proofs/two_tv.drat
+-rw-r--r--  1 h2  staff    176754056 Dec 14 07:02 proofs/two_tvb2.drat
+-rw-r--r--  1 h2  staff   2566041453 Dec 14 07:31 proofs/two_tvb3.drat
+

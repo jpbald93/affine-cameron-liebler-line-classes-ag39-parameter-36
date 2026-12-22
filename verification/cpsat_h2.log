@@ -1,0 +1,39 @@
+neg x=36: 365 point orbits, 3731 line orbits, 455 plane orbits: INFEASIBLE (1s, 7280 branches, 0 conflicts)
+--- done neg
+homology x=36: 369 point orbits, 3731 line orbits, 419 plane orbits: INFEASIBLE (132s, 10302122 branches, 2801590 conflicts)
+--- done homology
+--- done trans
+line2 x=36: 405 point orbits, 3771 line orbits, 455 plane orbits: UNKNOWN (900s, 138512 branches, 1655 conflicts)
+--- done line2
+tv x=36: 297 point orbits, 2565 line orbits, 333 plane orbits: UNKNOWN (900s, 6654286 branches, 17030 conflicts)
+--- done tv
+baer x=36: 378 point orbits, 3744 line orbits, 429 plane orbits: UNKNOWN (900s, 102568 branches, 1995 conflicts)
+--- done baer
+tvb2 x=36: 243 point orbits, 2511 line orbits, 279 plane orbits: UNKNOWN (900s, 4548093 branches, 19440 conflicts)
+--- done tvb2
+trans x=36: 243 point orbits, 2511 line orbits, 333 plane orbits: UNKNOWN (900s, 9185215 branches, 37327 conflicts)
+--- done trans
+tvb3 x=36: 243 point orbits, 2457 line orbits, 279 plane orbits: UNKNOWN (900s, 631703 branches, 2852 conflicts)
+--- done tvb3
+tv x=36: 297 point orbits, 2565 line orbits, 333 plane orbits: UNKNOWN (900s, 2180245 branches, 8444 conflicts)
+--- done tv
+j3 x=36: 249 point orbits, 2463 line orbits, 279 plane orbits: UNKNOWN (900s, 30140318 branches, 12517902 conflicts)
+--- done j3
+tvb2 x=36: 243 point orbits, 2511 line orbits, 279 plane orbits: UNKNOWN (900s, 3107914 branches, 13540 conflicts)
+--- done tvb2
+ord5 x=36: 153 point orbits, 1475 line orbits, 171 plane orbits: UNKNOWN (900s, 3951396 branches, 6536 conflicts)
+--- done ord5
+tvb3 x=36: 243 point orbits, 2457 line orbits, 279 plane orbits: UNKNOWN (900s, 868783 branches, 3420 conflicts)
+--- done tvb3
+ord7 x=36: 105 point orbits, 1053 line orbits, 117 plane orbits: UNKNOWN (900s, 20753482 branches, 12508944 conflicts)
+--- done ord7
+ord13 x=36: 57 point orbits, 567 line orbits, 63 plane orbits: INFEASIBLE (90s, 781525 branches, 3803 conflicts)
+--- done ord13
+j3 x=36: 249 point orbits, 2463 line orbits, 279 plane orbits: UNKNOWN (900s, 272090 branches, 2239 conflicts)
+--- done j3
+ord5 x=36: 153 point orbits, 1475 line orbits, 171 plane orbits: UNKNOWN (900s, 23590374 branches, 14875372 conflicts)
+--- done ord5
+ord7 x=36: 105 point orbits, 1053 line orbits, 117 plane orbits: UNKNOWN (900s, 10412710 branches, 26344 conflicts)
+--- done ord7
+ord13 x=36: 57 point orbits, 567 line orbits, 63 plane orbits: INFEASIBLE (62s, 664163 branches, 3545 conflicts)
+--- done ord13
